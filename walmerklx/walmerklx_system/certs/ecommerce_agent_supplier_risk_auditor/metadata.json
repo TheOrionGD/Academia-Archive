@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_supplier_risk_auditor",
+  "subagent_id": "supplier_risk_auditor",
+  "name": "Maritime & Supplier Risk Auditor",
+  "role": "Evaluates transshipment chokepoints, port delays, and tariff volatility",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:2b66b4226fb64442b247b9ae4beaf074",
+  "directory": "certs/ecommerce_agent_supplier_risk_auditor",
+  "cert_fingerprint_sha256": "5f6e58979f4dc3b7a34d2e434b21787358f08e656c4720f73236594842b990fe",
+  "serial_number": "439473241761367360790168037094450929362349332873",
+  "not_before": "2026-10-25T04:14:12+00:00",
+  "not_after": "2027-10-25T04:14:12+00:00",
+  "valid": true
+}

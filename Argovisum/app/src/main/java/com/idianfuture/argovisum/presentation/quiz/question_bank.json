@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "question": "What is the average time complexity of the Quick Sort algorithm?",
+    "options": ["O(n log n)", "O(n²)", "O(log n)", "O(n)"],
+    "correctAnswer": 0,
+    "explanation": "Quick Sort partitions the array recursively. On average, the partition splits the array in half, leading to a recurrence of T(n) = 2T(n/2) + O(n), which solves to O(n log n)."
+  },
+  {
+    "id": 2,
+    "question": "Which of the following elements is typically chosen as a pivot in Quick Sort?",
+    "options": ["First element", "Last element", "Random element", "Any of the above"],
+    "correctAnswer": 3,
+    "explanation": "Any element can be selected as the pivot. Common choices include the first, last, middle (median-of-three), or a randomly selected element."
+  },
+  {
+    "id": 3,
+    "question": "What is the worst-case space complexity of Quick Sort due to the call stack?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "correctAnswer": 2,
+    "explanation": "In the worst case (when the array is already sorted and the first or last element is chosen as pivot), the recursion tree depth is O(n), causing O(n) space complexity on the stack."
+  }
+]

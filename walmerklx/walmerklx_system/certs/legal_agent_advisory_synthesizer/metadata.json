@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_advisory_synthesizer",
+  "subagent_id": "advisory_synthesizer",
+  "name": "Legal Memorandum Synthesizer",
+  "role": "Formulates formal legal opinion and negotiation counter-proposals",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:b31c8a0f572d4288aa72776fac0e124b",
+  "directory": "certs/legal_agent_advisory_synthesizer",
+  "cert_fingerprint_sha256": "d4a435436917ee8e177f5f078c61eaf1bc445da6b8bd133cce6d5a22ed29daf1",
+  "serial_number": "224472106869276215638364591731065834214668725813",
+  "not_before": "2026-10-25T04:14:12+00:00",
+  "not_after": "2027-10-25T04:14:12+00:00",
+  "valid": true
+}

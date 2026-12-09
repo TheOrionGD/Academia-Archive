@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_privacy_auditor",
+  "subagent_id": "privacy_auditor",
+  "name": "GDPR, CCPA & AI Act Auditor",
+  "role": "Audits cross-border telemetry against EU AI Act & GDPR Article 28",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:63d19b1d42714f928d81366fbb52305c",
+  "directory": "certs/legal_agent_privacy_auditor",
+  "cert_fingerprint_sha256": "ef0ef1a9cceb98a247aabbf44f2e1fc92ceefdec8fc17ad509c98ed7363a22e6",
+  "serial_number": "258836425480724486178459424813274236513578563875",
+  "not_before": "2026-10-25T04:14:11+00:00",
+  "not_after": "2027-10-25T04:14:11+00:00",
+  "valid": true
+}

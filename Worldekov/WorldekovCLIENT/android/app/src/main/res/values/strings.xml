@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Worldekov</string>
+    <string name="title_activity_main">Worldekov</string>
+    <string name="package_name">com.worldekov.ecosphere</string>
+    <string name="custom_url_scheme">com.worldekov.ecosphere</string>
+</resources>

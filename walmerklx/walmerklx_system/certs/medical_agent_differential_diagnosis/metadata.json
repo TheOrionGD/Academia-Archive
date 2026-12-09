@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_differential_diagnosis",
+  "subagent_id": "differential_diagnosis",
+  "name": "Differential Diagnosis Engine",
+  "role": "Computes ranked differential diagnoses with ICD-10 codes and probabilities",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:f46a76dceb1d47b99b30d89fc97fdfc9",
+  "directory": "certs/medical_agent_differential_diagnosis",
+  "cert_fingerprint_sha256": "b4fdcdbd9a3aec6ade3f2695937a1b90bbd74eae29c11523d545565bef351781",
+  "serial_number": "574411692691389696766261846836232504200491201251",
+  "not_before": "2026-10-25T04:14:04+00:00",
+  "not_after": "2027-10-25T04:14:04+00:00",
+  "valid": true
+}

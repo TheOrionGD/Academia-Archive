@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_precedent_matcher",
+  "subagent_id": "precedent_matcher",
+  "name": "Corporate Precedent Matcher",
+  "role": "Compares clauses to enterprise legal playbook and past negotiated contracts",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:4df4b0fe94ae4a3aba013c51d0c15613",
+  "directory": "certs/legal_agent_precedent_matcher",
+  "cert_fingerprint_sha256": "6cc0b0df74ba3c825503363dc81b0a5407e4fc03aee46b0df3fd0d8795c8d580",
+  "serial_number": "440968235970889202569191051451062924132039679431",
+  "not_before": "2026-10-25T04:14:11+00:00",
+  "not_after": "2027-10-25T04:14:11+00:00",
+  "valid": true
+}

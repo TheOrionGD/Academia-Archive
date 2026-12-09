@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_vp_operations_approval",
+  "subagent_id": "vp_operations_approval",
+  "name": "VP Operations Capital Gate HITL",
+  "role": "Mandatory executive approval before committing capital purchase order payouts",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:52b7f880f88541ceae581188dbf473ec",
+  "directory": "certs/ecommerce_agent_vp_operations_approval",
+  "cert_fingerprint_sha256": "02fedd2eea9daa86477ea1596cae567c227506b60e27bb3460f9e4c7c59052e7",
+  "serial_number": "376894800498577186170442446108823673015199472289",
+  "not_before": "2026-10-25T04:14:13+00:00",
+  "not_after": "2027-10-25T04:14:13+00:00",
+  "valid": true
+}

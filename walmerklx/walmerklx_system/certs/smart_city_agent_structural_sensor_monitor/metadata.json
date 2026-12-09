@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_structural_sensor_monitor",
+  "subagent_id": "structural_sensor_monitor",
+  "name": "Structural Sensor & Infrastructure Monitor",
+  "role": "Monitors bridge strain deflection, tunnel ventilation, and road vibrations",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:7f3234381cb9491dad1baf5ed2ccdc7a",
+  "directory": "certs/smart_city_agent_structural_sensor_monitor",
+  "cert_fingerprint_sha256": "cc246161c1a2363d1ddb264403616572b44b1682a660024735ddc45fd6c41cb7",
+  "serial_number": "329193668814140114083173627829315345223531358821",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_treatment_planner",
+  "subagent_id": "treatment_planner",
+  "name": "Multidisciplinary Care Planner",
+  "role": "Constructs pharmacotherapy dosages, nursing telemetry, and monitoring orders",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:f2b749756a064366abd7308e0bcb60f7",
+  "directory": "certs/medical_agent_treatment_planner",
+  "cert_fingerprint_sha256": "41cd7fbdb81849eef801b93dbd01371d34c4f4d483ffc2ad0824debfea8c8be8",
+  "serial_number": "400683674213590613332509517939365222778516209109",
+  "not_before": "2026-10-25T04:14:07+00:00",
+  "not_after": "2027-10-25T04:14:07+00:00",
+  "valid": true
+}

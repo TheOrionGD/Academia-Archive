@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_dynamic_pricer",
+  "subagent_id": "dynamic_pricer",
+  "name": "Price Elasticity & Margin Engine",
+  "role": "Optimizes gross margins against competitor pricing and market elasticity",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:d291b08873994160ab95f06dcba3007b",
+  "directory": "certs/ecommerce_agent_dynamic_pricer",
+  "cert_fingerprint_sha256": "6902a2847249e280ea8c083ca32d29defd8e14834748cea4d0fc92f904ec46b0",
+  "serial_number": "477737055414012286109065318767192669225360397175",
+  "not_before": "2026-10-25T04:14:13+00:00",
+  "not_after": "2027-10-25T04:14:13+00:00",
+  "valid": true
+}

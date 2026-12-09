@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_quiz_agent",
+  "subagent_id": "quiz_agent",
+  "name": "Interactive Quiz Evaluator",
+  "role": "Delivers multiple-choice questions, grades answers, and gives instant coaching",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:83c2abbd81f940cda972710a3743ec7e",
+  "directory": "certs/trifecta_agent_quiz_agent",
+  "cert_fingerprint_sha256": "adc8eb336048b1b66c8045f7ce9066cd5530561c10175eefa358de08f8517a68",
+  "serial_number": "705839488588615011316911388180026455960701573753",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

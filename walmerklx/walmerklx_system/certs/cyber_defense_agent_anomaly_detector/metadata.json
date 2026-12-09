@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_anomaly_detector",
+  "subagent_id": "anomaly_detector",
+  "name": "Behavioral Deviation Detector",
+  "role": "Calculates statistical anomaly standard deviations and identifies kill-chain phase",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:12e4db6c446b43c8a2bd81c6a4835386",
+  "directory": "certs/cyber_defense_agent_anomaly_detector",
+  "cert_fingerprint_sha256": "6e97e83852eb8e2686dfed3f41e51de92d63a703a7ef6a1530b551dfbfd7b9c9",
+  "serial_number": "222024013226665836991642908112554156747516698769",
+  "not_before": "2026-10-25T04:14:08+00:00",
+  "not_after": "2027-10-25T04:14:08+00:00",
+  "valid": true
+}

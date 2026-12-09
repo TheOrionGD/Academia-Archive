@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_telemetry_ingest",
+  "subagent_id": "telemetry_ingest",
+  "name": "SIEM & Telemetry Ingestion Agent",
+  "role": "Normalizes network events, parses protocols, extracts indicators of compromise",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:d2d443d99f5e46019dc5c02989f39f37",
+  "directory": "certs/cyber_defense_agent_telemetry_ingest",
+  "cert_fingerprint_sha256": "005237b04ba0e55fd75217155832b8c2cbee83c7e7bb0a9736ce6df1717ae139",
+  "serial_number": "161151125295154797794459227403089466480302567811",
+  "not_before": "2026-10-25T04:14:07+00:00",
+  "not_after": "2027-10-25T04:14:07+00:00",
+  "valid": true
+}

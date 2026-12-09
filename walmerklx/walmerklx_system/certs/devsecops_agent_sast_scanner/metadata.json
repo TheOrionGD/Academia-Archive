@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_sast_scanner",
+  "subagent_id": "sast_scanner",
+  "name": "SAST & Code Syntax Scanner",
+  "role": "Performs static application code analysis and checks syntax rules",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:9333af93e0314e69ae01a9ace8a15d88",
+  "directory": "certs/devsecops_agent_sast_scanner",
+  "cert_fingerprint_sha256": "5cb5d59ad47e5dbdcffb32442fee1a8d5d3e53901c8cedfdcd83df6eba47bbd3",
+  "serial_number": "598198066143677070820603256969107814899666619430",
+  "not_before": "2026-10-25T04:14:09+00:00",
+  "not_after": "2027-10-25T04:14:09+00:00",
+  "valid": true
+}

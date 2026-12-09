@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_forensic_collector",
+  "subagent_id": "forensic_collector",
+  "name": "Cryptographic Forensic Evidence Collector",
+  "role": "Preserves tamper-evident Merkle hash chain-of-custody artifacts",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:88b4b72f59a4499cb7d5b54846883090",
+  "directory": "certs/cyber_defense_agent_forensic_collector",
+  "cert_fingerprint_sha256": "26e2fe47b2f1ad97194e70c0bde32d818d3f6cd26c6c21ec63507dde92c94968",
+  "serial_number": "22987917484625112834292839753341168783658268185",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

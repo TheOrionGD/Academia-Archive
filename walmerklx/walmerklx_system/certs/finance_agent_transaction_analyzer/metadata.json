@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_transaction_analyzer",
+  "subagent_id": "transaction_analyzer",
+  "name": "Ledger & Transaction Auditor",
+  "role": "Parses asset allocations, cash flow statements, and trade ledgers",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:cd66ccd53f9b4724ba2b51a066aee34d",
+  "directory": "certs/finance_agent_transaction_analyzer",
+  "cert_fingerprint_sha256": "0c629313036d7bd29897e334fa7b757f0eb13c3d1338da77c49bee5bc859d326",
+  "serial_number": "556467676459277453185203322817606687028682359636",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

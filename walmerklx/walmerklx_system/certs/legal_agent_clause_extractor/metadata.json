@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_clause_extractor",
+  "subagent_id": "clause_extractor",
+  "name": "Contract Clause Extractor",
+  "role": "Parses agreement structure, data rights, indemnities, and governing law",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:3907968628fa46478b82be38e8d5213d",
+  "directory": "certs/legal_agent_clause_extractor",
+  "cert_fingerprint_sha256": "743fd8363250d3a950ec7c04617e2709d04925658acf54326d848d7c1ee07c76",
+  "serial_number": "393651810692593357467016108809155366978561566965",
+  "not_before": "2026-10-25T04:14:11+00:00",
+  "not_after": "2027-10-25T04:14:11+00:00",
+  "valid": true
+}

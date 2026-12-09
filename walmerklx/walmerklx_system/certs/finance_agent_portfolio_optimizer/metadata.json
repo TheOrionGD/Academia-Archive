@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_portfolio_optimizer",
+  "subagent_id": "portfolio_optimizer",
+  "name": "MPT & Sharpe Optimizer",
+  "role": "Maximizes Sharpe ratio, recommends asset rebalancing weights",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:3661a993d2c64943b0d53d28085929c4",
+  "directory": "certs/finance_agent_portfolio_optimizer",
+  "cert_fingerprint_sha256": "2735cc888d3165df149274d79fec80cad63d45c357621b58023b4cd534e6708a",
+  "serial_number": "673429711901450205964529810464779345222651540479",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

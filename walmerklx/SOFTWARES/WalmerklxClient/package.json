@@ -1,0 +1,50 @@
+{
+  "name": "walmerklxclient",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Walmerklx — Cryptographic Security Framework for AI Agents",
+  "author": "TheOrionGD",
+  "main": "dist-electron/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheOrionGD/Walmerklx.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "start": "tsc -p tsconfig.electron.json && electron dist-electron/main.js",
+    "desktop": "tsc -p tsconfig.electron.json && electron dist-electron/main.js",
+    "setup": "tsc -p tsconfig.electron.json && electron dist-electron/main.js --setup",
+    "dev:desktop": "concurrently -k \"vite\" \"npm run start\"",
+    "dev:setup": "concurrently -k \"vite\" \"tsc -p tsconfig.electron.json && electron dist-electron/main.js --setup\"",
+    "dist": "npm run build && electron-builder",
+    "dist:all": "npm run build && electron-builder --win nsis portable zip dir",
+    "dist:setup": "npm run build && electron-builder --win nsis",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:zip": "npm run build && electron-builder --win zip",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "test": "node --test test/contracts.test.js",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.88.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  }
+}

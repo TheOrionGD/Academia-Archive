@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_warehouse_capacity_planner",
+  "subagent_id": "warehouse_capacity_planner",
+  "name": "3PL Warehouse Capacity Planner",
+  "role": "Assesses fulfillment center utilization, pallet bays, and throughput ceilings",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:8d02bcf944084c16b7c63147c9b00f98",
+  "directory": "certs/ecommerce_agent_warehouse_capacity_planner",
+  "cert_fingerprint_sha256": "771417a0102d7bff53af2997b458cb96a4b94d449cc01852262a65db8022b796",
+  "serial_number": "269365655534659833076751725016160669542048640335",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

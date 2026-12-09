@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_soar_responder",
+  "subagent_id": "soar_responder",
+  "name": "SOAR Containment Planner",
+  "role": "Formulates firewall packet drops, token revocation, and DID quarantine actions",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:3dce663211914c7e94ac74244e5fe8f5",
+  "directory": "certs/cyber_defense_agent_soar_responder",
+  "cert_fingerprint_sha256": "7189bc43469e2f96eb6a2d98f76c0d6dc4da3283f761b6ba5dc6496828b2192a",
+  "serial_number": "87589900112652746489914095658245776257671466229",
+  "not_before": "2026-10-25T04:14:08+00:00",
+  "not_after": "2027-10-25T04:14:08+00:00",
+  "valid": true
+}

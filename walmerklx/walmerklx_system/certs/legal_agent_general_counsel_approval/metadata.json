@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_general_counsel_approval",
+  "subagent_id": "general_counsel_approval",
+  "name": "General Counsel Sign-Off HITL",
+  "role": "Mandatory legal counsel approval before signing or counterparty transmission",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:1d77d921d0294236a16417caa5c6ae69",
+  "directory": "certs/legal_agent_general_counsel_approval",
+  "cert_fingerprint_sha256": "c4ae493e4667afdd77a72f0950590324fee2837a3fa569fd79c0175dfb4772ac",
+  "serial_number": "699781203540793697838818053737196845072448009640",
+  "not_before": "2026-10-25T04:14:12+00:00",
+  "not_after": "2027-10-25T04:14:12+00:00",
+  "valid": true
+}

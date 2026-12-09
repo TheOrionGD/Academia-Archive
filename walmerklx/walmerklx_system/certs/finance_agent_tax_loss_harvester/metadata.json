@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_tax_loss_harvester",
+  "subagent_id": "tax_loss_harvester",
+  "name": "Tax-Alpha & Capital Loss Harvester",
+  "role": "Identifies tax-lot loss harvesting opportunities and wash-sale replacements",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:4b8cfd194db84ac6af686a6908b1993b",
+  "directory": "certs/finance_agent_tax_loss_harvester",
+  "cert_fingerprint_sha256": "72d0a3f1ff694b910a187c45e6b0a2be1c4193af6abb58ee0653469d40eed2bf",
+  "serial_number": "485553559714642589360613297457649367744825658996",
+  "not_before": "2026-10-25T06:16:51+00:00",
+  "not_after": "2027-10-25T06:16:51+00:00",
+  "valid": true
+}

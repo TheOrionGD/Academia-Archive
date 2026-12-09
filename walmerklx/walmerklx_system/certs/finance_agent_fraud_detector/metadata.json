@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_fraud_detector",
+  "subagent_id": "fraud_detector",
+  "name": "AML & Anomaly Detector",
+  "role": "Evaluates offshore transaction velocity, suspicious transfers, and risk score",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:bc5b47f445944eeab77fc3a7948ac7e9",
+  "directory": "certs/finance_agent_fraud_detector",
+  "cert_fingerprint_sha256": "34d091aa4d2030e4790c6f06bec43a505fb2dd07337d541279032f3ae4a7254e",
+  "serial_number": "604802436745165792291034597782933473432044758833",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

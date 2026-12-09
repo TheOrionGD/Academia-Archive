@@ -1,0 +1,45 @@
+{
+  "llm_model":                    {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "rag_retriever":                {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "file_writer":                  {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "file_reader":                  {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "web_search":                   {"required_integrity": "LOW",    "max_secrecy_clearance": "PUBLIC"},
+  "code_executor":                {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "mcp_tool":                     {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "email_sender":                 {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "database_query":               {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "none":                         {"required_integrity": "LOW",    "max_secrecy_clearance": "PUBLIC"},
+  "chat_completion":              {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "groq_llm":                     {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  
+  "trade_executor":               {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "order_router":                 {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "portfolio_risk":               {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "market_feed":                  {"required_integrity": "LOW",    "max_secrecy_clearance": "PUBLIC"},
+
+  "fhir_ehr_reader":              {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "prescription_verifier":        {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "diagnostic_classifier":        {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "clinical_lab_query":           {"required_integrity": "HIGH",   "max_secrecy_clearance": "CONFIDENTIAL"},
+
+  "cicd_pipeline_runner":         {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "sast_scanner":                 {"required_integrity": "MEDIUM", "max_secrecy_clearance": "INTERNAL"},
+  "container_builder":            {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "git_push_tool":                {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+
+  "grid_actuator":                {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "transit_dispatch_tool":        {"required_integrity": "HIGH",   "max_secrecy_clearance": "INTERNAL"},
+  "emergency_preemption_signal":  {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+
+  "inventory_allocator_tool":     {"required_integrity": "MEDIUM", "max_secrecy_clearance": "INTERNAL"},
+  "payment_gateway_tool":         {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "order_fulfill_tool":           {"required_integrity": "MEDIUM", "max_secrecy_clearance": "INTERNAL"},
+
+  "contract_parser":              {"required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL"},
+  "regulatory_filing_tool":       {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "compliance_audit_tool":        {"required_integrity": "HIGH",   "max_secrecy_clearance": "CONFIDENTIAL"},
+
+  "firewall_orchestrator_tool":   {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"},
+  "honeypot_aggregator_tool":     {"required_integrity": "LOW",    "max_secrecy_clearance": "INTERNAL"},
+  "siem_query_tool":              {"required_integrity": "HIGH",   "max_secrecy_clearance": "RESTRICTED"}
+}

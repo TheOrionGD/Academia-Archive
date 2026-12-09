@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_risk_assessment",
+  "subagent_id": "risk_assessment",
+  "name": "VaR & Stress-Testing Agent",
+  "role": "Calculates 95% Daily Value-at-Risk and historical crisis drawdown simulations",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:ccfe5ec79ec0496f81a47fd4e24d98d5",
+  "directory": "certs/finance_agent_risk_assessment",
+  "cert_fingerprint_sha256": "ffc8f81eea62da62755aa23ff3f39011292af37f3fc0c99f7407b23afc8e0bef",
+  "serial_number": "328751266649789434552295399821147176062625308089",
+  "not_before": "2026-10-25T04:14:03+00:00",
+  "not_after": "2027-10-25T04:14:03+00:00",
+  "valid": true
+}

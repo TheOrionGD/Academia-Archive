@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_wealth_advisory",
+  "subagent_id": "wealth_advisory",
+  "name": "Executive Wealth Advisor & HITL",
+  "role": "Synthesizes advisory plan and requires client sign-off authorization",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:4f529c2e6b624f20865659a9b53096df",
+  "directory": "certs/finance_agent_wealth_advisory",
+  "cert_fingerprint_sha256": "90adf36d74f2e3bac0c057b3ec43fe68b4d76c773726a90e72356446698cac09",
+  "serial_number": "320231576204326820544720296282286099875992866172",
+  "not_before": "2026-10-25T04:14:04+00:00",
+  "not_after": "2027-10-25T04:14:04+00:00",
+  "valid": true
+}

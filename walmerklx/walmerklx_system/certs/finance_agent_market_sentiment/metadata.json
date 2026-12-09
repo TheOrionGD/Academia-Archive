@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_market_sentiment",
+  "subagent_id": "market_sentiment",
+  "name": "Macro Sentiment Forecaster",
+  "role": "Assesses macroeconomic trends, sector outlooks, and VIX regime",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:61f841f553474e2ca0be3e22f599f442",
+  "directory": "certs/finance_agent_market_sentiment",
+  "cert_fingerprint_sha256": "b4f196e024731b385927ec7a8f512ff88b7c76d251b86550e260dc2981c17185",
+  "serial_number": "697644156622320188550932262786838856366414684050",
+  "not_before": "2026-10-25T04:14:03+00:00",
+  "not_after": "2027-10-25T04:14:03+00:00",
+  "valid": true
+}

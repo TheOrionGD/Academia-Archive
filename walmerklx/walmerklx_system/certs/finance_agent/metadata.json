@@ -1,0 +1,14 @@
+{
+  "node_id": "finance_agent",
+  "name": "Finance Quantitative Swarm",
+  "type": "swarm_root",
+  "swarm_id": "finance_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:57b9a23dec5d47ea93834d2782e302eb",
+  "directory": "certs/finance_agent",
+  "cert_fingerprint_sha256": "6cbdd4d0435ba295051354d52ca257fd9f6d022ff824d04f26ce4136c2bd8850",
+  "serial_number": "537954793963252190467559070281667207784945422996",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

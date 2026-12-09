@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_release_synthesizer",
+  "subagent_id": "release_synthesizer",
+  "name": "Deployment Matrix Synthesizer",
+  "role": "Constructs release risk scores and automated blue/green rollback directives",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:6f8436a505364cbeba8a9a20d14851e6",
+  "directory": "certs/devsecops_agent_release_synthesizer",
+  "cert_fingerprint_sha256": "18a75eb939bc4ed385be8f9e659a96c407637c7bd38eeb829c327bc61ab1aa99",
+  "serial_number": "324468651686833498621502014193608269850463065603",
+  "not_before": "2026-10-25T04:14:10+00:00",
+  "not_after": "2027-10-25T04:14:10+00:00",
+  "valid": true
+}

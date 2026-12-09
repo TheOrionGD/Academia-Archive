@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_channel_allocation_balancer",
+  "subagent_id": "channel_allocation_balancer",
+  "name": "Omnichannel Inventory Balancer",
+  "role": "Splits replenishment inventory across DTC, marketplace, and wholesale",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e33e1b3a6d5a4d2180917fb83f14160f",
+  "directory": "certs/ecommerce_agent_channel_allocation_balancer",
+  "cert_fingerprint_sha256": "50c7ddc0798d1c5668c0b3f923ca3239d74e1c6d2c9a0d1d887fbd418cac3a15",
+  "serial_number": "450049225098778653405283930643360912141973050331",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

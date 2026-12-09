@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_traffic_optimizer",
+  "subagent_id": "traffic_optimizer",
+  "name": "Traffic Flow & Congestion Dissipator",
+  "role": "Adjusts arterial signal timings and analyzes real-time radar density",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:eb24412770724743a19a66d11575aa5d",
+  "directory": "certs/smart_city_agent_traffic_optimizer",
+  "cert_fingerprint_sha256": "7674b365cb744c8a3262c66cde9aff044b2ae08968e5d4134efe370b1746c88d",
+  "serial_number": "671497477213591246868515464469015540988031552119",
+  "not_before": "2026-10-25T04:14:13+00:00",
+  "not_after": "2027-10-25T04:14:13+00:00",
+  "valid": true
+}

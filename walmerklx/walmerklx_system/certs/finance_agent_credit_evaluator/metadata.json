@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_credit_evaluator",
+  "subagent_id": "credit_evaluator",
+  "name": "Balance Sheet Solvency & Leverage Assessor",
+  "role": "Evaluates solvency ratio, debt coverage, and margin credit authorization",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e57f93b409594b36bf05cf94bd8ea750",
+  "directory": "certs/finance_agent_credit_evaluator",
+  "cert_fingerprint_sha256": "fe72d4558897663d4bc0ff732e1012c426175cb6de3b91fce0b4a9f8f80aab01",
+  "serial_number": "606479395114481255000317093533109125021388552809",
+  "not_before": "2026-10-25T06:16:51+00:00",
+  "not_after": "2027-10-25T06:16:51+00:00",
+  "valid": true
+}

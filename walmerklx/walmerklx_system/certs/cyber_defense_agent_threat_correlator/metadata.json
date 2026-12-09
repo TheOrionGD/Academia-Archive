@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_threat_correlator",
+  "subagent_id": "threat_correlator",
+  "name": "MITRE ATT&CK & Intel Correlator",
+  "role": "Cross-references threat actor signatures, CVE vulnerabilities, and APT patterns",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:f82be5c5fe8e4208b0e68917594ed8bf",
+  "directory": "certs/cyber_defense_agent_threat_correlator",
+  "cert_fingerprint_sha256": "033c3470469cdb88049d8c8a2a9dab1bd076fe7a110d3469a336cf515ff4aebd",
+  "serial_number": "409471441474918682694996658782442236829112201635",
+  "not_before": "2026-10-25T04:14:08+00:00",
+  "not_after": "2027-10-25T04:14:08+00:00",
+  "valid": true
+}

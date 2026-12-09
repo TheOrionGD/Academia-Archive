@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_imaging_analysis",
+  "subagent_id": "imaging_analysis",
+  "name": "Radiology & Scan Interpreter",
+  "role": "Analyzes X-Ray and imaging findings for structural cardiopulmonary anomalies",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:0b2b8e2567cf488896aacbfc0d7914d4",
+  "directory": "certs/medical_agent_imaging_analysis",
+  "cert_fingerprint_sha256": "2bfc98a7736067a04cb1027261ae1d13cf8a8a1ed16dfb7a4e3266bd2b5adedd",
+  "serial_number": "259058126475999750598289706511088415737680885984",
+  "not_before": "2026-10-25T04:14:05+00:00",
+  "not_after": "2027-10-25T04:14:05+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_container_layer_auditor",
+  "subagent_id": "container_layer_auditor",
+  "name": "OCI Container Layer Auditor",
+  "role": "Inspects container image layers, UID permissions, and base image provenance",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:7992c4f70471493097bc4b0ce9c7beb3",
+  "directory": "certs/devsecops_agent_container_layer_auditor",
+  "cert_fingerprint_sha256": "59d62913113ddb32ed561a045b8fef76678031b81050420f4eadb5637168474e",
+  "serial_number": "275019222589534688481321020457254339871258655469",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

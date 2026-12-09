@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_liquidity_stress_tester",
+  "subagent_id": "liquidity_stress_tester",
+  "name": "Redemption Shock & Runway Tester",
+  "role": "Simulates liquidity freeze scenarios and collateral haircut resilience",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:05aa2e2fad8a473aa5adf3789dc6c0fd",
+  "directory": "certs/finance_agent_liquidity_stress_tester",
+  "cert_fingerprint_sha256": "9359ec69ec548fdbd56b451f834abd1c235d440b04e71f9f2f7a3eefac1e54c6",
+  "serial_number": "299212429543284880594173198643803984382896649560",
+  "not_before": "2026-10-25T06:16:52+00:00",
+  "not_after": "2027-10-25T06:16:52+00:00",
+  "valid": true
+}

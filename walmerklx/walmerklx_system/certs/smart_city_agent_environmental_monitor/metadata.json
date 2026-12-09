@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_environmental_monitor",
+  "subagent_id": "environmental_monitor",
+  "name": "AQI & Micro-Climate Sensor Auditor",
+  "role": "Tracks localized particulate matter, flood gauge sensors, and toxic plumes",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:b3723c2c3bf74377a6952098077e3f2b",
+  "directory": "certs/smart_city_agent_environmental_monitor",
+  "cert_fingerprint_sha256": "dab23e9a78411475be7a710f31582b204ec24336cf482d543c1ac9bfe1b0bfda",
+  "serial_number": "610906565915907566278838529342294991957741299989",
+  "not_before": "2026-10-25T04:14:14+00:00",
+  "not_after": "2027-10-25T04:14:14+00:00",
+  "valid": true
+}

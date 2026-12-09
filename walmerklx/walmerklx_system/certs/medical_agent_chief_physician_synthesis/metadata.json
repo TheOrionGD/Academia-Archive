@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_chief_physician_synthesis",
+  "subagent_id": "chief_physician_synthesis",
+  "name": "Chief Physician Attending & HITL",
+  "role": "Synthesizes final diagnosis and requires mandatory doctor sign-off",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e5abb926280d4f42bed7e02d12f5d4b2",
+  "directory": "certs/medical_agent_chief_physician_synthesis",
+  "cert_fingerprint_sha256": "05625a4c85d40320d48f83b871e4eccd63cdeaa6bffdb808c06dc1659034f04d",
+  "serial_number": "253639329102766504924096573613524053573291961050",
+  "not_before": "2026-10-25T04:14:07+00:00",
+  "not_after": "2027-10-25T04:14:07+00:00",
+  "valid": true
+}

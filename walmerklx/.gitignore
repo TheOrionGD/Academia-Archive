@@ -1,0 +1,180 @@
+# ==============================================================================
+# Walmerklx — Comprehensive Project Gitignore
+# Coverage: Python Zero-Trust Backend, Electron/React/TypeScript Client, Node.js,
+#           Cryptography/Certs, Databases, Test Caches, OS & IDE Configurations
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables, Secrets & Credentials
+# ------------------------------------------------------------------------------
+.env
+*.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+!.env.template
+
+# Cryptographic Keys & Local Certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.pkcs12
+*.crt
+*.cer
+*.der
+certs/**/*.pem
+certs/**/*.key
+walmerklx_system/Mesh/src/certs/
+
+# ------------------------------------------------------------------------------
+# 2. Python Backend, Bytecode & Packaging (walmerklx_system)
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Testing & Static Analysis
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# ------------------------------------------------------------------------------
+# 3. Node.js, TypeScript & Electron Frontend (SOFTWARES/WalmerklxClient)
+# ------------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+
+# Frontend & Electron Compilation Artifacts
+dist-electron/
+dist-ssr/
+out/
+release/
+**/release/
+.vite/
+.parcel-cache/
+.turbo/
+*.tsbuildinfo
+
+# Package Manager Debug & Error Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------------------------------------------
+# 4. Databases, Storage & Ledger Runtime Files
+# ------------------------------------------------------------------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ------------------------------------------------------------------------------
+# 5. Runtime Logs, Telemetry & Process Files
+# ------------------------------------------------------------------------------
+logs/
+**/logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# ------------------------------------------------------------------------------
+# 6. Operating System Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux / Temporary Files
+*~
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# ------------------------------------------------------------------------------
+# 7. IDE & Code Editor Configurations
+# ------------------------------------------------------------------------------
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Visual Studio Code (Preserve team configs, ignore user state)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vscode/*.log
+
+# Visual Studio / Windows Dev Tools
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.vcxproj*
+
+# ------------------------------------------------------------------------------
+# 8. Executables & Compiled Binaries
+# ------------------------------------------------------------------------------
+*.exe
+*.dll
+*.dylib
+
+# ------------------------------------------------------------------------------
+# 9. Deliverables & Release Binaries
+# ------------------------------------------------------------------------------
+DELIVERABLES/Assets/

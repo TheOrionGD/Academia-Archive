@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_dast_api_fuzzer",
+  "subagent_id": "dast_api_fuzzer",
+  "name": "DAST Dynamic API Fuzzer",
+  "role": "Executes dynamic HTTP/REST fuzzing and runtime exception resilience tests",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:b933b3c9d5974d9181f5ff4b89b417d9",
+  "directory": "certs/devsecops_agent_dast_api_fuzzer",
+  "cert_fingerprint_sha256": "891cebab319261a572e47311e3d94b39ff0c3905648ecffaa2cfafe9f0306889",
+  "serial_number": "27271939808592698581875129207319317784964726939",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

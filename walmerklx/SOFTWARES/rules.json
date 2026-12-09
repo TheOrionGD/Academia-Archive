@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "ruleSetId": "WALMERKLX-SOFTWARE-MASTER-DIRECTIVE",
+  "title": "Walmerklx Desktop Application — Master Engineering Instruction and Governance Rules",
+  "version": "1.0.0",
+  "targetDirectory": "o:\\PROJECTS\\Walmerklx\\SOFTWARE",
+  "appliesTo": [
+    "o:/PROJECTS/Walmerklx/SOFTWARE/**/*",
+    "o:\\PROJECTS\\Walmerklx\\SOFTWARE\\**\\*"
+  ],
+  "governance": {
+    "executionMode": "INSTRUCTION_ONLY",
+    "allowCodeGeneration": false,
+    "allowWorkspaceModification": false,
+    "authorizationGate": "Explicit per-task written authorization required from user before executing modifications or creating code artifacts."
+  },
+  "technologyStack": {
+    "desktopRuntime": {
+      "framework": "Electron",
+      "processModel": "Multi-process with Main, Preload, and Renderer separation"
+    },
+    "programmingLanguage": {
+      "name": "TypeScript",
+      "compilerOptions": {
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "exactOptionalPropertyTypes": true
+      },
+      "rules": [
+        "Use TypeScript across all Electron processes, React components, and shared interfaces.",
+        "Unsafe type assertions and unnecessary use of 'any' are strictly prohibited.",
+        "Runtime schema validation is mandatory for all data ingressing from external boundaries."
+      ]
+    },
+    "userInterface": {
+      "framework": "React",
+      "version": "18+",
+      "designSystem": "Modern, accessible, consistent, and reusable component system",
+      "styling": "Modular Vanilla CSS or custom tokenized design system"
+    },
+    "buildWorkflow": {
+      "bundler": "Vite",
+      "rules": [
+        "Vite dev server and production bundler must respect strict Electron Content Security Policies (CSP).",
+        "No bundler plugins that weaken process isolation."
+      ]
+    },
+    "graphVisualization": {
+      "purpose": "Deterministic agent relationship and node topology visualization",
+      "rule": "Must map strictly to authoritative backend data; visual coordinates are layout-only and never represent security evidence."
+    },
+    "backendIntegration": {
+      "clientType": "Typed HTTP Client",
+      "sourceOfTruth": "Existing Walmerklx backend",
+      "rule": "Preserve existing endpoints, schemas, authentication contracts, and business logic."
+    },
+    "testingFramework": {
+      "suites": ["unit", "component", "integration", "end-to-end"],
+      "rule": "Test fixtures and mocks must reside strictly within isolated test directories (*.test.ts, *.spec.tsx) and never leak into production code."
+    }
+  },
+  "dataIntegrityRules": {
+    "absoluteProhibitionOnFakeData": true,
+    "prohibitedPractices": [
+      "Mock, dummy, sample, or fabricated security events in application runtime.",
+      "Fake agents, incidents, alerts, threats, vulnerabilities, or audit records.",
+      "Hardcoded operational metrics, security scores, charts, or dashboard statistics.",
+      "Invented API responses or simulated backend results.",
+      "Fabricated graph nodes, agent relationships, and connection statuses.",
+      "Fake live telemetry, timestamps, notifications, or activity feeds.",
+      "Simulated authentication or authorization flows.",
+      "Artificial success messages for operations that did not succeed.",
+      "Fake integrations that imitate real backend capabilities.",
+      "Silent fallbacks that replace failed or timed-out requests with fabricated data."
+    ],
+    "allowedStaticArtifacts": [
+      "Legitimate visual styling tokens (colors, margins, typography).",
+      "Static system constants and domain enums.",
+      "Isolated test fixtures executed strictly inside automated test runners."
+    ],
+    "mandatoryDegradationStates": {
+      "description": "When genuine data is missing, failing, or unconfirmed, the UI must display reality accurately.",
+      "allowedStates": [
+        "EMPTY (valid query, zero records found)",
+        "UNAVAILABLE (service or resource offline)",
+        "STALE (out-of-date cache with explicit timestamp disclaimer)",
+        "DISCONNECTED (transport connection down)",
+        "UNVERIFIED (unauthenticated or unconfirmed payload)"
+      ]
+    }
+  },
+  "backendSourceOfTruth": {
+    "authoritativeRole": "The existing Walmerklx backend is the sole source of truth for all operational data, state, and permissions.",
+    "rules": [
+      "Respect backend API contracts, data models, authentication mechanisms, and authorization boundaries.",
+      "Never assume an endpoint or capability exists without verified documentation or schema evidence.",
+      "Never invent backend functionality or simulate responses to satisfy UI requirements.",
+      "Never duplicate authoritative backend business logic in frontend components.",
+      "If a needed capability is absent, document the backend dependency as an unfulfilled requirement without fabricating code."
+    ]
+  },
+  "electronSecurityMatrix": {
+    "contextIsolation": {
+      "required": true,
+      "rule": "contextIsolation must be set to true in all BrowserWindow webPreferences."
+    },
+    "nodeIntegration": {
+      "required": false,
+      "rule": "nodeIntegration and nodeIntegrationInWorker must be set to false in all renderer contexts."
+    },
+    "preloadBridge": {
+      "method": "contextBridge.exposeInMainWorld",
+      "rule": "Expose only minimal, strictly typed functions. Never expose raw ipcRenderer, process, or Node APIs."
+    },
+    "ipcCommunication": {
+      "pattern": "ipcMain.handle / ipcRenderer.invoke",
+      "rule": "All IPC channels must be whitelisted via enums. Validate message payload and sender origin on every event."
+    },
+    "navigationControls": {
+      "rule": "Block arbitrary external URL navigations and intercept 'will-navigate' and 'setWindowOpenHandler'."
+    },
+    "contentSecurityPolicy": {
+      "rule": "Enforce strict CSP: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' <backend-origin>;"
+    },
+    "privilegeSeparation": {
+      "rule": "Renderer must never possess direct shell, operating system, or filesystem access."
+    }
+  },
+  "componentAndCodeStandards": {
+    "separationOfConcerns": "Strict separation between UI presentation (React), state orchestration, and backend transport.",
+    "stateManagement": {
+      "predictable": true,
+      "mutationIntegrity": "Prevent duplicate submissions, concurrent unvalidated mutations, and race conditions."
+    },
+    "lifecycleManagement": "Ensure explicit cancellation and cleanup of subscriptions, intervals, and event listeners upon unmount.",
+    "accessibility": "Semantic HTML, keyboard navigable interactions, descriptive ARIA attributes, and accessible color contrast."
+  },
+  "verificationAndTesting": {
+    "requirements": [
+      "All claims of security, operational readiness, or test passes must be backed by executed test logs.",
+      "Mocks are prohibited in production runtimes.",
+      "Verification must assess actual runtime behavior."
+    ]
+  },
+  "changeControlProtocol": {
+    "unauthorizedActionsWithoutPriorExplicitRequest": [
+      "Creating source files or project scaffolding.",
+      "Editing existing source files or documentation.",
+      "Deleting, renaming, or moving workspace files.",
+      "Installing, updating, or removing dependencies.",
+      "Running package scripts, terminal commands, builds, or tests.",
+      "Initializing or altering Git repository state."
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+/* ProblemSection - Modern Cyber-Industrial Design */
+.problem-section {
+  position: relative;
+  background: rgba(1, 1, 1, 0.5); /* Semi-transparent to show CyberGridBackground */
+  overflow: hidden;
+  padding: 100px 0;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+.scanline-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.problem-header {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 60px;
+}
+
+.problem-title {
+  font-family: 'Papyrus', serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+  margin-bottom: 1rem;
+}
+
+.problem-intro {
+  font-family: var(--font-ui);
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.neon-text {
+  color: #00f3ff;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.glow-text {
+  color: #ff4d00; /* Warning orange/red */
+  text-shadow: 0 0 10px rgba(255, 77, 0, 0.4);
+}
+
+.thermal-map-container {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.thermal-map-img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  filter: contrast(1.1) brightness(0.9);
+}
+
+.thermal-labels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.label-item {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--neon-accent);
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.problem-stats-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.problem-stat-number {
+  font-family: var(--font-ui);
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: 900;
+  color: #00f3ff;
+  line-height: 0.9;
+  text-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+.stat-description {
+  font-family: var(--font-ui);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+  letter-spacing: 0.05em;
+}
+
+.stat-detail {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.problem-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.problem-quote-v2 {
+  background: rgba(0, 243, 255, 0.03);
+  border-left: 4px solid #00f3ff;
+  padding: 30px;
+  position: relative;
+}
+
+.problem-quote-v2 p {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 15px;
+}
+
+.quote-author {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: #00f3ff;
+  letter-spacing: 0.2em;
+}
+
+.intelligent-protection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(0, 243, 255, 0.1);
+  border: 1px solid #00f3ff;
+  color: #00f3ff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  width: fit-content;
+}
+
+@media (max-width: 992px) {
+  .problem-stats-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .stat-detail {
+    margin: 0 auto;
+  }
+  .problem-footer {
+    align-items: center;
+  }
+  .problem-quote-v2 {
+    text-align: left;
+  }
+}
+
+@media (max-width: 576px) {
+  .thermal-labels {
+    grid-template-columns: 1fr;
+  }
+  .problem-title {
+    font-size: 3.5rem;
+  }
+  .problem-stat-number {
+    font-size: 6rem;
+  }
+}

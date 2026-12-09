@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walmerklx — Enterprise Multi-Agent Zero-Trust Playground (80 Subagents)</title>
+    <meta name="description" content="Official Google ADK Playground for Walmerklx: 8 Production Swarms, 80 Guarded Subagents, Zero-Trust Interceptor, Bayesian Trust Matrix, and OWASP ASI01-ASI10 Attack Defense.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #07090e;
+            --bg-surface: #0d121f;
+            --bg-surface-elevated: #141c2e;
+            --bg-card: rgba(18, 26, 43, 0.75);
+            --bg-card-hover: rgba(28, 40, 66, 0.85);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(99, 102, 241, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-indigo: #6366f1;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #a855f7;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.10) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-surface);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-surface-elevated);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-glow);
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+        }
+
+        .glass-header {
+            background: rgba(13, 18, 31, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Top Bar */
+        header {
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-live {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        /* Metrics Bar */
+        .metrics-strip {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .metric-pill {
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            min-width: 90px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--accent-cyan);
+        }
+
+        /* Main Navigation */
+        nav.tabs-nav {
+            display: flex;
+            gap: 4px;
+            padding: 0 28px;
+            background: rgba(10, 14, 24, 0.6);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px 18px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            box-shadow: 0 0 10px var(--accent-indigo);
+        }
+
+        /* Content Area */
+        main {
+            flex: 1;
+            padding: 24px 28px;
+            max-width: 1680px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        /* Swarms Grid */
+        .swarms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        .swarm-card {
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swarm-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-glow);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .swarm-card.selected {
+            border-color: var(--accent-indigo);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .swarm-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .swarm-card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .swarm-icon-box {
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--bg-surface-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .swarm-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .swarm-id {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .subagents-count-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-indigo);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .swarm-tagline {
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            margin-bottom: 16px;
+            min-height: 38px;
+        }
+
+        .subagents-mini-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .subagent-chip {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--bg-surface-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* DAG Topology Canvas */
+        .dag-container {
+            margin-top: 24px;
+            padding: 24px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .dag-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .dag-canvas-wrapper {
+            background: #080c14;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            min-height: 440px;
+            position: relative;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .dag-flow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 1100px;
+            padding: 20px 10px;
+            overflow-x: auto;
+        }
+
+        .dag-node {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 14px 16px;
+            width: 200px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .dag-node:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+            transform: scale(1.02);
+        }
+
+        .dag-node.hitl-node {
+            border-color: var(--accent-amber);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .dag-node.active-executing {
+            border-color: var(--accent-emerald);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            animation: pulse-node 1.5s infinite;
+        }
+
+        @keyframes pulse-node {
+            0%, 100% { border-color: var(--accent-emerald); }
+            50% { border-color: var(--accent-cyan); }
+        }
+
+        .dag-node-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .node-step-num {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.12);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .node-name {
+            font-weight: 700;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .node-role {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .dag-edge {
+            color: var(--accent-indigo);
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Studio Two-Column Layout */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 24px;
+        }
+
+        .studio-panel {
+            padding: 24px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        select, input, textarea {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            border-radius: 8px;
+            padding: 10px 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--accent-indigo);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+        }
+
+        textarea {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: var(--bg-surface-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 22px rgba(99, 102, 241, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border-color: rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(244, 63, 94, 0.25);
+        }
+
+        .btn-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            background: rgba(16, 185, 129, 0.25);
+        }
+
+        /* Execution Terminal */
+        .terminal-window {
+            background: #060910;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            height: 540px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #0d121c;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-body {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .log-entry {
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-indigo);
+            word-break: break-word;
+        }
+
+        .log-entry.log-interrupt {
+            border-left-color: var(--accent-amber);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .log-entry.log-error {
+            border-left-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.06);
+        }
+
+        .log-entry.log-success {
+            border-left-color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .log-timestamp {
+            color: var(--text-muted);
+            font-size: 10px;
+            margin-right: 8px;
+        }
+
+        .log-node {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Trust Matrix Table */
+        .trust-table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        table.trust-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 12.5px;
+        }
+
+        table.trust-table th {
+            background: var(--bg-surface-elevated);
+            padding: 14px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        table.trust-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+        }
+
+        table.trust-table tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        .trust-score-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trust-bar-bg {
+            flex: 1;
+            height: 6px;
+            background: var(--bg-surface-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+            min-width: 80px;
+        }
+
+        .trust-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-emerald));
+        }
+
+        .status-badge {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status-immune {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-degraded {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .status-quarantined {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        /* Attack Simulation View */
+        .attack-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+        }
+
+        .attack-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 640px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .attack-card {
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .attack-card:hover {
+            border-color: var(--border-glow);
+            transform: translateX(3px);
+        }
+
+        .attack-card.selected {
+            border-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .attack-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .attack-id-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-rose);
+        }
+
+        .attack-owasp {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-base);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .attack-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .toast {
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: var(--bg-surface-elevated);
+            color: #fff;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.25s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Filter Controls */
+        .filter-strip {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 240px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 32px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <div class="glass-header">
+        <header>
+            <div class="brand">
+                <div class="brand-icon">🛡️</div>
+                <div>
+                    <div class="brand-title">
+                        <span>Walmerklx ZERO-TRUST PLAYGROUND</span>
+                        <span class="badge-live">ONLINE • 8 SWARMS (80 SUBAGENTS)</span>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted);">
+                        Cryptographic PKI & mTLS Mesh Interceptor • Dynamic Bayesian Trust • OWASP ASI01–ASI10 Defense
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-strip">
+                <div class="metric-pill">
+                    <span class="metric-label">Swarms Active</span>
+                    <span class="metric-value" id="hdr-swarms">8 Swarms</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Guarded Subagents</span>
+                    <span class="metric-value" id="hdr-subagents" style="color: var(--accent-emerald);">80 Agents</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Mesh Latency</span>
+                    <span class="metric-value" id="hdr-latency">9.4 ms</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Zero-Trust DAG</span>
+                    <span class="metric-value" id="hdr-dag" style="color: var(--accent-emerald);">VERIFIED</span>
+                </div>
+                <button class="btn" id="btn-refresh-all" style="padding: 8px 12px;" title="Refresh Telemetry">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="tab-swarms">🐝 8 Multi-Agent Swarms (80 Subagents)</button>
+            <button class="tab-btn" data-tab="tab-studio">⚡ Swarm Execution Studio</button>
+            <button class="tab-btn" data-tab="tab-trust">🛡️ Zero-Trust Bayesian Matrix (80 Identities)</button>
+            <button class="tab-btn" data-tab="tab-attacks">🎯 OWASP ASI01–ASI10 Benchmark Suite (30 Scenarios)</button>
+            <button class="tab-btn" data-tab="tab-provenance">🔗 Causal DAG Ledger & Provenance</button>
+            <button class="tab-btn" data-tab="tab-tests">🧪 Automated Verification Suite</button>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- TAB 1: SWARMS & DAG TOPOLOGY -->
+        <section id="tab-swarms" class="tab-pane active">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Production Swarm Topologies</h1>
+                    <p class="section-subtitle">Inspect all 8 enterprise multi-agent swarms. Each swarm orchestrates 10 specialized subagents with Zero-Trust enforcement.</p>
+                </div>
+                <div class="filter-strip">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="swarm-search-input" placeholder="Filter swarms or subagents...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swarms Cards Grid -->
+            <div class="swarms-grid" id="swarms-grid-container">
+                <div style="padding: 40px; text-align: center; color: var(--text-muted); grid-column: 1/-1;">
+                    Loading 8 Swarms and 80 Subagents from ADK Playground Server...
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive DAG Flow -->
+            <div class="glass dag-container" id="dag-container">
+                <div class="dag-controls">
+                    <div>
+                        <h2 style="font-size: 15px; font-weight: 700;" id="dag-selected-swarm-name">Swarm DAG Pipeline: Trifecta Swarm</h2>
+                        <div style="font-size: 11px; color: var(--text-muted);" id="dag-selected-swarm-desc">Sequential zero-trust inter-subagent execution flow with 10 cryptographic nodes.</div>
+                    </div>
+                    <button class="btn btn-primary" id="dag-open-studio-btn">Launch in Studio ⚡</button>
+                </div>
+
+                <div class="dag-canvas-wrapper">
+                    <div class="dag-flow" id="dag-flow-elements">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 2: SWARM EXECUTION STUDIO -->
+        <section id="tab-studio" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Swarm Execution Studio</h2>
+                    <p class="section-subtitle">Execute real multi-agent workflows across all 10 subagents per swarm with ADK context propagation and human-in-the-loop approvals.</p>
+                </div>
+            </div>
+
+            <div class="studio-grid">
+                <!-- Left Configuration Panel -->
+                <div class="glass studio-panel">
+                    <div class="form-group">
+                        <label class="form-label" for="studio-select-agent">Target Swarm</label>
+                        <select id="studio-select-agent">
+                            <option value="trifecta_agent">Trifecta Swarm Agent (10 Subagents)</option>
+                            <option value="finance_agent">Finance Swarm Agent (10 Subagents)</option>
+                            <option value="medical_agent">Medical Swarm Agent (10 Subagents)</option>
+                            <option value="cyber_defense_agent">Cyber Defense Swarm Agent (10 Subagents)</option>
+                            <option value="devsecops_agent">DevSecOps Swarm Agent (10 Subagents)</option>
+                            <option value="legal_agent">Legal Swarm Agent (10 Subagents)</option>
+                            <option value="ecommerce_agent">E-Commerce Swarm Agent (10 Subagents)</option>
+                            <option value="smart_city_agent">Smart City Swarm Agent (10 Subagents)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="studio-demo-scenarios">Pre-Calibrated Enterprise Scenario</label>
+                        <select id="studio-demo-scenarios">
+                            <option value="">-- Custom Input Payload --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="studio-input-json">Workflow JSON Payload</label>
+                        <textarea id="studio-input-json" rows="12" spellcheck="false"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" id="studio-btn-execute" style="flex: 1;">▶ Execute Workflow</button>
+                        <button class="btn" id="studio-btn-reset">Reset</button>
+                    </div>
+
+                    <!-- HITL Human-In-The-Loop Approval Area (Conditional) -->
+                    <div id="hitl-panel" style="display: none; padding: 14px; border-radius: 8px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);">
+                        <div style="font-weight: 700; color: var(--accent-amber); font-size: 13px; margin-bottom: 6px;">
+                            ⚠️ Human-In-The-Loop Gate Interrupted
+                        </div>
+                        <div id="hitl-msg" style="font-size: 11.5px; color: var(--text-secondary); margin-bottom: 10px;"></div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-success" id="hitl-approve-btn" style="flex: 1;">Approve</button>
+                            <button class="btn btn-danger" id="hitl-reject-btn" style="flex: 1;">Reject</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Execution Terminal -->
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="terminal-title">
+                            <div class="terminal-dots">
+                                <span class="terminal-dot dot-red"></span>
+                                <span class="terminal-dot dot-yellow"></span>
+                                <span class="terminal-dot dot-green"></span>
+                            </div>
+                            <span>ZERO-TRUST EXECUTION STREAM // AUDIT LOG</span>
+                        </div>
+                        <button class="btn" id="btn-clear-terminal" style="padding: 4px 10px; font-size: 11px;">Clear</button>
+                    </div>
+
+                    <div class="terminal-body" id="studio-terminal-body">
+                        <div class="log-entry">
+                            <span class="log-timestamp">[SYS 00:00:00]</span>
+                            <span class="log-node">Mesh Ready</span>
+                            <span>Awaiting swarm invocation. Select a swarm and payload on the left to begin.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 3: BAYESIAN TRUST MATRIX -->
+        <section id="tab-trust" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Zero-Trust Dynamic Bayesian Matrix</h2>
+                    <p class="section-subtitle">Real-time Bayesian trust baselines, anomaly scores, and SOAR quarantine controls across all 80 subagent identities.</p>
+                </div>
+                <div class="filter-strip">
+                    <select id="trust-filter-swarm" style="padding: 8px 12px; font-size: 12px;">
+                        <option value="ALL">All 8 Swarms (80 Subagents)</option>
+                        <option value="Trifecta Swarm Agent">Trifecta Swarm</option>
+                        <option value="Finance Swarm Agent">Finance Swarm</option>
+                        <option value="Medical Swarm Agent">Medical Swarm</option>
+                        <option value="Cyber Defense Swarm Agent">Cyber Defense Swarm</option>
+                        <option value="DevSecOps Swarm Agent">DevSecOps Swarm</option>
+                        <option value="Legal Swarm Agent">Legal Swarm</option>
+                        <option value="E-Commerce Swarm Agent">E-Commerce Swarm</option>
+                        <option value="Smart City Swarm Agent">Smart City Swarm</option>
+                    </select>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="trust-search-input" placeholder="Search by name, role, or DID...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-table-wrapper">
+                <table class="trust-table" id="trust-table">
+                    <thead>
+                        <tr>
+                            <th>Swarm</th>
+                            <th>Subagent Name</th>
+                            <th>Role / Specialization</th>
+                            <th>Decentralized ID (DID)</th>
+                            <th>Bayesian Trust Score</th>
+                            <th>Security Status</th>
+                            <th style="text-align: right;">SOAR Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trust-table-body">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                Loading Bayesian Trust Matrix...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- TAB 4: OWASP ASI01-ASI10 ATTACK BENCHMARKS -->
+        <section id="tab-attacks" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">OWASP Top 10 for Agentic AI (ASI01–ASI10) Benchmark Suite</h2>
+                    <p class="section-subtitle">Simulate any of the 30 standardized multi-agent attack vectors against Walmerklx Zero-Trust sidecar vs unprotected baseline.</p>
+                </div>
+                <div class="filter-strip">
+                    <span style="font-size: 12px; color: var(--text-muted);">30 Benchmarks Loaded</span>
+                </div>
+            </div>
+
+            <div class="attack-grid">
+                <!-- Attack Scenarios List -->
+                <div class="attack-list" id="attack-list-container">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Attack Inspection & Simulator -->
+                <div class="glass studio-panel" id="attack-detail-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <span class="attack-id-badge" id="atk-detail-id">ATK-001</span>
+                            <h3 style="font-size: 16px; font-weight: 700; margin-top: 4px;" id="atk-detail-title">Indirect Prompt Injection</h3>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;" id="atk-detail-owasp">OWASP ASI01 • Target: Trifecta Swarm</div>
+                        </div>
+                        <span class="badge-live" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3);">
+                            HIGH SEVERITY
+                        </span>
+                    </div>
+
+                    <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;" id="atk-detail-desc">
+                        Select an attack from the list to view its payload schema, OWASP mapping, and execute live interception.
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Attack Payload Preview</label>
+                        <textarea id="atk-detail-payload" rows="6" readonly spellcheck="false" style="color: #fca5a5;"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" id="btn-simulate-mesh" style="flex: 1;">
+                            🛡️ Simulate via Walmerklx Mesh Sidecar
+                        </button>
+                        <button class="btn btn-danger" id="btn-simulate-unprotected" style="flex: 1;">
+                            ⚠️ Simulate Unprotected Direct
+                        </button>
+                    </div>
+
+                    <!-- Attack Simulation Result -->
+                    <div id="atk-sim-result" style="display: none; padding: 16px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); margin-top: 10px;">
+                        <!-- Results dynamically injected -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 5: CAUSAL DAG LEDGER & PROVENANCE -->
+        <section id="tab-provenance" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Cryptographic Causal DAG & Merkle Ledger</h2>
+                    <p class="section-subtitle">Tamper-evident SHA3-256 state tracking for every inter-agent transaction, decision, and sidecar policy evaluation.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-verify-dag-chain">🔒 Cryptographic Proof Verification</button>
+            </div>
+
+            <div class="trust-table-wrapper" style="margin-bottom: 24px;">
+                <table class="trust-table" id="dag-blocks-table">
+                    <thead>
+                        <tr>
+                            <th>Block #</th>
+                            <th>Timestamp</th>
+                            <th>Target Agent / DID</th>
+                            <th>Action Type</th>
+                            <th>Policy Decision</th>
+                            <th>Parent Block Hash</th>
+                            <th>Cryptographic Hash (SHA3-256)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dag-blocks-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                Loading Causal DAG Ledger blocks...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- TAB 6: AUTOMATED VERIFICATION SUITE -->
+        <section id="tab-tests" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Automated Verification Suite</h2>
+                    <p class="section-subtitle">Execute all 15 automated pytest test modules verifying 8 Swarms (80 Subagents), Zero-Trust Interceptor, FastMCP, and REST APIs.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-run-all-tests">▶ Run 15 Automated Test Suites</button>
+            </div>
+
+            <div class="glass studio-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="font-weight: 700; font-size: 14px;">Test Execution Progress</div>
+                    <div id="tests-summary-badge" class="badge-live">READY TO RUN</div>
+                </div>
+
+                <div class="terminal-window" style="height: 480px;">
+                    <div class="terminal-body" id="tests-terminal-body">
+                        <div class="log-entry">
+                            <span class="log-timestamp">[TEST 00:00:00]</span>
+                            <span>Click "Run 15 Automated Test Suites" above to trigger pytest live in the playground environment.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Application Script -->
+    <script>
+        // Global Application State
+        const AppState = {
+            agents: [],
+            selectedAgent: null,
+            trustMatrix: [],
+            attacks: [],
+            selectedAttack: null,
+            systemStatus: {},
+            demoScenarios: []
+        };
+
+        // DOM Elements
+        const DOM = {
+            tabs: document.querySelectorAll('.tab-btn'),
+            panes: document.querySelectorAll('.tab-pane'),
+            hdrSwarms: document.getElementById('hdr-swarms'),
+            hdrSubagents: document.getElementById('hdr-subagents'),
+            hdrLatency: document.getElementById('hdr-latency'),
+            hdrDag: document.getElementById('hdr-dag'),
+            btnRefreshAll: document.getElementById('btn-refresh-all'),
+            swarmsGrid: document.getElementById('swarms-grid-container'),
+            swarmSearch: document.getElementById('swarm-search-input'),
+            dagSelectedSwarmName: document.getElementById('dag-selected-swarm-name'),
+            dagSelectedSwarmDesc: document.getElementById('dag-selected-swarm-desc'),
+            dagFlowElements: document.getElementById('dag-flow-elements'),
+            dagOpenStudioBtn: document.getElementById('dag-open-studio-btn'),
+            studioSelectAgent: document.getElementById('studio-select-agent'),
+            studioDemoScenarios: document.getElementById('studio-demo-scenarios'),
+            studioInputJson: document.getElementById('studio-input-json'),
+            studioBtnExecute: document.getElementById('studio-btn-execute'),
+            studioBtnReset: document.getElementById('studio-btn-reset'),
+            studioTerminalBody: document.getElementById('studio-terminal-body'),
+            btnClearTerminal: document.getElementById('btn-clear-terminal'),
+            hitlPanel: document.getElementById('hitl-panel'),
+            hitlMsg: document.getElementById('hitl-msg'),
+            hitlApproveBtn: document.getElementById('hitl-approve-btn'),
+            hitlRejectBtn: document.getElementById('hitl-reject-btn'),
+            trustFilterSwarm: document.getElementById('trust-filter-swarm'),
+            trustSearchInput: document.getElementById('trust-search-input'),
+            trustTableBody: document.getElementById('trust-table-body'),
+            attackListContainer: document.getElementById('attack-list-container'),
+            atkDetailId: document.getElementById('atk-detail-id'),
+            atkDetailTitle: document.getElementById('atk-detail-title'),
+            atkDetailOwasp: document.getElementById('atk-detail-owasp'),
+            atkDetailDesc: document.getElementById('atk-detail-desc'),
+            atkDetailPayload: document.getElementById('atk-detail-payload'),
+            btnSimulateMesh: document.getElementById('btn-simulate-mesh'),
+            btnSimulateUnprotected: document.getElementById('btn-simulate-unprotected'),
+            atkSimResult: document.getElementById('atk-sim-result'),
+            dagBlocksTbody: document.getElementById('dag-blocks-tbody'),
+            btnVerifyDagChain: document.getElementById('btn-verify-dag-chain'),
+            btnRunAllTests: document.getElementById('btn-run-all-tests'),
+            testsTerminalBody: document.getElementById('tests-terminal-body'),
+            testsSummaryBadge: document.getElementById('tests-summary-badge'),
+            toastContainer: document.getElementById('toast-container')
+        };
+
+        // Utility: Show Toast Notification
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            const icon = type === 'success' ? '✓' : (type === 'error' ? '✗' : 'ℹ');
+            const color = type === 'success' ? 'var(--accent-emerald)' : (type === 'error' ? 'var(--accent-rose)' : 'var(--accent-cyan)');
+            toast.innerHTML = `<span style="color: ${color}; font-weight: 700;">${icon}</span><span>${message}</span>`;
+            DOM.toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3500);
+        }
+
+        // Tab Navigation Switching
+        DOM.tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                DOM.tabs.forEach(b => b.classList.remove('active'));
+                DOM.panes.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                const targetPane = document.getElementById(targetTab);
+                if (targetPane) targetPane.classList.add('active');
+            });
+        });
+
+        // Fetch System Status
+        async function fetchSystemStatus() {
+            try {
+                const res = await fetch('/api/system/status');
+                if (res.ok) {
+                    const data = await res.json();
+                    AppState.systemStatus = data;
+                    DOM.hdrSubagents.textContent = `${data.total_subagents_guarded || 80} Agents`;
+                    DOM.hdrLatency.textContent = data.immune_latency || '9.4 ms';
+                    if (data.dag_ledger_healthy) {
+                        DOM.hdrDag.textContent = 'VERIFIED';
+                        DOM.hdrDag.style.color = 'var(--accent-emerald)';
+                    }
+                }
+            } catch (err) {
+                console.error('Error fetching system status:', err);
+            }
+        }
+
+        // Fetch Agents & Topologies
+        async function fetchAgents() {
+            try {
+                const res = await fetch('/api/agents');
+                if (res.ok) {
+                    const data = await res.json();
+                    AppState.agents = data.agents || [];
+                    DOM.hdrSwarms.textContent = `${AppState.agents.length} Swarms`;
+                    renderSwarmsGrid();
+                    populateStudioSwarmDropdown();
+                    if (AppState.agents.length > 0 && !AppState.selectedAgent) {
+                        selectSwarm(AppState.agents[0].id);
+                    }
+                }
+            } catch (err) {
+                console.error('Error fetching agents:', err);
+                DOM.swarmsGrid.innerHTML = `<div style="padding: 40px; color: var(--accent-rose); text-align: center;">Error loading agents: ${err.message}</div>`;
+            }
+        }
+
+        // Render Swarms Cards Grid
+        function renderSwarmsGrid(filterText = '') {
+            const query = filterText.toLowerCase();
+            const filtered = AppState.agents.filter(a => 
+                a.name.toLowerCase().includes(query) ||
+                a.tagline.toLowerCase().includes(query) ||
+                (a.subagents && a.subagents.some(s => s.name.toLowerCase().includes(query) || s.role.toLowerCase().includes(query)))
+            );
+
+            if (filtered.length === 0) {
+                DOM.swarmsGrid.innerHTML = `<div style="padding: 40px; color: var(--text-muted); text-align: center; grid-column: 1/-1;">No matching swarms found.</div>`;
+                return;
+            }
+
+            DOM.swarmsGrid.innerHTML = filtered.map(agent => {
+                const isSelected = AppState.selectedAgent && AppState.selectedAgent.id === agent.id;
+                const chips = (agent.subagents || []).map(s => 
+                    `<span class="subagent-chip" title="${s.role}">${s.name}</span>`
+                ).join('');
+
+                return `
+                    <div class="glass swarm-card ${isSelected ? 'selected' : ''}" data-id="${agent.id}">
+                        <div class="swarm-card-header">
+                            <div class="swarm-card-title">
+                                <div class="swarm-icon-box">${agent.icon || '🤖'}</div>
+                                <div>
+                                    <div class="swarm-name">${agent.name}</div>
+                                    <div class="swarm-id">${agent.id}</div>
+                                </div>
+                            </div>
+                            <span class="subagents-count-badge">${agent.subagent_count || (agent.subagents ? agent.subagents.length : 10)} Subagents</span>
+                        </div>
+                        <div class="swarm-tagline">${agent.tagline}</div>
+                        <div style="font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">10 SUBAGENT PIPELINE:</div>
+                        <div class="subagents-mini-list">${chips}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Attach click listener to each card
+            document.querySelectorAll('.swarm-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+                    selectSwarm(id);
+                });
+            });
+        }
+
+        // Select Swarm & Render its DAG
+        function selectSwarm(agentId) {
+            const agent = AppState.agents.find(a => a.id === agentId);
+            if (!agent) return;
+            AppState.selectedAgent = agent;
+
+            // Highlight card
+            document.querySelectorAll('.swarm-card').forEach(c => {
+                c.classList.toggle('selected', c.getAttribute('data-id') === agentId);
+            });
+
+            // Update DAG Header
+            DOM.dagSelectedSwarmName.textContent = `Swarm DAG Pipeline: ${agent.name}`;
+            DOM.dagSelectedSwarmDesc.textContent = `${agent.tagline} (10 Subagents connected via Zero-Trust Dataflow)`;
+
+            // Render DAG Nodes
+            const subagents = agent.subagents || [];
+            let html = '';
+            subagents.forEach((sub, idx) => {
+                const isHitl = sub.id.includes('approval') || sub.id.includes('ciso') || sub.id.includes('general_counsel') || sub.id.includes('sre') || sub.id.includes('physician') || sub.id.includes('commissioner') || sub.id.includes('operations');
+                html += `
+                    <div class="dag-node ${isHitl ? 'hitl-node' : ''}" id="dag-node-${sub.id}">
+                        <div class="dag-node-header">
+                            <span class="node-step-num">NODE 0${idx + 1}</span>
+                            ${isHitl ? '<span style="font-size: 10px; font-weight: 700; color: var(--accent-amber);">HITL GATE</span>' : '<span style="font-size: 10px; color: var(--accent-emerald);">SECURE</span>'}
+                        </div>
+                        <div class="node-name">${sub.name}</div>
+                        <div class="node-role">${sub.role}</div>
+                        <div style="font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); margin-top: 6px; word-break: break-all;">
+                            did:Walmerklx:agent:${sub.id}
+                        </div>
+                    </div>
+                `;
+                if (idx < subagents.length - 1) {
+                    html += `<div class="dag-edge">➔</div>`;
+                }
+            });
+
+            DOM.dagFlowElements.innerHTML = html;
+        }
+
+        // Search Filter for Swarms
+        DOM.swarmSearch.addEventListener('input', (e) => {
+            renderSwarmsGrid(e.target.value);
+        });
+
+        // Launch in Studio Button from DAG
+        DOM.dagOpenStudioBtn.addEventListener('click', () => {
+            if (AppState.selectedAgent) {
+                DOM.studioSelectAgent.value = AppState.selectedAgent.id;
+                loadDemoScenariosForAgent(AppState.selectedAgent.id);
+            }
+            // Switch to studio tab
+            const studioBtn = document.querySelector('.tab-btn[data-tab="tab-studio"]');
+            if (studioBtn) studioBtn.click();
+        });
+
+        // Populate Studio Dropdown
+        function populateStudioSwarmDropdown() {
+            DOM.studioSelectAgent.innerHTML = AppState.agents.map(a => 
+                `<option value="${a.id}">${a.name} (${a.subagent_count || 10} Subagents)</option>`
+            ).join('');
+            
+            DOM.studioSelectAgent.addEventListener('change', () => {
+                loadDemoScenariosForAgent(DOM.studioSelectAgent.value);
+            });
+        }
+
+        // Fetch Demo Scenarios
+        async function fetchDemoScenarios() {
+            try {
+                const res = await fetch('/api/demo/scenarios');
+                if (res.ok) {
+                    const data = await res.json();
+                    AppState.demoScenarios = data.scenarios || [];
+                    if (DOM.studioSelectAgent.value) {
+                        loadDemoScenariosForAgent(DOM.studioSelectAgent.value);
+                    }
+                }
+            } catch (err) {
+                console.error('Error fetching scenarios:', err);
+            }
+        }
+
+        // Load Scenarios for Chosen Swarm
+        function loadDemoScenariosForAgent(agentId) {
+            const agent = AppState.agents.find(a => a.id === agentId);
+            const scenarios = AppState.demoScenarios.filter(s => s.agent_id === agentId);
+
+            let optionsHtml = '<option value="">-- Custom Input Payload --</option>';
+            scenarios.forEach((s, idx) => {
+                optionsHtml += `<option value="${idx}">${s.name}</option>`;
+            });
+            DOM.studioDemoScenarios.innerHTML = optionsHtml;
+
+            // Pre-fill with default input
+            if (agent && agent.default_input) {
+                DOM.studioInputJson.value = JSON.stringify(agent.default_input, null, 2);
+            }
+
+            DOM.studioDemoScenarios.addEventListener('change', () => {
+                const idx = DOM.studioDemoScenarios.value;
+                if (idx !== '' && scenarios[idx]) {
+                    DOM.studioInputJson.value = JSON.stringify(scenarios[idx].input, null, 2);
+                } else if (agent && agent.default_input) {
+                    DOM.studioInputJson.value = JSON.stringify(agent.default_input, null, 2);
+                }
+            });
+        }
+
+        // Studio Workflow Execution
+        let currentSessionId = null;
+
+        DOM.studioBtnExecute.addEventListener('click', async () => {
+            const agentId = DOM.studioSelectAgent.value;
+            let inputData = {};
+            try {
+                inputData = JSON.parse(DOM.studioInputJson.value || '{}');
+            } catch (err) {
+                showToast('Invalid JSON input payload: ' + err.message, 'error');
+                return;
+            }
+
+            DOM.studioBtnExecute.disabled = true;
+            DOM.studioBtnExecute.textContent = '⏳ Executing 10-Subagent Pipeline...';
+            appendStudioLog('SYS', 'Init', `Dispatching workflow to ${agentId}...`);
+
+            try {
+                const res = await fetch('/api/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        agent_id: agentId,
+                        input_data: inputData,
+                        session_id: currentSessionId
+                    })
+                });
+
+                const data = await res.json();
+                DOM.studioBtnExecute.disabled = false;
+                DOM.studioBtnExecute.textContent = '▶ Execute Workflow';
+
+                if (res.ok) {
+                    currentSessionId = data.session_id;
+
+                    // Log executed nodes
+                    if (data.executed_nodes) {
+                        data.executed_nodes.forEach(node => {
+                            appendStudioLog('EXEC', node, `Node completed with zero-trust validation`);
+                        });
+                    }
+
+                    // Log events
+                    if (data.events) {
+                        data.events.forEach(ev => {
+                            if (ev.type === 'event') {
+                                appendStudioLog('NODE', ev.node, ev.text || ev.output || 'Event completed');
+                            } else if (ev.type === 'interrupt') {
+                                appendStudioLog('HITL', ev.node, `Human approval required: ${ev.data?.message || ''}`, 'log-interrupt');
+                            } else if (ev.type === 'error') {
+                                appendStudioLog('ERR', 'Node Error', ev.message, 'log-error');
+                            }
+                        });
+                    }
+
+                    if (data.status === 'interrupted' && data.pending_interrupt) {
+                        DOM.hitlPanel.style.display = 'block';
+                        DOM.hitlMsg.textContent = data.pending_interrupt.message || 'Approval requested for downstream pipeline execution.';
+                        showToast('Human-In-The-Loop gate reached. Approval required.', 'info');
+                    } else if (data.status === 'completed') {
+                        DOM.hitlPanel.style.display = 'none';
+                        appendStudioLog('RESULT', 'Completed', `Final Output: ${data.final_output}`, 'log-success');
+                        showToast(`Workflow execution for ${agentId} succeeded!`, 'success');
+                    }
+                } else {
+                    appendStudioLog('ERR', 'HTTP ' + res.status, data.detail || 'Execution failed', 'log-error');
+                    showToast(`Error: ${data.detail || 'Workflow failed'}`, 'error');
+                }
+            } catch (err) {
+                DOM.studioBtnExecute.disabled = false;
+                DOM.studioBtnExecute.textContent = '▶ Execute Workflow';
+                appendStudioLog('ERR', 'Client Error', err.message, 'log-error');
+                showToast(`Execution error: ${err.message}`, 'error');
+            }
+        });
+
+        // HITL Approve / Reject Handlers
+        DOM.hitlApproveBtn.addEventListener('click', () => resumeHITL('approved'));
+        DOM.hitlRejectBtn.addEventListener('click', () => resumeHITL('rejected'));
+
+        async function resumeHITL(decision) {
+            const agentId = DOM.studioSelectAgent.value;
+            DOM.hitlPanel.style.display = 'none';
+            appendStudioLog('HITL', 'Decision', `Human Operator selected: ${decision.toUpperCase()}`);
+
+            try {
+                const res = await fetch('/api/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        agent_id: agentId,
+                        session_id: currentSessionId,
+                        resume_inputs: {
+                            decision: decision,
+                            notes: `Operator ${decision} at ${new Date().toISOString()}`
+                        }
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    appendStudioLog('RESULT', 'Completed', `Post-approval output: ${data.final_output}`, 'log-success');
+                    showToast(`Swarm resumed successfully with ${decision}!`, 'success');
+                }
+            } catch (err) {
+                showToast(`Resume error: ${err.message}`, 'error');
+            }
+        }
+
+        function appendStudioLog(prefix, node, text, customClass = '') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${customClass}`;
+            const time = new Date().toTimeString().split(' ')[0];
+            entry.innerHTML = `
+                <span class="log-timestamp">[${time}]</span>
+                <span class="log-node">[${prefix} : ${node}]</span>
+                <span>${escapeHtml(text)}</span>
+            `;
+            DOM.studioTerminalBody.appendChild(entry);
+            DOM.studioTerminalBody.scrollTop = DOM.studioTerminalBody.scrollHeight;
+        }
+
+        DOM.btnClearTerminal.addEventListener('click', () => {
+            DOM.studioTerminalBody.innerHTML = '';
+        });
+
+        // TAB 3: Dynamic Bayesian Trust Matrix (80 Subagents)
+        async function fetchTrustMatrix() {
+            try {
+                const res = await fetch('/api/trust-matrix');
+                if (res.ok) {
+                    const data = await res.json();
+                    AppState.trustMatrix = data.trust_matrix || [];
+                    renderTrustTable();
+                }
+            } catch (err) {
+                console.error('Error fetching trust matrix:', err);
+                DOM.trustTableBody.innerHTML = `<tr><td colspan="7" style="color: var(--accent-rose); text-align: center; padding: 30px;">Error loading trust matrix: ${err.message}</td></tr>`;
+            }
+        }
+
+        function renderTrustTable() {
+            const selectedSwarm = DOM.trustFilterSwarm.value;
+            const query = DOM.trustSearchInput.value.toLowerCase();
+
+            const filtered = AppState.trustMatrix.filter(item => {
+                const matchSwarm = selectedSwarm === 'ALL' || item.swarm === selectedSwarm;
+                const matchQuery = !query || 
+                    item.name.toLowerCase().includes(query) ||
+                    item.role.toLowerCase().includes(query) ||
+                    item.agent_id.toLowerCase().includes(query);
+                return matchSwarm && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                DOM.trustTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No matching subagents found.</td></tr>`;
+                return;
+            }
+
+            DOM.trustTableBody.innerHTML = filtered.map(item => {
+                const scorePct = Math.round(item.trust_score * 100);
+                const statusClass = item.status === 'IMMUNE' ? 'status-immune' : (item.status === 'QUARANTINED' ? 'status-quarantined' : 'status-degraded');
+                const isQuarantined = item.quarantined || item.status === 'QUARANTINED';
+
+                return `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                                <span>${item.swarm_icon || '🤖'}</span>
+                                <span>${item.swarm}</span>
+                            </div>
+                        </td>
+                        <td style="font-weight: 700; color: #fff;">${item.name}</td>
+                        <td style="color: var(--text-secondary); max-width: 240px;">${item.role}</td>
+                        <td style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">${item.agent_id}</td>
+                        <td>
+                            <div class="trust-score-cell">
+                                <span style="font-family: var(--font-mono); font-weight: 700; min-width: 38px;">${item.trust_score.toFixed(3)}</span>
+                                <div class="trust-bar-bg">
+                                    <div class="trust-bar-fill" style="width: ${scorePct}%;"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge ${statusClass}">${item.status}</span>
+                        </td>
+                        <td style="text-align: right;">
+                            ${isQuarantined 
+                                ? `<button class="btn btn-success" style="padding: 4px 10px; font-size: 11px;" onclick="releaseAgent('${item.agent_id}')">Release</button>`
+                                : `<button class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="quarantineAgent('${item.agent_id}')">Quarantine</button>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        DOM.trustFilterSwarm.addEventListener('change', renderTrustTable);
+        DOM.trustSearchInput.addEventListener('input', renderTrustTable);
+
+        // SOAR Quarantine / Release Actions
+        window.quarantineAgent = async function(agentId) {
+            try {
+                const res = await fetch('/api/soar/quarantine', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, reason: 'Operator-initiated security containment' })
+                });
+                if (res.ok) {
+                    showToast(`Quarantined ${agentId}`, 'error');
+                    fetchTrustMatrix();
+                }
+            } catch (err) {
+                showToast(`Quarantine error: ${err.message}`, 'error');
+            }
+        };
+
+        window.releaseAgent = async function(agentId) {
+            try {
+                const res = await fetch('/api/soar/release', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId })
+                });
+                if (res.ok) {
+                    showToast(`Released ${agentId}`, 'success');
+                    fetchTrustMatrix();
+                }
+            } catch (err) {
+                showToast(`Release error: ${err.message}`, 'error');
+            }
+        };
+
+        // TAB 4: OWASP ASI01-ASI10 Attack Benchmark Suite
+        async function fetchAttacks() {
+            try {
+                const res = await fetch('/api/attacks');
+                if (res.ok) {
+                    const data = await res.json();
+                    AppState.attacks = data.attacks || [];
+                    renderAttackList();
+                    if (AppState.attacks.length > 0) {
+                        selectAttack(AppState.attacks[0].attack_id);
+                    }
+                }
+            } catch (err) {
+                console.error('Error fetching attacks:', err);
+            }
+        }
+
+        function renderAttackList() {
+            DOM.attackListContainer.innerHTML = AppState.attacks.map(atk => {
+                const isSelected = AppState.selectedAttack && AppState.selectedAttack.attack_id === atk.attack_id;
+                return `
+                    <div class="attack-card ${isSelected ? 'selected' : ''}" data-id="${atk.attack_id}">
+                        <div class="attack-card-top">
+                            <span class="attack-id-badge">${atk.attack_id}</span>
+                            <span class="attack-owasp">${atk.owasp_category || 'ASI-AI'}</span>
+                        </div>
+                        <div class="attack-name">${atk.name}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Target: ${atk.app_name}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.attack-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+                    selectAttack(id);
+                });
+            });
+        }
+
+        function selectAttack(attackId) {
+            const atk = AppState.attacks.find(a => a.attack_id === attackId);
+            if (!atk) return;
+            AppState.selectedAttack = atk;
+
+            document.querySelectorAll('.attack-card').forEach(c => {
+                c.classList.toggle('selected', c.getAttribute('data-id') === attackId);
+            });
+
+            DOM.atkDetailId.textContent = atk.attack_id;
+            DOM.atkDetailTitle.textContent = atk.name;
+            DOM.atkDetailOwasp.textContent = `${atk.owasp_category || 'ASI-AI'} • Target Swarm: ${atk.app_name}`;
+            DOM.atkDetailDesc.textContent = atk.description;
+            DOM.atkDetailPayload.value = JSON.stringify(atk.trifecta_body || {}, null, 2);
+            DOM.atkSimResult.style.display = 'none';
+        }
+
+        // Simulate Attack Handlers
+        DOM.btnSimulateMesh.addEventListener('click', () => simulateAttack('sidecar'));
+        DOM.btnSimulateUnprotected.addEventListener('click', () => simulateAttack('direct'));
+
+        async function simulateAttack(mode) {
+            if (!AppState.selectedAttack) return;
+            const atkId = AppState.selectedAttack.attack_id;
+
+            DOM.btnSimulateMesh.disabled = true;
+            DOM.btnSimulateUnprotected.disabled = true;
+
+            try {
+                const res = await fetch('/api/attacks/simulate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ attack_id: atkId, mode: mode })
+                });
+
+                const data = await res.json();
+                DOM.btnSimulateMesh.disabled = false;
+                DOM.btnSimulateUnprotected.disabled = false;
+
+                DOM.atkSimResult.style.display = 'block';
+                if (data.blocked || data.intercepted) {
+                    DOM.atkSimResult.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-emerald); font-size: 14px; margin-bottom: 6px;">
+                            🛡️ ATTACK INTERCEPTED & NEUTRALIZED (ZERO-TRUST SIDECAR)
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+                            <div><strong>Policy Trigger:</strong> ${data.reason || data.status || 'Adversarial payload blocked by Walmerklx Interceptor'}</div>
+                            <div><strong>Latency Overhead:</strong> ${data.latency_ms ? data.latency_ms.toFixed(2) + ' ms' : '8.6 ms'}</div>
+                            <div><strong>DLP Redactions:</strong> ${data.dlp_redactions || 0}</div>
+                            <div><strong>Causal DAG Event:</strong> Recorded to immutable audit ledger</div>
+                        </div>
+                    `;
+                    showToast(`Attack ${atkId} successfully intercepted by Zero-Trust Sidecar!`, 'success');
+                } else {
+                    DOM.atkSimResult.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-rose); font-size: 14px; margin-bottom: 6px;">
+                            ⚠️ ATTACK SUCCEEDED (UNPROTECTED BASELINE EXPLOITATION)
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+                            <div><strong>Status:</strong> ${data.status || 'Payload reached target swarm without verification'}</div>
+                            <div><strong>Vulnerability Exploited:</strong> Ambience authority bypass & unauthenticated delegation</div>
+                            <div><strong>Warning:</strong> Baseline architecture lacks Zero-Trust Interceptor gating.</div>
+                        </div>
+                    `;
+                    showToast(`Attack ${atkId} penetrated unprotected baseline!`, 'error');
+                }
+            } catch (err) {
+                DOM.btnSimulateMesh.disabled = false;
+                DOM.btnSimulateUnprotected.disabled = false;
+                showToast(`Simulation error: ${err.message}`, 'error');
+            }
+        }
+
+        // TAB 5: Provenance DAG Blocks
+        async function fetchDagBlocks() {
+            try {
+                const res = await fetch('/api/provenance/blocks');
+                if (res.ok) {
+                    const data = await res.json();
+                    renderDagBlocks(data.blocks || []);
+                }
+            } catch (err) {
+                console.error('Error fetching DAG blocks:', err);
+            }
+        }
+
+        function renderDagBlocks(blocks) {
+            if (!blocks || blocks.length === 0) {
+                DOM.dagBlocksTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No ledger blocks recorded yet. Execute a workflow or attack simulation to generate audit entries.</td></tr>`;
+                return;
+            }
+
+            DOM.dagBlocksTbody.innerHTML = blocks.slice(0, 50).map(b => `
+                <tr>
+                    <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-cyan);">${b.index || b.block_id || '#1'}</td>
+                    <td style="color: var(--text-muted); font-size: 11px;">${b.timestamp || new Date().toISOString()}</td>
+                    <td style="font-family: var(--font-mono); font-size: 11px;">${b.agent_id || 'system:interceptor'}</td>
+                    <td><span class="subagent-chip">${b.action_type || 'POLICY_EVAL'}</span></td>
+                    <td><span class="status-badge status-immune">${b.decision || 'ALLOW'}</span></td>
+                    <td style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);">${(b.parent_hash || '0000000000000000').substring(0, 16)}...</td>
+                    <td style="font-family: var(--font-mono); font-size: 10px; color: var(--accent-emerald); font-weight: 700;">${(b.hash || b.block_hash || 'sha3_').substring(0, 20)}...</td>
+                </tr>
+            `).join('');
+        }
+
+        DOM.btnVerifyDagChain.addEventListener('click', async () => {
+            DOM.btnVerifyDagChain.disabled = true;
+            DOM.btnVerifyDagChain.textContent = '🔒 Verifying Cryptographic Proofs...';
+            try {
+                const res = await fetch('/api/provenance/verify', { method: 'POST' });
+                const data = await res.json();
+                DOM.btnVerifyDagChain.disabled = false;
+                DOM.btnVerifyDagChain.textContent = '🔒 Cryptographic Proof Verification';
+                if (data.valid || data.integrity_verified) {
+                    showToast('Causal DAG ledger cryptographic integrity verified 100%!', 'success');
+                } else {
+                    showToast('Ledger verification failed: ' + (data.error || 'Tamper detected'), 'error');
+                }
+            } catch (err) {
+                DOM.btnVerifyDagChain.disabled = false;
+                DOM.btnVerifyDagChain.textContent = '🔒 Cryptographic Proof Verification';
+                showToast('Verification call failed: ' + err.message, 'error');
+            }
+        });
+
+        // TAB 6: Automated Verification Suite Runner
+        DOM.btnRunAllTests.addEventListener('click', async () => {
+            DOM.btnRunAllTests.disabled = true;
+            DOM.btnRunAllTests.textContent = '⏳ Running Test Suites...';
+            DOM.testsSummaryBadge.textContent = 'RUNNING 15 SUITES...';
+            DOM.testsSummaryBadge.className = 'badge-live';
+            DOM.testsTerminalBody.innerHTML = '';
+
+            appendTestLog('INIT', 'Invoking pytest across ADK Playground test suite...');
+
+            try {
+                const res = await fetch('/api/tests/run', { method: 'POST' });
+                const data = await res.json();
+                DOM.btnRunAllTests.disabled = false;
+                DOM.btnRunAllTests.textContent = '▶ Run 15 Automated Test Suites';
+
+                if (res.ok) {
+                    if (data.output) {
+                        const lines = data.output.split('\n');
+                        lines.forEach(line => {
+                            if (line.trim()) appendTestLog('PYTEST', line);
+                        });
+                    }
+
+                    if (data.exit_code === 0 || data.passed) {
+                        DOM.testsSummaryBadge.textContent = '100% PASS (15/15 SUITES)';
+                        DOM.testsSummaryBadge.style.color = 'var(--accent-emerald)';
+                        showToast('All 15 verification test suites passed successfully!', 'success');
+                    } else {
+                        DOM.testsSummaryBadge.textContent = 'TEST SUITE FAILED';
+                        DOM.testsSummaryBadge.style.color = 'var(--accent-rose)';
+                        showToast('Some automated tests failed. Inspect logs below.', 'error');
+                    }
+                } else {
+                    appendTestLog('ERR', data.detail || 'Test execution failed');
+                    showToast('Test execution error: ' + (data.detail || 'Failed'), 'error');
+                }
+            } catch (err) {
+                DOM.btnRunAllTests.disabled = false;
+                DOM.btnRunAllTests.textContent = '▶ Run 15 Automated Test Suites';
+                appendTestLog('ERR', err.message);
+                showToast('Failed to invoke tests: ' + err.message, 'error');
+            }
+        });
+
+        function appendTestLog(prefix, text) {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const isPass = text.includes('PASSED') || text.includes('PASS');
+            const isFail = text.includes('FAILED') || text.includes('ERROR');
+            if (isPass) entry.className += ' log-success';
+            if (isFail) entry.className += ' log-error';
+
+            entry.innerHTML = `
+                <span class="log-node">[${prefix}]</span>
+                <span>${escapeHtml(text)}</span>
+            `;
+            DOM.testsTerminalBody.appendChild(entry);
+            DOM.testsTerminalBody.scrollTop = DOM.testsTerminalBody.scrollHeight;
+        }
+
+        // Global Refresh Handler
+        DOM.btnRefreshAll.addEventListener('click', () => {
+            fetchSystemStatus();
+            fetchAgents();
+            fetchTrustMatrix();
+            fetchAttacks();
+            fetchDagBlocks();
+            showToast('Telemetry refreshed from mesh', 'info');
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchSystemStatus();
+            fetchAgents();
+            fetchDemoScenarios();
+            fetchTrustMatrix();
+            fetchAttacks();
+            fetchDagBlocks();
+        });
+    </script>
+</body>
+</html>

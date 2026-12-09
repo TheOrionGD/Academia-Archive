@@ -1,0 +1,35 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/walmerklx_system/ADK_Playground/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/walmerklx_system",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/common",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/cyber_defense_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/devsecops_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/ecommerce_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/finance_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/legal_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/medical_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/smart_city_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/trifecta_agent",
+    "${workspaceFolder}/walmerklx_system/Mesh/src"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/walmerklx_system",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/common",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/cyber_defense_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/devsecops_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/ecommerce_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/finance_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/legal_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/medical_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/smart_city_agent",
+    "${workspaceFolder}/walmerklx_system/ADK_Playground/agents/trifecta_agent",
+    "${workspaceFolder}/walmerklx_system/Mesh/src"
+  ]
+}

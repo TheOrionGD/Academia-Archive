@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_inventory_optimizer",
+  "subagent_id": "inventory_optimizer",
+  "name": "Economic Order Quantity Optimizer",
+  "role": "Computes optimal reorder volume, safety stock cushions, and carrying cost",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:f1a307a89e2742f38e1412fb519e6387",
+  "directory": "certs/ecommerce_agent_inventory_optimizer",
+  "cert_fingerprint_sha256": "e2551a73500d547fcfa9e97abe2f854acf12f24d4d144c413cf4aa4c179173e1",
+  "serial_number": "72706631887577073422259248558470544126542221192",
+  "not_before": "2026-10-25T04:14:12+00:00",
+  "not_after": "2027-10-25T04:14:12+00:00",
+  "valid": true
+}

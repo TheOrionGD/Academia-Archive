@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_water_drainage_auditor",
+  "subagent_id": "water_drainage_auditor",
+  "name": "Stormwater & Flood Defense Auditor",
+  "role": "Monitors retention reservoirs, pump stations, and drainage capacity",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:001c0e30947b4f9d8b7c9c3edb440fc5",
+  "directory": "certs/smart_city_agent_water_drainage_auditor",
+  "cert_fingerprint_sha256": "6e2a69156281e72c2b95a7b5e71cb35f85eb82827de25dd7659a8742380fd444",
+  "serial_number": "467626739631480023680558480195625071031066165472",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

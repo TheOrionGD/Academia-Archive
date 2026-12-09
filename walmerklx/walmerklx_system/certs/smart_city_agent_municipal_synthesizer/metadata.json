@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_municipal_synthesizer",
+  "subagent_id": "municipal_synthesizer",
+  "name": "Metropolitan Operations Synthesizer",
+  "role": "Constructs coordinated utility load shifts and public warning broadcasts",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e4d33692ad9a4dfc9f7b3dc54bc6652c",
+  "directory": "certs/smart_city_agent_municipal_synthesizer",
+  "cert_fingerprint_sha256": "2d3e179315566e4b7c1ae21027cf6fe5996db82fbd62bcc5c73f3b01e1ebda6e",
+  "serial_number": "453058352148986916117596649429953264593365645527",
+  "not_before": "2026-10-25T04:14:14+00:00",
+  "not_after": "2027-10-25T04:14:14+00:00",
+  "valid": true
+}

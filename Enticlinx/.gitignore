@@ -1,0 +1,191 @@
+# =============================================================================
+# Enticlinx Master .gitignore (Optimized for RBAC & ML Workflow)
+# =============================================================================
+
+# ── 🔐 SENSITIVE & SECRETS ──────────────────────────────────────────────────
+# Never commit secrets, environment variables, or private keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cert
+*.crt
+
+# Service Keys & Firebase (Legacy or specific)
+serviceAccountKey.json
+firebase-adminsdk*.json
+secrets.json
+credentials.json
+
+# ── 🐍 PYTHON (Backend) ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+python_env/
+Enticlinx/  # If this is the local venv name found in root
+
+# Testing & Coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pdm-build/
+.pdm-python/
+
+# Type Checking
+.mypy_cache/
+.pyre/
+.ruff_cache/
+pyrightconfig.json
+
+# ── 🧠 ML / AI ARTIFACTS ────────────────────────────────────────────────────
+# Ignore large generated model files and indices
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.faiss
+*.index
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Ignore data cache but keep the raw CSV if it's the source of truth
+# Backend/icd_index.faiss  # Explicitly ignore indices
+# Backend/icd_embeddings.npy
+
+# ── 🌐 NODE / FRONTEND ──────────────────────────────────────────────────────
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/build/
+.npm/
+.eslintcache
+.stylelintcache
+.vite/
+.next/
+.turbo/
+.vercel/
+
+# ── ⚙️ SYSTEM & IDE ──────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.cursor/
+
+# ── 📝 LOGS & REPORTS ───────────────────────────────────────────────────────
+*.log
+backend.log
+backend_*.log
+Enticlinx_System_Report.txt
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ── 🧪 MISC ──────────────────────────────────────────────────────────────────
+.temp/
+.tmp/
+tmp/
+temp/
+out/
+bin/
+scratch/
+
+# Allow specific configuration files that were globally ignored
+!package.json
+!package-lock.json
+!pyproject.toml
+!requirements.txt
+!README.md
+!tsconfig.json
+!vite.config.*
+
+# ── 🔬 DEBUG & SCRIPTS ──────────────────────────────────────────────────────
+# Ignore temporary debug scripts and testers
+debug_*.py
+check_*.py
+raw_*.py
+find_*.py
+api_tester.py
+modeltest.py
+seed_*.py
+simulate_*.py
+validate_*.py
+verify_*.py
+*.sh
+*.ps1
+!start_backend.ps1
+!validate_fixes.sh
+
+# ── 📊 GENERATED REPORTS & ARTIFACTS ────────────────────────────────────────
+# Ignore AI-generated reports and documentation artifacts
+*REPORT*.md
+*SUMMARY*.md
+*CHECKLIST*.md
+*GUIDE*.md
+*FIX*.md
+*COMPLETE*.md
+ARCHITECTURE_DIAGRAMS.md
+reeor.txt
+startup_log.txt
+~$*
+
+# Root level specific generated files (likely temporary artifacts)
+app
+celery
+concurrency
+results
+task
+transport

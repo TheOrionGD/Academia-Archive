@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_cognitive_load_balancer",
+  "subagent_id": "cognitive_load_balancer",
+  "name": "Cognitive Load Balancer",
+  "role": "Calibrates working memory strain, instructional pacing, and chunking",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:841d29a9db2d4c8c86477107ca3a730f",
+  "directory": "certs/trifecta_agent_cognitive_load_balancer",
+  "cert_fingerprint_sha256": "8a4d544d4f7afc2a73329401457699b5421142c5132d7ab230a16d0e08df511c",
+  "serial_number": "546643388831061302266402979473756564841551950506",
+  "not_before": "2026-10-25T06:16:50+00:00",
+  "not_after": "2027-10-25T06:16:50+00:00",
+  "valid": true
+}

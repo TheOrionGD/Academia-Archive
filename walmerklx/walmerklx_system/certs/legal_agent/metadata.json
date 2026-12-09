@@ -1,0 +1,14 @@
+{
+  "node_id": "legal_agent",
+  "name": "Legal & AI Regulatory Swarm",
+  "type": "swarm_root",
+  "swarm_id": "legal_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:ac09b4eb0bcc4ace9a925bb595aace4a",
+  "directory": "certs/legal_agent",
+  "cert_fingerprint_sha256": "f2e09da14dfb1deda86b8b40f0b9dcae95bb5e525992dbdcdd4640edd528a29d",
+  "serial_number": "469425136609461025201582942301469167879499377949",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

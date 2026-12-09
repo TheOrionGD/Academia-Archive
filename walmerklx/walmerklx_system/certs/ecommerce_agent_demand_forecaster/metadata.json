@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_demand_forecaster",
+  "subagent_id": "demand_forecaster",
+  "name": "Seasonal Demand Forecaster",
+  "role": "Forecasts SKU consumer velocity, seasonal surge spikes, and growth trends",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:4153f817b85149589e6419cf88a2727c",
+  "directory": "certs/ecommerce_agent_demand_forecaster",
+  "cert_fingerprint_sha256": "45d8077cac908f48be9d54ff2917db6f88c54d750b33c2519c00f87a9a68e6bd",
+  "serial_number": "468153374242462999029423841783258855844144569718",
+  "not_before": "2026-10-25T04:14:12+00:00",
+  "not_after": "2027-10-25T04:14:12+00:00",
+  "valid": true
+}

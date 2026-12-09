@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_weakness_tracker",
+  "subagent_id": "weakness_tracker",
+  "name": "Weakness Analytics Agent",
+  "role": "Calculates subtopic mastery scores and generates priority vectors",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:49119caba3fd4699b2b381f168410718",
+  "directory": "certs/trifecta_agent_weakness_tracker",
+  "cert_fingerprint_sha256": "9034cf3e89f9e8cff36dc4bee0899dcd5da3f1cef7f57b1b960997b58a9708bc",
+  "serial_number": "528288383147638610189190629526132296416801800099",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

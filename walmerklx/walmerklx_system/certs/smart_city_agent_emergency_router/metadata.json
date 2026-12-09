@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_emergency_router",
+  "subagent_id": "emergency_router",
+  "name": "First Responder Green-Wave Router",
+  "role": "Preempts traffic lights along optimal route for arriving emergency vehicles",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:800fef3e899a487fb49aedcd9dfcf47c",
+  "directory": "certs/smart_city_agent_emergency_router",
+  "cert_fingerprint_sha256": "60baa26d9a2212eebe398fe87f6460a830f71de50af008fae5b19f438ba29224",
+  "serial_number": "396768313271324753661801161260931547329197402456",
+  "not_before": "2026-10-25T04:14:14+00:00",
+  "not_after": "2027-10-25T04:14:14+00:00",
+  "valid": true
+}

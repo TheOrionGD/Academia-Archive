@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_blast_radius_tracer",
+  "subagent_id": "blast_radius_tracer",
+  "name": "Blast Radius & Service Mesh Tracer",
+  "role": "Traces downstream mesh reachability and critical data asset exposure",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:09d70e65a38440a3a72738cdd5a74eda",
+  "directory": "certs/cyber_defense_agent_blast_radius_tracer",
+  "cert_fingerprint_sha256": "1ace1c25b0c824dae9511445fbb2891b31668d972d30fc6297be2fadfc3ec8e4",
+  "serial_number": "18014356835869971230584538958113206872066842254",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_study_plan_generator",
+  "subagent_id": "study_plan_generator",
+  "name": "Curriculum Planner & Synthesizer",
+  "role": "Generates personalized 7-day curriculum and milestone benchmarks",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:9ed710f77c9e4821b6ddf03be6a877a1",
+  "directory": "certs/trifecta_agent_study_plan_generator",
+  "cert_fingerprint_sha256": "27480d75fad5eed8f3a65f5cafe3e33a6ff06db581fae086dc3c78a9c6fc10c9",
+  "serial_number": "421000494371719611091375593686987965625029374077",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

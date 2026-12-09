@@ -1,0 +1,13 @@
+{
+  "node_id": "Trifecta_Agent",
+  "name": "Trifecta Educational Swarm (Legacy Alias)",
+  "type": "swarm_root_alias",
+  "swarm_id": "trifecta_agent",
+  "did": "did:walmerklx:8fa13ebc91d3428ead10d1df61003a16",
+  "directory": "certs/Trifecta_Agent",
+  "cert_fingerprint_sha256": "84dd25b2bf72ddced693ff7b5d877e74343386f077b1082e53d0aeb665e66e56",
+  "serial_number": "313207348690502970755156899241853393302640808851",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

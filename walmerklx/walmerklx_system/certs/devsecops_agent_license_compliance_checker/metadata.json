@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_license_compliance_checker",
+  "subagent_id": "license_compliance_checker",
+  "name": "Open-Source License Auditor",
+  "role": "Validates third-party software licenses against commercial use standards",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:8e3f0a9ac49e4a8f8b7f0a9ca30dee85",
+  "directory": "certs/devsecops_agent_license_compliance_checker",
+  "cert_fingerprint_sha256": "d4830a16b03a81cb52c4dbe755add0a8222cbc99c97e67bb0088fc6b61efb544",
+  "serial_number": "590372193429825686234140762121955630743591137015",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

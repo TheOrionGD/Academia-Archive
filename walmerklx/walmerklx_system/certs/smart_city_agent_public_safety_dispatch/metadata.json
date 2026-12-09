@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_public_safety_dispatch",
+  "subagent_id": "public_safety_dispatch",
+  "name": "Public Safety Dispatch Prioritizer",
+  "role": "Prioritizes 911 dispatch response, patrol positioning, and crowd safety",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:ca88121d90054d1696cf44f93a842951",
+  "directory": "certs/smart_city_agent_public_safety_dispatch",
+  "cert_fingerprint_sha256": "53afa1cd985e915de07bf0231ba32d7f47fe3645372b4a8ea54ee3e2d8820398",
+  "serial_number": "462080187055050599425495464597205583221175448231",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

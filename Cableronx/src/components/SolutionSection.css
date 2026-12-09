@@ -1,0 +1,89 @@
+/* SolutionSection */
+
+.solution-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(132, 148, 160, 0.02) 0%, transparent 60%);
+}
+
+.cable-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 60px auto;
+  max-width: 600px;
+}
+
+.phone-mock {
+  width: 120px;
+  height: 220px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 3px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.phone-screen-text {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--neon-accent);
+  line-height: 1;
+  text-shadow: 0 0 10px var(--neon-glow);
+}
+
+.phone-screen-sub {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.phone-port {
+  position: absolute;
+  bottom: -8px;
+  width: 30px;
+  height: 8px;
+  background: var(--neon-accent);
+  border-radius: 0;
+  box-shadow: 0 0 10px var(--neon-glow);
+}
+
+.cable-wire {
+  height: 6px;
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--neon-accent), var(--bg-tertiary));
+  border-radius: 0;
+  transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 5px var(--neon-glow);
+}
+
+.cable-device-icon {
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-tertiary) 100%);
+  border: 2px solid var(--neon-accent);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px var(--neon-glow);
+  clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%);
+}
+
+.snap-label {
+  text-align: center;
+  color: var(--neon-accent);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-top: 16px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--neon-glow);
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_ciso_approval",
+  "subagent_id": "ciso_approval",
+  "name": "SecOps Lead & CISO Sign-Off HITL",
+  "role": "Mandatory human security officer approval before executing network quarantine",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:19f1d525683541aa8e62f1b27de5a93e",
+  "directory": "certs/cyber_defense_agent_ciso_approval",
+  "cert_fingerprint_sha256": "df432a9cabe5b18eb520b75abe9ecde2994e8e85e69ff81b315c0f85c0a2fc46",
+  "serial_number": "68937056322032366848574103677770550169049047913",
+  "not_before": "2026-10-25T04:14:09+00:00",
+  "not_after": "2027-10-25T04:14:09+00:00",
+  "valid": true
+}

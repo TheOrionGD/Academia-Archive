@@ -1,0 +1,12 @@
+{
+  "node_id": "Walmerklx_Interceptor",
+  "name": "A2A Interceptor & Security Mesh Gateway",
+  "type": "interceptor",
+  "did": "did:walmerklx:cc0e7c1ac6f746ada5af5f559efafb81",
+  "directory": "certs/Walmerklx_Interceptor",
+  "cert_fingerprint_sha256": "72e8eb0621ba42a5c54ad8a5a8b0cdc5371e84a5a9094db04e96e52ef884a0af",
+  "serial_number": "118108591302123608368453298957172664519740871140",
+  "not_before": "2026-10-25T04:14:00+00:00",
+  "not_after": "2027-10-25T04:14:00+00:00",
+  "valid": true
+}

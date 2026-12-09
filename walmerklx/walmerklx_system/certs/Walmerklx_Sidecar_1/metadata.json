@@ -1,0 +1,12 @@
+{
+  "node_id": "Walmerklx_Sidecar_1",
+  "name": "Zero-Trust Sidecar Envoy Proxy 1",
+  "type": "sidecar",
+  "did": "did:walmerklx:3732b1eb34a74849b5629596f892aab1",
+  "directory": "certs/Walmerklx_Sidecar_1",
+  "cert_fingerprint_sha256": "e99479614093f829dfcff1788309877e274593631744b5a2930401274a7de7c3",
+  "serial_number": "487918486571021749544468460552099759456839611800",
+  "not_before": "2026-10-25T04:13:39+00:00",
+  "not_after": "2027-10-25T04:13:39+00:00",
+  "valid": true
+}

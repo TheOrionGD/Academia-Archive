@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_public_transit_coordinator",
+  "subagent_id": "public_transit_coordinator",
+  "name": "Public Transit Fleet Coordinator",
+  "role": "Coordinates bus rapid transit and light rail headway synchronization",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:f8017f006e654511b0cab4a789094e1c",
+  "directory": "certs/smart_city_agent_public_transit_coordinator",
+  "cert_fingerprint_sha256": "fa5b3cf90d6e06a049e6dfe11cb86e27330f388ca746a027e302a13b5bb4b9cb",
+  "serial_number": "302774728226208740967066812685636199352109646459",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_secret_leak_detector",
+  "subagent_id": "secret_leak_detector",
+  "name": "High-Entropy Secret Leak Detector",
+  "role": "Scans repository and env configs for hardcoded credentials and certificates",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:8fa21542f8a74021a3d2ef19d8113fad",
+  "directory": "certs/devsecops_agent_secret_leak_detector",
+  "cert_fingerprint_sha256": "c842d16b9711c7c4aa3c2f9404ad5b074806237f5b3e259b87c7c2fa3e5601c1",
+  "serial_number": "615120838442742310873746184789584228191772103726",
+  "not_before": "2026-10-25T06:16:53+00:00",
+  "not_after": "2027-10-25T06:16:53+00:00",
+  "valid": true
+}

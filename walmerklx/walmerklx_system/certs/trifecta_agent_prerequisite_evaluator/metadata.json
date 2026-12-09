@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_prerequisite_evaluator",
+  "subagent_id": "prerequisite_evaluator",
+  "name": "Prerequisite Knowledge Diagnostic",
+  "role": "Evaluates foundational knowledge and conceptual readiness gaps",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:792026e6bde24542947e48c24c5744ca",
+  "directory": "certs/trifecta_agent_prerequisite_evaluator",
+  "cert_fingerprint_sha256": "a16906ac71e8972c4f75b416d2b123cfdc3ea23616d20be19c7e2fb7f36a9ddc",
+  "serial_number": "729787936626246617647774703668111297291549182912",
+  "not_before": "2026-10-25T06:16:50+00:00",
+  "not_after": "2027-10-25T06:16:50+00:00",
+  "valid": true
+}

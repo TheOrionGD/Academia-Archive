@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_parse_input",
+  "subagent_id": "parse_input",
+  "name": "Input Parser Agent",
+  "role": "Extracts learning topic, difficulty level, and user intent",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:ead22f604b3d4d53ad0e9658f3f4b503",
+  "directory": "certs/trifecta_agent_parse_input",
+  "cert_fingerprint_sha256": "820b1e8ce441ee80ce5b6c0ea96556669aade40202666971e379991c99ecbdff",
+  "serial_number": "576835526534667391100321232417550131502032379675",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

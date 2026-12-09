@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_freight_rate_optimizer",
+  "subagent_id": "freight_rate_optimizer",
+  "name": "Multimodal Freight Rate Optimizer",
+  "role": "Optimizes freight carrier costs across ocean, air express, and rail",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:51bc08d194db4940b99053fe46683bbc",
+  "directory": "certs/ecommerce_agent_freight_rate_optimizer",
+  "cert_fingerprint_sha256": "4b915adc5c7e0151f2766f85d22d0817c005973385a0b03a824f241daee6890f",
+  "serial_number": "359952585255272402373579780192701123559315169989",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

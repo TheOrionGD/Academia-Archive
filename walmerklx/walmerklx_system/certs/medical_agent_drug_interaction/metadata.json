@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_drug_interaction",
+  "subagent_id": "drug_interaction",
+  "name": "Pharmacology & CYP450 Engine",
+  "role": "Cross-references contraindications and CYP enzyme metabolism conflicts",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:d0df171ddbbb4bb6bfd61a989e68d8f3",
+  "directory": "certs/medical_agent_drug_interaction",
+  "cert_fingerprint_sha256": "d04d97e603be3581b157791c36f13f87af856fa5e3b17934078a8eeb5f63372d",
+  "serial_number": "430364726653226056772263734996996715735177848224",
+  "not_before": "2026-10-25T04:14:05+00:00",
+  "not_after": "2027-10-25T04:14:05+00:00",
+  "valid": true
+}

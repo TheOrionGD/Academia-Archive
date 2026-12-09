@@ -1,0 +1,14 @@
+{
+  "node_id": "devsecops_agent",
+  "name": "DevSecOps & Supply Chain Swarm",
+  "type": "swarm_root",
+  "swarm_id": "devsecops_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:bde467cf77ff4ceaacc52ef23215c017",
+  "directory": "certs/devsecops_agent",
+  "cert_fingerprint_sha256": "86abf75ee0b4f5d0871c6481bdc99a0ae37cd8fc2dc0b4e71326be91ea51894f",
+  "serial_number": "216761950380226945361669375289510006555657398374",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

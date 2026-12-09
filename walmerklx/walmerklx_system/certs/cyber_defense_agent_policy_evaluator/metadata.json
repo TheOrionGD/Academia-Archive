@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_policy_evaluator",
+  "subagent_id": "policy_evaluator",
+  "name": "Zero-Trust OPA Mesh Evaluator",
+  "role": "Enforces cryptographic DID identity rules and evaluates Rego policy compliance",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:90ee07d5ea1d4e98a8cd175e7d0c1226",
+  "directory": "certs/cyber_defense_agent_policy_evaluator",
+  "cert_fingerprint_sha256": "ee6675b6adbd68b883859e012b35e5c1e653c64be4f47d9e7bb87684b23928f1",
+  "serial_number": "332610598107334648711380025333059414365145695263",
+  "not_before": "2026-10-25T04:14:08+00:00",
+  "not_after": "2027-10-25T04:14:08+00:00",
+  "valid": true
+}

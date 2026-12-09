@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_spaced_repetition_planner",
+  "subagent_id": "spaced_repetition_planner",
+  "name": "Spaced Repetition Scheduler",
+  "role": "Computes Ebbinghaus decay intervals and recall milestones",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:9f01b49a6a8f4d559f1d4c16624d17af",
+  "directory": "certs/trifecta_agent_spaced_repetition_planner",
+  "cert_fingerprint_sha256": "ec858a9a26a847f272d588787050f0e0a9554c7eb9f9e71f057c3a097b85a8d2",
+  "serial_number": "398439132450421941631401986239095104640776669265",
+  "not_before": "2026-10-25T06:16:51+00:00",
+  "not_after": "2027-10-25T06:16:51+00:00",
+  "valid": true
+}

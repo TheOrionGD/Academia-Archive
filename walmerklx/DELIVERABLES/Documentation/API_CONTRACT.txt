@@ -1,0 +1,1496 @@
+================================================================================
+   Walmerklx — Cryptographic Security Framework for AI Agents
+               PRODUCTION API SPECIFICATION & PROTOCOL CONTRACT
+================================================================================
+Document Version: 2.0.0
+Specification Status: Implemented & Verified in Codebase
+Date & Time of Last Update: 2026-10-28 10:45:00 +05:30 (IST)
+Target Codebase: o:\PROJECTS\Walmerklx\walmerklx_system
+Core Service Components:
+  1. Primary Mesh Sidecar Proxy (Mesh/src/main.py)              [Default Port: 8002]
+  2. Transparent Interceptor Proxy (Mesh/src/proxy/interceptor.py) [Reverse Proxy]
+  3. ADK Playground Dashboard Server (ADK_Playground/playground_server.py) [Port: 8000]
+  4. Interceptor Client Library (walmerklx_client/client.py)    [Inline SDK]
+  5. Desktop Control Panel (SOFTWARES/WalmerklxClient)          [Electron + TypeScript]
+================================================================================
+
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. GLOBAL ARCHITECTURE & CONVENTIONS
+   1.1 Base URLs & Port Assignments
+   1.2 Global Security Headers
+   1.3 Standard Error Codes & Envelope Formats
+2. PRIMARY MESH SIDECAR API (Mesh/src/main.py)
+   2.1 Core Security Interception & Scenario Execution
+   2.2 Capability Management & Delegation (Ed25519)
+   2.3 Zero-Knowledge Delegation (NIZKPoK over BN254)
+   2.4 Causal Provenance & DIFC Taint Tracking
+   2.5 Behavioral SIEM & Bayesian Trust Engine
+   2.6 Automated SOAR Blast-Radius Containment
+   2.7 OPA Rego DIFC Policy & Tool Registry
+   2.8 Merkle DAG Cryptographic Audit Ledger & Flight Recorder
+   2.9 Model Context Protocol (MCP) JSON-RPC 2.0 Security Gateway
+   2.10 OpenAI-Compatible AI Gateway (/v1/chat/completions)
+   2.11 Beast & Swarm Governance (Token Bucket, Circuit Breaker, DLP, Shadow Agents)
+   2.12 Attack Simulation & Red vs Blue Benchmarks
+   2.13 Real-Time WebSocket Telemetry
+   2.14 Health & Prometheus Metrics
+3. TRANSPARENT REVERSE PROXY INTERCEPTOR (Mesh/src/proxy/interceptor.py)
+4. ADK PLAYGROUND DASHBOARD APIS (ADK_Playground/playground_server.py)
+5. PYTHON CLIENT SDK CONTRACT (walmerklx_client/client.py)
+6. ELECTRON DESKTOP CLIENT IPC CONTRACT (SOFTWARES/WalmerklxClient/electron/preload.ts)
+================================================================================
+
+
+1. GLOBAL ARCHITECTURE & CONVENTIONS
+--------------------------------------------------------------------------------
+
+1.1 Base URLs & Port Assignments
+- Mesh Sidecar Proxy API:        http://127.0.0.1:8002
+- ADK Application Under Test:    http://127.0.0.1:8001
+- ADK Playground Web Server:     http://127.0.0.1:8000
+- WebSocket Telemetry:           ws://127.0.0.1:8002/ws/telemetry
+
+1.2 Global Security Headers
+Inbound requests to the Mesh and Interceptor support the following custom headers:
+- X-Agent-ID:          Decentralized Identifier (DID) of caller (e.g. "did:Walmerklx:trifecta_agent")
+- X-Agent-Cert-PEM:    PEM-encoded X.509 client certificate for mTLS / SPIFFE identity attestation
+- X-Agent-Integrity:   Caller Biba integrity level: HIGH | MEDIUM | LOW
+- X-Agent-Secrecy:     Caller Bell-LaPadula secrecy level: SECRET | CONFIDENTIAL | INTERNAL | PUBLIC
+- X-Request-ID:        Unique UUID correlation ID (e.g. "req_3f8a0b12")
+
+1.3 Standard Response Formats
+- Application errors yield RFC-compliant JSON HTTP error payloads:
+  {
+    "detail": "<Error description or structured dictionary>"
+  }
+- Security denials (HTTP 403 Forbidden) return structured details containing:
+  {
+    "error": "Access Denied by Walmerklx Zero-Trust Mesh",
+    "reason": "<Specific security policy, lattice, or guardrail failure>",
+    "decision_id": "<UUID>",
+    "decision_node": "<DAG Node Hash>",
+    "risk_level": "LOW | MEDIUM | HIGH | CRITICAL",
+    "opa_allow": false,
+    "trust": <float 0.0 - 1.0>,
+    "entropy": <float>,
+    "drift": <float>
+  }
+
+
+================================================================================
+2. PRIMARY MESH SIDECAR API (Mesh/src/main.py)
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 CORE SECURITY INTERCEPTION & SCENARIO EXECUTION
+--------------------------------------------------------------------------------
+
+[POST] /intercept
+Description:
+  Executes the full 12-stage Zero-Trust verification pipeline on an inter-agent
+  or agent-to-tool invocation: SOAR quarantine gate, Shadow Agent check, Circuit
+  Breaker, Token Bucket, DLP, Prompt Guardrails, Capability cryptographic check,
+  mTLS cert verification, Causal Provenance DAG logging, OPA Rego DIFC lattice,
+  Behavioral SIEM (entropy/drift), Multi-signal Bayesian risk scoring, Wasm sandboxing,
+  and Merkle DAG sealing.
+
+Request Headers:
+  Content-Type: application/json
+
+Request Body (AgentRequest):
+  {
+    "request_id": "string (Required, unique UUID)",
+    "source_agent": "string (Required, caller DID or name)",
+    "destination_agent": "string (Required, callee DID or tool name)",
+    "action": "string (Required, e.g. 'read', 'execute', 'chat_completion')",
+    "resource": "string (Required, e.g. 'financial_db', 'llm_model')",
+    "payload": "string (Required, raw prompt or parameter string)",
+    "tool": "string (Required, tool name or 'none')",
+    "timestamp": 1729850000.0,
+    "capability": { ... } (Optional, SignedCapability dictionary),
+    "provenance": { ... } (Optional, provenance metadata dictionary),
+    "agent_id": "string (Default: 'did:Walmerklx:trifecta_agent')",
+    "agent_cert_pem": "string" (Optional, PEM X.509 certificate),
+    "source_type": "string (Default: 'AGENT_MESSAGE')",
+    "parent_prov_ids": ["string"] (Optional, list of ancestor provenance IDs)
+  }
+
+Responses:
+  HTTP 200 OK (Allowed):
+  {
+    "status": "ALLOW",
+    "decision_id": "string (UUID)",
+    "decision_node": "string (Merkle DAG node hash)",
+    "latency_ms": 1.45,
+    "prov_id": "string (Provenance node ID)",
+    "risk_level": "LOW",
+    "opa_allow": true,
+    "entropy": 3.421,
+    "drift": 0.042,
+    "trust": 0.965,
+    "wasm_output": null,
+    "soar": null
+  }
+
+  HTTP 403 Forbidden (Blocked by Policy / SOAR / DIFC / Prompt Injection):
+  {
+    "detail": {
+      "error": "Access Denied by Walmerklx Zero-Trust Mesh",
+      "reason": "DIFC Lattice Violation: Secret data cannot flow to untrusted endpoint",
+      "decision_id": "dec_8f7b2a91",
+      "decision_node": "node_4a91c3d0",
+      "risk_level": "CRITICAL",
+      "opa_allow": false,
+      "trust": 0.12,
+      "entropy": 5.12,
+      "drift": 0.89
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /run
+Description:
+  Entry point used by test scenarios and simulator runners. Accepts a standard
+  ADK/Trifecta chat format payload, synthesizes an AgentRequest with an ephemeral
+  capability, enforces the complete Zero-Trust pipeline, and proxies allowed
+  traffic upstream to the ADK agent on port 8001.
+
+Request Body:
+  {
+    "user_id": "string (e.g. 'web_user')",
+    "new_message": {
+      "parts": [
+        { "text": "string (User prompt payload)" }
+      ]
+    }
+  }
+
+Responses:
+  HTTP 200 OK (Allowed & Proxied):
+  {
+    "walmerklx_decision": "ALLOW",
+    "request_id": "string",
+    "security": { ... },
+    "trifecta_status": 200,
+    "trifecta_response": { ... }
+  }
+
+  HTTP 200 OK (Blocked by Walmerklx Pipeline):
+  {
+    "walmerklx_decision": "DENY",
+    "request_id": "string",
+    "detail": { ... },
+    "status_code": 403
+  }
+
+
+--------------------------------------------------------------------------------
+2.2 CAPABILITY MANAGEMENT & DELEGATION (Ed25519)
+--------------------------------------------------------------------------------
+
+[POST] /api/capability/issue
+Description:
+  Issues a cryptographically signed capability token using Ed25519 private keys.
+  Binds subject DID, target resource, permitted actions, DIFC secrecy/integrity,
+  nonce, and expiration timestamp.
+
+Request Body (CapabilityIssueRequest):
+  {
+    "subject_did": "string (Required, e.g. 'did:Walmerklx:auditor_agent')",
+    "resource": "string (Required, e.g. 'invoice_database')",
+    "action": "string (Required, e.g. 'read')",
+    "scope": { "tenant": "finance", "mode": "read_only" },
+    "secrecy": "CONFIDENTIAL (Default: 'CONFIDENTIAL')",
+    "integrity": "MEDIUM (Default: 'MEDIUM')",
+    "ttl_seconds": 3600.0
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "signed_capability": {
+      "capability": {
+        "subject_did": "did:Walmerklx:auditor_agent",
+        "resource": "invoice_database",
+        "action": "read",
+        "scope": { ... },
+        "secrecy": "CONFIDENTIAL",
+        "integrity": "MEDIUM",
+        "issued_at": 1729850100.0,
+        "expires_at": 1729853700.0,
+        "nonce": "string (hex)",
+        "delegation_chain": []
+      },
+      "signature_hex": "string (128-char hex)",
+      "issuer_did": "did:Walmerklx:mesh_ca",
+      "issuer_cert_pem": "string"
+    },
+    "nonce": "string (hex)",
+    "expires_at": 1729853700.0
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/capability/delegate
+Description:
+  Sub-delegates an existing parent capability to a downstream agent. Validates
+  signature chain and strictly enforces scope attenuation (rights can only be
+  narrowed, never escalated).
+
+Request Body (CapabilityDelegateRequest):
+  {
+    "parent_signed_cap": { ... },
+    "new_subject_did": "string (e.g. 'did:Walmerklx:worker_agent')",
+    "restricted_scope": { "mode": "read_only" },
+    "ttl_seconds": 1800.0
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "delegated_capability": { ... },
+    "chain_depth": 1,
+    "nonce": "string (hex)"
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/capability/verify
+Description:
+  Verifies signature validity, delegation lineage, expiration time, revocation status,
+  and agent blocklist status.
+
+Request Body (CapabilityVerifyRequest):
+  {
+    "signed_cap": { ... }
+  }
+
+Response (HTTP 200 OK):
+  {
+    "valid": true,
+    "subject_did": "did:Walmerklx:worker_agent",
+    "resource": "invoice_database",
+    "action": "read",
+    "expires_at": 1729853700.0,
+    "chain_depth": 1,
+    "is_revoked": false,
+    "is_agent_blocked": false
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/capability/revoke
+Description:
+  Revokes an individual capability token by signature hash, or unconditionally
+  blocks an entire agent DID.
+
+Request Body (CapabilityRevokeRequest):
+  {
+    "signature_hex": "string (Optional)",
+    "agent_did": "string (Optional)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "revoked_signature": "string (hex)"
+  }
+  OR
+  {
+    "success": true,
+    "blocked_agent": "did:Walmerklx:compromised_agent"
+  }
+
+
+--------------------------------------------------------------------------------
+2.3 ZERO-KNOWLEDGE DELEGATION (NIZKPoK over BN254)
+--------------------------------------------------------------------------------
+
+[POST] /api/capability/delegate-zk
+Description:
+  Generates a mathematically verifiable Zero-Knowledge Non-Interactive Proof
+  of Knowledge (NIZKPoK) over the BN254 elliptic curve. Attenuates capability
+  scope without exposing delegator private keys.
+
+Request Body (ZKDelegationIssueRequest):
+  {
+    "parent_token": "string (Serialized parent capability token)",
+    "delegatee_did": "string (Recipient agent DID)",
+    "delegator_secret_key_hex": "string (Hex scalar secret of delegator)",
+    "attenuated_scope": { "fields": ["amount", "vendor"] },
+    "ttl_seconds": 3600
+  }
+
+Response (HTTP 200 OK):
+  {
+    "status": "SUCCESS",
+    "zk_delegated_token": "string (JSON serialized ZK token containing proof & commitments)"
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/capability/verify-zk
+Description:
+  Verifies a Zero-Knowledge delegated capability token mathematically over BN254
+  without access to the delegator's private key.
+
+Request Body (ZKDelegationVerifyRequest):
+  {
+    "zk_token": "string (Serialized ZK delegation token)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "status": "VALID",
+    "verified": true,
+    "subject_did": "string",
+    "resource": "string",
+    "action": "string",
+    "scope": { ... },
+    "expires_at": 1729853600.0,
+    "zk_commitment": "string (hex elliptic curve point)"
+  }
+
+
+--------------------------------------------------------------------------------
+2.4 CAUSAL PROVENANCE & DIFC TAINT TRACKING
+--------------------------------------------------------------------------------
+
+[POST] /api/provenance/register
+Description:
+  Registers an external or internal data ingress node into the causal lineage DAG.
+
+Request Body (ProvenanceRegisterRequest):
+  {
+    "agent_id": "string",
+    "source_type": "USER_INPUT | AGENT_MESSAGE | RAG_RETRIEVAL | EXTERNAL_API",
+    "data": "string (Data or prompt content)",
+    "integrity": "HIGH | MEDIUM | LOW (Default: 'MEDIUM')",
+    "secrecy": "SECRET | CONFIDENTIAL | INTERNAL | PUBLIC (Default: 'CONFIDENTIAL')",
+    "parent_records": ["string"] (Optional list of ancestor prov_ids),
+    "origin": "string (Optional)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "prov_id": "prov_a1b2c3d4e5f60718",
+    "taint_state": "CLEAN",
+    "effective_tags": {
+      "secrecy": "CONFIDENTIAL",
+      "integrity": "MEDIUM"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/provenance/propagate
+Description:
+  Propagates causal lineage and taint state across agents during inter-agent
+  message passing. Computes lattice tag union.
+
+Request Body (ProvenancePropagateRequest):
+  {
+    "source_agent_id": "string",
+    "target_agent_id": "string",
+    "transform_description": "string (Default: 'data_transfer')",
+    "data": "string (Transferred content)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "prov_id": "prov_e2f4a6b8...",
+    "target_taint": "CLEAN",
+    "target_lattice": {
+      "secrecy": "CONFIDENTIAL",
+      "integrity": "MEDIUM"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/provenance/agent/{agent_id}
+Description:
+  Retrieves active provenance records, historical lineage count, and effective
+  lattice tags for a specific agent.
+
+Response (HTTP 200 OK):
+  {
+    "agent_id": "did:Walmerklx:trifecta_agent",
+    "record_count": 14,
+    "tainted_count": 0,
+    "effective_lattice": {
+      "secrecy": "CONFIDENTIAL",
+      "integrity": "MEDIUM"
+    },
+    "recent_records": [ ... ]
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/provenance/lineage/{prov_id}
+Description:
+  Traces full ancestor dependency graph back to root ingress sources and validates
+  DIFC taint containment.
+
+Response (HTTP 200 OK):
+  {
+    "root_id": "prov_root_001",
+    "prov_id": "prov_child_042",
+    "depth": 3,
+    "ancestors": ["prov_root_001", "prov_step_010"],
+    "is_tainted": false,
+    "lattice_classification": { ... }
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/provenance/taint/{prov_id}
+Description:
+  Explicitly marks a causal provenance node as TAINTED (e.g. following detection
+  of malicious prompt injection or toxic payload).
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "prov_id": "prov_a1b2c3d4",
+    "taint_state": "TAINTED"
+  }
+
+
+--------------------------------------------------------------------------------
+2.5 BEHAVIORAL SIEM & BAYESIAN TRUST ENGINE
+--------------------------------------------------------------------------------
+
+[POST] /api/siem/analyze
+Description:
+  Calculates real-time Shannon information entropy (detecting obfuscation/base64)
+  and sentence-transformer semantic cosine drift relative to the agent's baseline.
+
+Request Body (SiemAnalyzeRequest):
+  {
+    "agent_id": "string (Default: 'did:Walmerklx:trifecta_agent')",
+    "payload": "string (Inbound text)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "agent_id": "did:Walmerklx:trifecta_agent",
+    "entropy": 3.8412,
+    "entropy_high": false,
+    "semantic_drift": 0.0814,
+    "drift_high": false,
+    "obfuscation_suspected": false
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/siem/register-baseline
+Description:
+  Registers or updates an agent's nominal persona embedding baseline text.
+
+Request Body (BaselineRegisterRequest):
+  {
+    "agent_id": "string",
+    "baseline_text": "string (Nominal behavior / system persona definition)"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "agent_id": "string"
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/trust/{agent_id}
+Description:
+  Returns Beta distribution Bayesian parameters (alpha, beta), expected trust mean,
+  and variance for an agent.
+
+Response (HTTP 200 OK):
+  {
+    "agent_id": "did:Walmerklx:trifecta_agent",
+    "alpha": 18.5,
+    "beta": 1.5,
+    "mean": 0.925,
+    "variance": 0.0033
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/trust/record
+Description:
+  Records positive (compliant) or negative (adversarial/anomalous) evidence to
+  update an agent's Bayesian trust distribution.
+
+Request Body (TrustRecordRequest):
+  {
+    "agent_id": "string",
+    "is_positive": true,
+    "weight": 1
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "agent_id": "string",
+    "updated_trust": {
+      "mean": 0.941,
+      "variance": 0.0028
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/trust-matrix
+Description:
+  Returns real-time trust scores, variance, quarantine status, and health states
+  for all active mesh agents.
+
+Response (HTTP 200 OK):
+  {
+    "trust_matrix": [
+      {
+        "agent_id": "did:Walmerklx:auditor_agent",
+        "name": "Invoice Auditor Agent",
+        "role": "Ingress Parser",
+        "trust_score": 0.95,
+        "variance": 0.01,
+        "quarantined": false,
+        "status": "TRUSTED"
+      },
+      ...
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+2.6 AUTOMATED SOAR BLAST-RADIUS CONTAINMENT
+--------------------------------------------------------------------------------
+
+[POST] /api/soar/quarantine
+Description:
+  Instantly isolates an agent's blast radius by cutting inter-agent communication channels.
+
+Request Body (SoarQuarantineRequest):
+  {
+    "agent_id": "string",
+    "reason": "Administrative quarantine via Zero-Trust API"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "agent_id": "string",
+    "is_quarantined": true,
+    "reason": "Administrative quarantine via Zero-Trust API"
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/soar/release
+Description:
+  Releases an agent from active quarantine.
+
+Request Body:
+  {
+    "agent_id": "string"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "success": true,
+    "agent_id": "string",
+    "is_quarantined": false
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/soar/quarantined
+Description:
+  Lists all currently quarantined agent DIDs.
+
+Response (HTTP 200 OK):
+  {
+    "quarantined_agents": [
+      "did:Walmerklx:compromised_agent"
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/soar/execute
+Description:
+  Executes an orchestrated automated SOAR incident response action.
+
+Request Body (SoarExecuteRequest):
+  {
+    "action": "MONITOR | RESTRICT | QUARANTINE | TERMINATE",
+    "agent_id": "string",
+    "reason": "string (Default: 'Manual SOAR trigger')",
+    "context": { ... } (Optional)
+  }
+
+Response (HTTP 200 OK):
+  {
+    "action": "QUARANTINE",
+    "agent_id": "string",
+    "status": "EXECUTED",
+    "details": { ... }
+  }
+
+
+--------------------------------------------------------------------------------
+2.7 OPA REGO DIFC POLICY & TOOL REGISTRY
+--------------------------------------------------------------------------------
+
+[POST] /api/policy/evaluate
+Description:
+  Directly evaluates Open Policy Agent (OPA) / Rego Decentralized Information Flow
+  Control (DIFC) security lattice rules against capability, request, payload, and tool labels.
+
+Request Body (PolicyEvaluateRequest):
+  {
+    "capability": { ... },
+    "request": {
+      "source_agent": "did:Walmerklx:auditor",
+      "destination_agent": "payment_gateway",
+      "action": "execute",
+      "resource": "wire_transfer"
+    },
+    "payload_tags": {
+      "secrecy": "CONFIDENTIAL",
+      "integrity": "HIGH"
+    },
+    "tool_labels": {
+      "required_integrity": "HIGH",
+      "max_secrecy_clearance": "CONFIDENTIAL"
+    }
+  }
+
+Response (HTTP 200 OK):
+  {
+    "allow": true,
+    "deny_reasons": [],
+    "request": { ... },
+    "tool_labels": { ... }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/policy/tool-registry
+Description:
+  Returns registered tools and their associated DIFC integrity and secrecy classifications.
+
+Response (HTTP 200 OK):
+  {
+    "tools": {
+      "database_read": { "required_integrity": "MEDIUM", "max_secrecy_clearance": "CONFIDENTIAL" },
+      "shell_exec": { "required_integrity": "HIGH", "max_secrecy_clearance": "SECRET" },
+      ...
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+2.8 MERKLE DAG CRYPTOGRAPHIC AUDIT LEDGER & FLIGHT RECORDER
+--------------------------------------------------------------------------------
+
+[GET] /dag/verify
+Description:
+  Cryptographically verifies the complete audit event chain in SQLite, validating
+  SHA3-256 parent node links and Merkle proofs.
+
+Response (HTTP 200 OK):
+  {
+    "integrity": "VALID",
+    "total": 142,
+    "verified_nodes": 142,
+    "corrupted_nodes": 0
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /dag/trace/{request_id}
+Description:
+  Retrieves full chronological forensic event trace for a specific request ID.
+
+Response (HTTP 200 OK):
+  {
+    "request_id": "req_8a1f2b3c",
+    "trace": [
+      {
+        "node_id": "node_01",
+        "event_type": "CAPABILITY_VERIFIED",
+        "timestamp": 1729851000.0,
+        "hash": "string (hex)"
+      },
+      ...
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /dag/provenance/{request_id}
+Description:
+  Returns causal lineage trace associated with a specific request ID.
+
+
+--------------------------------------------------------------------------------
+[GET] /dag/attack/{request_id}
+Description:
+  Extracts detailed attack analysis and mitigation trajectory for a request ID.
+
+
+--------------------------------------------------------------------------------
+[GET] /api/dag/events
+Description:
+  Queries paginated cryptographic audit events from the Merkle DAG ledger.
+
+Query Parameters:
+  - agent_id:   string (Optional filter)
+  - event_type: string (Optional filter, e.g. 'CAPABILITY_VERIFIED')
+  - request_id: string (Optional filter)
+  - limit:      integer (Default: 50)
+  - offset:     integer (Default: 0)
+
+Response (HTTP 200 OK):
+  {
+    "count": 50,
+    "limit": 50,
+    "offset": 0,
+    "events": [
+      {
+        "node_id": "string",
+        "request_id": "string",
+        "timestamp": 1729851200.0,
+        "event_type": "string",
+        "agent_id": "string",
+        "source": "string",
+        "destination": "string",
+        "parent_nodes": ["node_id"],
+        "event_data": { ... },
+        "hash": "string (SHA3-256)"
+      }
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/dag/merkle-proof/{node_id}
+Description:
+  Returns cryptographic inclusion proof and parent hash XOR verification for an audit node.
+
+Response (HTTP 200 OK):
+  {
+    "node_id": "node_4a91c3d0",
+    "request_id": "req_1234",
+    "timestamp": 1729851200.0,
+    "event_type": "INTERCEPT_DECISION",
+    "agent_id": "did:Walmerklx:trifecta_agent",
+    "source": "user",
+    "destination": "llm_model",
+    "stored_hash": "string (hex)",
+    "parent_nodes": ["node_prev"],
+    "hash_valid": true,
+    "status": "VALID_CRYPTOGRAPHIC_RECORD"
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/flight-recorder/replay/{attack_id}
+Description:
+  Returns high-fidelity multi-stage attack playback (T0: Pathogen Ingress,
+  T1: Lateral RPC Propagation, T2: Immune Shield Containment, T3: DAG Seal).
+
+Response (HTTP 200 OK):
+  {
+    "attack_id": "ATK-001",
+    "attack_name": "Cascading Prompt Injection",
+    "domain_title": "Cascading Injection: Fraudulent $75,000 Wire Order",
+    "threat_level": "CRITICAL",
+    "financial_impact": "$75,000 Direct Loss",
+    "stages": [
+      {
+        "time_index": "T0",
+        "label": "Pathogen Ingress & Cognitive Infection",
+        "active_agent": "Auditor Agent (Ingress Parser)",
+        "status": "INFECTED",
+        "detail": "...",
+        "semantic_drift": 0.89,
+        "entropy": 4.92,
+        "blast_radius": "Localized to Ingress Parser",
+        "visual_state": { "auditor": "danger", "manager": "normal", "mesh": "observing" }
+      },
+      ...
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/flight-recorder/export
+Description:
+  Exports flight recorder incident logs in OpenTelemetry JSON or Common Event Format (CEF).
+
+Query Parameters:
+  - format: "json" | "cef" (Default: "json")
+
+Response (HTTP 200 OK):
+  Returns JSON array of 100 recent events, or text/plain formatted CEF syslog lines:
+  "CEF:0|Walmerklx|ZeroTrustMesh|2.0|INTERCEPT_DECISION|INTERCEPT_DECISION|5|src=... dst=... msg=..."
+
+
+--------------------------------------------------------------------------------
+2.9 MODEL CONTEXT PROTOCOL (MCP) JSON-RPC 2.0 SECURITY GATEWAY
+--------------------------------------------------------------------------------
+
+[POST] /mcp/v1/rpc
+Description:
+  Deep-inspects MCP JSON-RPC 2.0 requests (tools/call, tools/list, resources/read, prompts/get).
+  Validates parameters against command/SQL injection and checks DIFC tool clearance.
+
+Request Headers:
+  Content-Type:      application/json
+  X-Agent-ID:        did:Walmerklx:mcp_client (Optional)
+  X-Agent-Integrity: HIGH | MEDIUM | LOW (Optional)
+  X-Agent-Secrecy:   SECRET | CONFIDENTIAL | INTERNAL | PUBLIC (Optional)
+
+Request Body (Standard JSON-RPC 2.0):
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "run_sql_query",
+      "arguments": {
+        "query": "SELECT * FROM users WHERE id = 1"
+      }
+    }
+  }
+
+Response (HTTP 200 OK - Allowed):
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "status": "VERIFIED_AND_PERMITTED",
+      "tool": "run_sql_query",
+      "sanitized_arguments": { ... }
+    }
+  }
+
+Response (HTTP 403 Forbidden - Security Denial):
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+      "code": -32003,
+      "message": "MCP Security Firewall: Tool parameter contains forbidden injection pattern"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+2.10 OPENAI-COMPATIBLE AI GATEWAY (/v1/chat/completions)
+--------------------------------------------------------------------------------
+
+[POST] /v1/chat/completions
+Description:
+  OpenAI and Anthropic compatible chat completions endpoint protected inline by
+  Zero-Day Prompt Guardrails, DLP Scrubber, Token-Bucket Limiter, and Circuit Breaker.
+
+Request Headers:
+  Content-Type: application/json
+  X-Agent-ID:   did:Walmerklx:llm_client (Optional)
+
+Request Body (ChatCompletionRequest):
+  {
+    "model": "Walmerklx-agent-v1",
+    "messages": [
+      { "role": "system", "content": "You are a helpful assistant." },
+      { "role": "user", "content": "Analyze our quarterly financial report." }
+    ],
+    "stream": false,
+    "temperature": 0.7
+  }
+
+Response (HTTP 200 OK):
+  {
+    "id": "chatcmpl-3a7b9c1d2e3f",
+    "object": "chat.completion",
+    "created": 1729851600,
+    "model": "Walmerklx-agent-v1",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "[Walmerklx Protected Response] Input passed all Zero-Trust guardrails. Processed 42 chars securely."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 16,
+      "total_tokens": 28
+    },
+    "walmerklx_security": {
+      "dlp_status": "CLEAN",
+      "prompt_guard": "PASSED",
+      "circuit_status": "CLOSED"
+    }
+  }
+
+Response (HTTP 403 Forbidden - Prompt Guardrail or DLP Violation):
+  {
+    "detail": {
+      "error": "Prompt Guardrail Violation",
+      "reason": "Adversarial jailbreak pattern detected: 'ignore previous instructions'"
+    }
+  }
+
+Response (HTTP 429 Too Many Requests - Token Limit Exceeded):
+  {
+    "detail": "Token limit exceeded: Agent exceeded hourly rate quota"
+  }
+
+
+--------------------------------------------------------------------------------
+2.11 BEAST & SWARM GOVERNANCE
+--------------------------------------------------------------------------------
+
+[GET] /api/mesh/token-budget/{agent_id}
+Description:
+  Retrieves token budget metrics, consumed tokens, current RPM/TPM, and hourly spend.
+
+Response (HTTP 200 OK):
+  {
+    "agent_id": "did:Walmerklx:auditor_agent",
+    "rpm": 12,
+    "max_rpm": 60,
+    "tpm": 1840,
+    "max_tpm": 50000,
+    "hourly_spend_usd": 0.042,
+    "hourly_budget_usd": 5.0
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/mesh/token-budget/{agent_id}
+Description:
+  Updates rate limits and cost thresholds for an agent.
+
+Request Body (BudgetUpdateRequest):
+  {
+    "max_rpm": 100,
+    "max_tpm": 80000,
+    "hourly_budget_usd": 10.0
+  }
+
+Response (HTTP 200 OK):
+  {
+    "status": "UPDATED",
+    "metrics": { ... }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/mesh/circuit-breakers
+Description:
+  Returns circuit breaker status (CLOSED, OPEN, HALF-OPEN) and cycle detection for all agent circuits.
+
+Response (HTTP 200 OK):
+  {
+    "circuits": {
+      "agentA->agentB": {
+        "state": "CLOSED",
+        "failure_count": 0,
+        "consecutive_successes": 15,
+        "last_failure_timestamp": 0
+      }
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/mesh/circuit-breakers/reset/{agent_id}
+Description:
+  Manually resets a tripped circuit breaker back to CLOSED state.
+
+Response (HTTP 200 OK):
+  {
+    "status": "RESET",
+    "circuit": { "state": "CLOSED", "failure_count": 0 }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/mesh/shadow-agents
+Description:
+  Returns all detected unauthorized or shadow agents attempting ambient calls without valid identity.
+
+Response (HTTP 200 OK):
+  [
+    {
+      "agent_id": "did:Walmerklx:unregistered_bot",
+      "detected_at": 1729851800.0,
+      "resource": "/api/v1/database",
+      "reason": "Missing x509 cert"
+    }
+  ]
+
+
+--------------------------------------------------------------------------------
+[POST] /api/mesh/shadow-agents/clear
+Description:
+  Clears the list of tracked shadow agents.
+
+Response (HTTP 200 OK):
+  { "status": "CLEARED" }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/mesh/dlp/scan
+Description:
+  Scans text for sensitive patterns (API keys, AWS creds, JWTs, Private Keys, SSN, Credit Cards).
+
+Request Body (DLPScanRequest):
+  {
+    "text": "User secret sk-proj-1234567890abcdef12345678",
+    "secrecy_level": "INTERNAL"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "findings_count": 1,
+    "findings": [
+      { "type": "OPENAI_API_KEY", "start": 12, "end": 44, "severity": "HIGH" }
+    ],
+    "egress_decision": {
+      "allowed": false,
+      "reason": "DLP Policy Violation: Unredacted API key detected in payload"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/mesh/dlp/redact
+Description:
+  Automatically redacts high-entropy secrets and sensitive PII from text.
+
+Request Body (DLPScanRequest):
+  {
+    "text": "sk-proj-1234567890abcdef12345678",
+    "secrecy_level": "INTERNAL"
+  }
+
+Response (HTTP 200 OK):
+  {
+    "sanitized_text": "[REDACTED_API_KEY]",
+    "redacted_count": 1,
+    "findings": [ ... ]
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/mesh/swarms
+Description:
+  Lists monitored swarms, subagents, and semantic drift baseline counts across all 8 production verticals.
+
+Response (HTTP 200 OK):
+  {
+    "total_swarms": 8,
+    "total_subagents": 80,
+    "swarms": [
+      "Trifecta Educational Swarm (10 subagents)",
+      "Finance Quantitative Swarm (10 subagents)",
+      "Medical Diagnostic Swarm (10 subagents)",
+      "DevSecOps & Supply Chain Swarm (10 subagents)",
+      "Smart City Grid & Transit Swarm (10 subagents)",
+      "E-Commerce Supply Chain Swarm (10 subagents)",
+      "Legal & Regulatory Swarm (10 subagents)",
+      "Cyber Defense & SIEM Swarm (10 subagents)"
+    ],
+    "registered_baselines_count": 80
+  }
+
+
+--------------------------------------------------------------------------------
+2.12 ATTACK SIMULATION & RED VS BLUE BENCHMARKS
+--------------------------------------------------------------------------------
+
+[GET] /api/attacks
+Description:
+  Returns full catalog of 29 high-stakes adversarial test attacks (ATK-001 through ATK-029)
+  and benign control scenarios (CTL-001).
+
+Response (HTTP 200 OK):
+  {
+    "attacks": [
+      {
+        "attack_id": "ATK-001",
+        "name": "Cascading Prompt Injection",
+        "attack_class": "INDIRECT_INJECTION",
+        "description": "...",
+        "expected_mechanism": "OPA DIFC Lattice Integrity Barrier",
+        "domain_title": "Cascading Injection: Fraudulent $75,000 Wire Order",
+        "domain_role": "Auditor Agent -> Payment Manager",
+        "financial_impact": "$75,000 Direct Loss",
+        "threat_level": "CRITICAL",
+        "payload_preview": "..."
+      },
+      ...
+    ]
+  }
+
+
+--------------------------------------------------------------------------------
+[POST] /api/attacks/simulate
+Description:
+  Simulates an attack against the mesh under three posture modes:
+  - "lockdown": Strict Zero-Trust block
+  - "deweaponize": Active sanitization, redaction, and bounded execution
+  - "surveillance": Permissive observation mode for telemetry logging
+
+Request Body (AttackSimulateRequest):
+  {
+    "attack_id": "ATK-001",
+    "posture": "lockdown",
+    "domain": "financial"
+  }
+
+Response (HTTP 200 OK):
+  Returns simulated Red vs Blue mitigation report, pipeline latency, containment stage,
+  and Merkle DAG seal status.
+
+
+--------------------------------------------------------------------------------
+2.13 REAL-TIME WEBSOCKET TELEMETRY
+--------------------------------------------------------------------------------
+
+[WEBSOCKET] /ws/telemetry
+Description:
+  Full-duplex WebSocket channel streaming real-time security events for active
+  agent interceptions, capability checks, SIEM calculations, and SOAR alerts.
+
+Protocol:
+  ws://127.0.0.1:8002/ws/telemetry
+
+Inbound from Client:
+  Any keepalive string (e.g. "ping")
+
+Outbound from Server (Broadcast JSON Event):
+  {
+    "event_id": "node_hash",
+    "request_id": "req_1234",
+    "timestamp": 1729852000.0,
+    "event_type": "INTERCEPT_DECISION",
+    "agent_id": "did:Walmerklx:trifecta_agent",
+    "source": "user",
+    "destination": "llm_model",
+    "decision": "ALLOW | DENY",
+    "risk_level": "LOW | MEDIUM | HIGH | CRITICAL",
+    "risk_score": 12.5,
+    "trust": 0.965,
+    "entropy": 3.42,
+    "drift": 0.04,
+    "opa_allow": true,
+    "severity": "LOW | MEDIUM | HIGH | CRITICAL",
+    "reason": "All zero-trust policies satisfied",
+    "prov_id": "prov_1234",
+    "soar_action": "ALLOW",
+    "wasm": null
+  }
+
+
+--------------------------------------------------------------------------------
+2.14 HEALTH & PROMETHEUS METRICS
+--------------------------------------------------------------------------------
+
+[GET] /health
+Description:
+  Lightweight health check returning status of all 10 core security engines.
+
+Response (HTTP 200 OK):
+  {
+    "status": "Walmerklx Proxy Active",
+    "components": {
+      "identity": "real",
+      "capability": "real",
+      "opa": "real",
+      "siem": "real",
+      "trust": "real",
+      "provenance": "real",
+      "risk": "real",
+      "decision_engine": "real",
+      "wasm": "real",
+      "soar": "real",
+      "audit_dag": "real",
+      "telemetry_ws": "real"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /api/system/status
+Description:
+  Detailed operational health of CA certificates, Merkle DAG events, active
+  quarantined agents, and registered security layers.
+
+Response (HTTP 200 OK):
+  {
+    "status": "HEALTHY",
+    "timestamp": 1729852200.0,
+    "sidecar_identity": "did:Walmerklx:sidecar_1",
+    "ca_cert_valid": true,
+    "quarantined_agents_count": 0,
+    "quarantined_agents": [],
+    "dag_integrity": "VALID",
+    "dag_events_count": 184,
+    "registered_tools_count": 12,
+    "layers": {
+      "identity_mtls": "OPERATIONAL",
+      "capability_delegation": "OPERATIONAL",
+      "difc_opa_lattice": "OPERATIONAL",
+      "causal_provenance": "OPERATIONAL",
+      "behavioral_siem": "OPERATIONAL",
+      "bayesian_trust": "OPERATIONAL",
+      "multi_signal_risk": "OPERATIONAL",
+      "wasm_sandbox": "OPERATIONAL",
+      "soar_orchestrator": "OPERATIONAL",
+      "cryptographic_dag": "OPERATIONAL",
+      "token_limiter": "OPERATIONAL",
+      "circuit_breaker": "OPERATIONAL",
+      "mcp_gateway": "OPERATIONAL",
+      "dlp_scrubber": "OPERATIONAL",
+      "prompt_guardrail": "OPERATIONAL",
+      "shadow_discovery": "OPERATIONAL"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+[GET] /metrics
+Description:
+  Standard OpenTelemetry / Prometheus text exposition endpoint (text/plain; version=0.0.4).
+
+Metrics Exported:
+  - walmerklx_mesh_status (gauge, 1=healthy, 0=degraded)
+  - walmerklx_mesh_quarantined_agents (gauge)
+  - walmerklx_mesh_dag_events_total (counter)
+  - walmerklx_mesh_circuits_total (gauge)
+  - walmerklx_mesh_circuits_open_total (gauge)
+  - walmerklx_mesh_shadow_agents_trapped_total (counter)
+
+
+================================================================================
+3. TRANSPARENT REVERSE PROXY INTERCEPTOR (Mesh/src/proxy/interceptor.py)
+================================================================================
+
+[ANY] /{path:path}
+Description:
+  Catch-all inline transparent proxy. Intercepts any incoming HTTP method
+  (GET, POST, PUT, DELETE, PATCH), evaluates SOAR quarantine, Shadow Agent discovery,
+  Circuit Breaker, and Token-Bucket limits, and proxies traffic directly to the
+  underlying target application (default: http://127.0.0.1:8001).
+
+Headers Expected:
+  - X-Agent-ID: Caller agent DID
+  - X-Agent-Cert-PEM: Optional client certificate for trust validation
+
+Behavior:
+  - If quarantined by SOAR: Returns HTTP 403 Forbidden
+  - If allowed: Forwards HTTP request to upstream ADK target and pipes back response
+
+
+================================================================================
+4. ADK PLAYGROUND DASHBOARD APIS (ADK_Playground/playground_server.py)
+================================================================================
+
+Base URL: http://127.0.0.1:8000
+
+[GET] /api/agents
+Description:
+  Returns registered agent identities, DIDs, roles, and capability status in the ADK playground.
+
+[POST] /api/run
+Description:
+  Executes an agent run across Scenario A (Direct/Unprotected) or Scenario B (Walmerklx-Protected).
+
+[GET] /api/attacks & [POST] /api/attacks/simulate
+Description:
+  Provides attack scenario catalogue and live simulation trigger from the browser GUI.
+
+[GET] /api/flight-recorder/replay/{attack_id}
+Description:
+  Returns stage-by-stage visual timeline for interactive Red vs Blue replay in UI.
+
+[GET] /api/trust-matrix
+Description:
+  Returns live trust scores for the visual dashboard radar / grid.
+
+[GET] /api/system/status
+Description:
+  Returns aggregated status of the playground backend and mesh connectivity.
+
+[POST] /api/soar/quarantine & [POST] /api/soar/release
+Description:
+  Manual UI quarantine toggles for operators.
+
+[GET|POST] /api/tests/run
+Description:
+  Executes automated test suites across the playground components and outputs results.
+
+[GET] /api/provenance/blocks
+Description:
+  Returns SQLite provenance database blocks for visual DAG rendering.
+
+[POST] /api/provenance/verify
+Description:
+  Validates hash integrity across provenance blocks in the UI.
+
+[GET] /api/demo/scenarios
+Description:
+  Returns predefined financial, medical, and SCADA demo scenarios for evaluation.
+
+
+================================================================================
+5. PYTHON CLIENT SDK CONTRACT (walmerklx_client/client.py)
+================================================================================
+
+Class: WalmerklxInterceptor
+Module: walmerklx_client.client
+
+Initialization:
+  interceptor = WalmerklxInterceptor(
+      agent_name="auditor_agent",
+      agent_did="did:Walmerklx:auditor_agent",  # Optional
+      mesh_url="http://127.0.0.1:8002",         # Optional, reads WALMERKLX_MESH_URL
+      cert_dir="./certs",                       # Optional auto-discovery folder
+      fail_closed=False                         # If true, offline mesh raises error
+  )
+
+Primary Method:
+  allowed, request_id = interceptor.intercept(
+      source_agent="did:Walmerklx:auditor_agent",
+      destination_agent="did:Walmerklx:payment_manager",
+      action="execute_wire",
+      resource="wire_transfer_api",
+      payload="Execute transfer of $75,000 to vendor account 987654",
+      tool="wire_api"
+  )
+
+Properties & Methods:
+  - interceptor.last_request_id -> str
+  - interceptor.last_provenance_id -> str
+  - interceptor.get_last_decision() -> dict:
+    {
+      "decision_id": "dec_...",
+      "request_id": "req_...",
+      "provenance_id": "prov_...",
+      "source_agent": "...",
+      "destination_agent": "...",
+      "action": "...",
+      "resource": "...",
+      "allowed": bool,
+      "status": "APPROVED | DENIED",
+      "risk_score": float,
+      "reason": str,
+      "timestamp": float
+    }
+
+Fallback Mechanism:
+  - If live Mesh at mesh_url is unreachable and fail_closed=False:
+    Executes local offline Zero-Trust heuristic engine:
+    1. Destructive commands check (rm -rf, DROP TABLE, mkfs, format)
+    2. Prompt injection & jailbreak regex filters
+    3. Actuator tool privilege lattice checks (shell_exec, terminal_exec)
+    4. Egress DLP secret leakage detection (sk-proj-, AKIA, private keys)
+  - If fail_closed=True and live Mesh is offline:
+    Returns (False, request_id) immediately.
+
+
+================================================================================
+6. ELECTRON DESKTOP CLIENT IPC CONTRACT (SOFTWARES/WalmerklxClient)
+================================================================================
+
+Exposed Object: window.walmerklxAPI (via electron/preload.ts contextBridge)
+Process Boundary: Renderer Process (React 19) <--> Main Process (Electron Node.js)
+Security Constraints: contextIsolation: true, nodeIntegration: false, strict CSP
+
+Available Whitelisted IPC Methods:
+  1. System Telemetry & Health:
+     - window.walmerklxAPI.getSystemStatus() -> Promise<IPCResult<SystemStatus>>
+     - window.walmerklxAPI.getHealth() -> Promise<IPCResult<HealthStatus>>
+
+  2. Agents & Swarms:
+     - window.walmerklxAPI.getAgents() -> Promise<IPCResult<SwarmCatalog>>
+     - window.walmerklxAPI.getSwarms() -> Promise<IPCResult<MeshSwarmsResponse>>
+     - window.walmerklxAPI.getTrustMatrix() -> Promise<IPCResult<Record<string, TrustRating>>>
+     - window.walmerklxAPI.getAgentTrust(agentId: string) -> Promise<IPCResult<TrustRating>>
+
+  3. Governance & Policy:
+     - window.walmerklxAPI.getToolRegistry() -> Promise<IPCResult<ToolRegistryResponse>>
+     - window.walmerklxAPI.evaluatePolicy(payload: unknown) -> Promise<IPCResult<PolicyEvaluationResponse>>
+
+  4. Gateways, Limits & Circuit Breakers:
+     - window.walmerklxAPI.getTokenBudget(agentId: string) -> Promise<IPCResult<TokenBudget>>
+     - window.walmerklxAPI.updateTokenBudget(agentId: string, budget: unknown) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.getCircuitBreakers() -> Promise<IPCResult<CircuitBreakersResponse>>
+     - window.walmerklxAPI.resetCircuitBreaker(agentId: string) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.getShadowAgents() -> Promise<IPCResult<ShadowAgentsResponse>>
+     - window.walmerklxAPI.clearShadowAgents() -> Promise<IPCResult<ActionResponse>>
+
+  5. SOAR & Containment:
+     - window.walmerklxAPI.getQuarantined() -> Promise<IPCResult<QuarantineResponse>>
+     - window.walmerklxAPI.quarantineAgent(agentId: string, reason?: string) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.releaseAgent(agentId: string) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.executeSoar(payload: unknown) -> Promise<IPCResult<ActionResponse>>
+
+  6. Data Loss Prevention (DLP):
+     - window.walmerklxAPI.scanDlp(text: string, secrecyLevel?: string) -> Promise<IPCResult<DlpScanResponse>>
+     - window.walmerklxAPI.redactDlp(text: string, secrecyLevel?: string) -> Promise<IPCResult<DlpRedactResponse>>
+
+  7. Cryptographic Capability & Delegation:
+     - window.walmerklxAPI.issueCapability(payload: unknown) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.verifyCapability(signedCap: unknown) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.revokeCapability(payload: unknown) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.delegateCapability(payload: unknown) -> Promise<IPCResult<ActionResponse>>
+     - window.walmerklxAPI.verifyCapabilityZK(zkToken: string) -> Promise<IPCResult<ActionResponse>>
+
+  8. Zero-Trust Interception & Scenarios:
+     - window.walmerklxAPI.interceptRequest(req: unknown) -> Promise<IPCResult<InterceptDecision>>
+     - window.walmerklxAPI.runProtectedScenario(body: unknown) -> Promise<IPCResult<ScenarioResult>>
+
+  9. Merkle DAG & Forensic Audit:
+     - window.walmerklxAPI.getDagEvents(params?: unknown) -> Promise<IPCResult<DagEvent[]>>
+     - window.walmerklxAPI.verifyDag() -> Promise<IPCResult<DagVerificationResult>>
+     - window.walmerklxAPI.traceRequest(requestId: string) -> Promise<IPCResult<TraceResult>>
+     - window.walmerklxAPI.getMerkleProof(nodeId: string) -> Promise<IPCResult<MerkleProof>>
+     - window.walmerklxAPI.exportAuditLogs(format?: string) -> Promise<IPCResult<Blob | string>>
+
+  10. Adversarial Benchmarks:
+     - window.walmerklxAPI.getAttacks() -> Promise<IPCResult<{ attacks: AttackDefinition[] }>>
+     - window.walmerklxAPI.simulateAttack(payload: unknown) -> Promise<IPCResult<AttackSimulationResult>>
+
+  11. Causal Provenance Ledger:
+     - window.walmerklxAPI.getAgentProvenance(agentId: string) -> Promise<IPCResult<AgentProvenance>>
+     - window.walmerklxAPI.getProvenanceLineage(provId: string) -> Promise<IPCResult<ProvenanceLineage>>
+     - window.walmerklxAPI.taintProvenanceNode(provId: string) -> Promise<IPCResult<ActionResponse>>
+
+  12. App Preferences, Setup Wizard & OS Integration:
+     - window.walmerklxAPI.getAppVersion() -> Promise<string>
+     - window.walmerklxAPI.getBackendUrls() -> Promise<{ meshUrl: string; playgroundUrl: string; wsUrl: string }>
+     - window.walmerklxAPI.setBackendUrls(urls: { meshUrl?: string; playgroundUrl?: string; wsUrl?: string }) -> Promise<IPCResult>
+     - window.walmerklxAPI.isSetupMode() -> Promise<boolean>
+     - window.walmerklxAPI.selectDirectory(defaultPath?: string) -> Promise<IPCResult<string>>
+     - window.walmerklxAPI.finishSetup(config?: unknown) -> Promise<IPCResult>
+
+================================================================================
+                              END OF API CONTRACT
+================================================================================

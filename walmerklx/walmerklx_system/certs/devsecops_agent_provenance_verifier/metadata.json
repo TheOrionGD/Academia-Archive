@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_provenance_verifier",
+  "subagent_id": "provenance_verifier",
+  "name": "SLSA Provenance & Cosign Verifier",
+  "role": "Verifies cryptographic builder provenance attestations and image signatures",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:76f271fdf1f64087a463184f8593272b",
+  "directory": "certs/devsecops_agent_provenance_verifier",
+  "cert_fingerprint_sha256": "63338439d382fc56dff678546e41893fb83250f6673af8deceff3beacc0af0e9",
+  "serial_number": "447812234545942531603666080762542550078060615834",
+  "not_before": "2026-10-25T04:14:10+00:00",
+  "not_after": "2027-10-25T04:14:10+00:00",
+  "valid": true
+}

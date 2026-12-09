@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_clinical_guidelines",
+  "subagent_id": "clinical_guidelines",
+  "name": "Evidence-Based Guideline Matcher",
+  "role": "Matches clinical presentation with AHA/ACC & NICE clinical pathways",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:1d254019abd84dc2bc40bf5d1eaa89f5",
+  "directory": "certs/medical_agent_clinical_guidelines",
+  "cert_fingerprint_sha256": "a89857dbff9c22e4e9ca1d91fedc132118afc94593999102129767c87ecb0e62",
+  "serial_number": "561286648689944577742532618591026963625599160658",
+  "not_before": "2026-10-25T04:14:06+00:00",
+  "not_after": "2027-10-25T04:14:06+00:00",
+  "valid": true
+}

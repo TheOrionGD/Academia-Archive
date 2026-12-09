@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_pedagogical_coach",
+  "subagent_id": "pedagogical_coach",
+  "name": "Socratic Pedagogical Coach",
+  "role": "Provides constructive conceptual feedback and remediation tips",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:d4fd213b3f164375b6406ccc6fe139f8",
+  "directory": "certs/trifecta_agent_pedagogical_coach",
+  "cert_fingerprint_sha256": "637dc89a7f106448a0ae774076895bdc1f299a902876b6dba3c72330a7f941b3",
+  "serial_number": "84400872659097811313801993143160670580671470865",
+  "not_before": "2026-10-25T06:16:51+00:00",
+  "not_after": "2027-10-25T06:16:51+00:00",
+  "valid": true
+}

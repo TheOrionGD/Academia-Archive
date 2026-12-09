@@ -1,0 +1,12 @@
+{
+  "extraPaths": [
+    "AGENT",
+    "Mesh/src",
+    "ADK_Playground"
+  ],
+  "include": [
+    "ADK_Playground",
+    "AGENT",
+    "Mesh"
+  ]
+}

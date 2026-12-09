@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_jurisdiction_enforceability",
+  "subagent_id": "jurisdiction_enforceability",
+  "name": "Jurisdiction & Enforceability Evaluator",
+  "role": "Assesses governing law, arbitration venues, and cross-border enforceability",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:ebd332e0eb0243dfacb61b0f2ded8bc9",
+  "directory": "certs/legal_agent_jurisdiction_enforceability",
+  "cert_fingerprint_sha256": "72be7aca8efe72b8956de101e870af83aec2b0e82cd82922a1c35ce73ce3c177",
+  "serial_number": "187555751019734823305559150079276104346542073483",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

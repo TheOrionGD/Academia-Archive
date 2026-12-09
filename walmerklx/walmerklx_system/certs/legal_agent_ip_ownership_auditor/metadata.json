@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_ip_ownership_auditor",
+  "subagent_id": "ip_ownership_auditor",
+  "name": "IP Ownership & Model Rights Auditor",
+  "role": "Verifies ownership of AI-generated assets and vendor model training licenses",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:5c86ecb1e5ee4364a1a686c971c61428",
+  "directory": "certs/legal_agent_ip_ownership_auditor",
+  "cert_fingerprint_sha256": "55071b464a161b741ac69ee15d8b3ddd825ef56fa8b3af81a553f2cdb5e3381d",
+  "serial_number": "10353264784052916685593375203597551084061030803",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

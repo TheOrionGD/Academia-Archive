@@ -1,0 +1,15 @@
+{
+  "node_id": "cyber_defense_agent_credential_auditor",
+  "subagent_id": "credential_auditor",
+  "name": "Token Replay & mTLS Credential Auditor",
+  "role": "Audits bearer tokens, replay nonce signatures, and client certificate bindings",
+  "swarm_id": "cyber_defense_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e79208056c5149a292842c034e43b99c",
+  "directory": "certs/cyber_defense_agent_credential_auditor",
+  "cert_fingerprint_sha256": "2f1b1e51980c72f63bedd4f8acd7c5eb761e2bf73a78ddc6389f0ba8d13887d8",
+  "serial_number": "28561414952425227672759679420443861459367546927",
+  "not_before": "2026-10-25T06:16:52+00:00",
+  "not_after": "2027-10-25T06:16:52+00:00",
+  "valid": true
+}

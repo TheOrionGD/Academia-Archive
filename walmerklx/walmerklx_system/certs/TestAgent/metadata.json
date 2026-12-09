@@ -1,0 +1,12 @@
+{
+  "node_id": "TestAgent",
+  "name": "CI/CD Test Runner Workload",
+  "type": "testbed",
+  "did": "did:walmerklx:3561dc2083b449e6aa3661e14547b58b",
+  "directory": "certs/TestAgent",
+  "cert_fingerprint_sha256": "1279e6ba969892c58dafbe03bf6156b16953a01a65f80a21b516ef3dc48e6367",
+  "serial_number": "565745416785032719512546146361213250904782455628",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

@@ -1,0 +1,14 @@
+{
+  "node_id": "smart_city_agent",
+  "name": "Smart City Grid & Transit Swarm",
+  "type": "swarm_root",
+  "swarm_id": "smart_city_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:38935bbc3d504fc3bd408a5e225bca56",
+  "directory": "certs/smart_city_agent",
+  "cert_fingerprint_sha256": "dddbd87f3db806e139289e7745de238c1fb8271442af8ead5a3258e6fcd7e0a7",
+  "serial_number": "50598258007751878539007829825862607857506195596",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

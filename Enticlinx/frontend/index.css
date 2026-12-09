@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Modern Clinical-Tech Palette */
+  --color-light-cyan: #e0fbfc;
+  --color-light-blue: #c2dfe3;
+  --color-cool-steel: #9db4c0;
+  --color-blue-slate: #5c6b73;
+  --color-jet-black: #253237;
+  --color-deep-space: #0b0f19;
+  --color-success-green: #10b981;
+  --color-warning-amber: #f59e0b;
+  
+  --color-text-primary: var(--color-jet-black);
+  --color-text-secondary: var(--color-blue-slate);
+
+  /* Semantic Mappings - Unified Architecture */
+  --color-base-950: var(--color-light-cyan);
+  --color-base-900: #ffffff;
+  --color-base-800: var(--color-light-blue);
+  --color-base-700: var(--color-cool-steel);
+  --color-base-600: var(--color-text-secondary);
+  --color-base-500: var(--color-text-primary);
+  
+  --color-ivory: var(--color-text-primary);
+  --color-warm-gray: var(--color-text-secondary);
+
+  /* Mapping clinical tokens to the new palette */
+  --color-clinical-accent: var(--color-blue-slate);
+  --color-clinical-teal: var(--color-blue-slate);
+  --color-clinical-amber: var(--color-light-blue);
+  --color-clinical-rose: #dc2626; /* Strict error red */
+  --color-clinical-violet: var(--color-jet-black);
+  --color-clinical-slate: var(--color-cool-steel);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  /* Spacing & Radii - Strict Professional System */
+  --radius-panel: 0px;   /* Shift to sharp edges for premium feel */
+  --radius-element: 0px;
+
+  /* Spacing Scale - Predictable Consistency */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+@layer base {
+  body {
+    @apply bg-light-cyan text-text-primary antialiased font-sans selection:bg-light-blue overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-black uppercase;
+  }
+
+  /* Strict focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-blue-slate/50;
+  }
+}
+
+@layer components {
+  .panel-clinical {
+    @apply bg-white border-2 border-cool-steel rounded-none shadow-[0_32px_64px_-12px_rgba(0,0,0,0.1)];
+  }
+  
+  .clinical-glow {
+    @apply shadow-[0_0_20px_rgba(92,107,115,0.15)];
+  }
+
+  .neural-activity {
+    animation: blue-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes blue-pulse {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.7; filter: brightness(1.2); }
+  }
+}
+
+/* Custom Scrollbar - High-End Professional */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-light-cyan;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cool-steel rounded-none hover:bg-blue-slate transition-colors;
+}
+
+/* Scanline Effect - Cool Hint */
+.scanline {
+  width: 100%;
+  height: 4px;
+  z-index: 50;
+  background: linear-gradient(to bottom, transparent, rgba(92, 107, 115, 0.05), transparent);
+  position: absolute;
+  top: 0;
+  animation: scanline-move 15s linear infinite;
+}
+
+@keyframes scanline-move {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* ==========================================
+   Login Page — Premium Authentication
+   ========================================== */
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes shake-error {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes success-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes input-glow {
+  0% { box-shadow: 0 0 0 0 rgba(92,107,115,0.3); }
+  70% { box-shadow: 0 0 0 6px rgba(92,107,115,0); }
+  100% { box-shadow: 0 0 0 0 rgba(92,107,115,0); }
+}
+
+/* Utilities */
+.animate-shake {
+  animation: shake-error 0.5s ease-in-out;
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.6s ease-out both;
+}
+
+.animate-input-glow {
+  animation: input-glow 1s ease-out;
+}
+
+.animate-success-pulse {
+  animation: success-pulse 0.4s ease-in-out;
+}
+
+.gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+/* Focus ring for high contrast */
+.focus-ring-violet:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37,50,55,0.4), 0 0 0 1px rgba(37,50,55,0.6);
+}
+
+/* Glass morphism utilities */
+.glass-surface {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.glass-surface-strong {
+  background: rgba(15,23,42,0.6);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Glassmorphism Support: Ensure page backgrounds don't hide the AppLayout gradient */
+main div.bg-slate-50,
+main section.bg-slate-50 {
+  background-color: transparent !important;
+}
+
+/* Custom Scrollbar for Glass Surfaces */
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

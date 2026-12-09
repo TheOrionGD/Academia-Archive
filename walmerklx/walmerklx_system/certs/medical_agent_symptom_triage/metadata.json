@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_symptom_triage",
+  "subagent_id": "symptom_triage",
+  "name": "Emergency Acuity Triage",
+  "role": "Scores Emergency Severity Index (ESI 1-5) and red-flag symptom screening",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:96647669bcbc455799337cf724971103",
+  "directory": "certs/medical_agent_symptom_triage",
+  "cert_fingerprint_sha256": "49a441589bfc51f17f8f9a9157756e1455e67f9b81860097ef3d135f3de397bf",
+  "serial_number": "266394877258517962603547376228534102560865946703",
+  "not_before": "2026-10-25T04:14:04+00:00",
+  "not_after": "2027-10-25T04:14:04+00:00",
+  "valid": true
+}

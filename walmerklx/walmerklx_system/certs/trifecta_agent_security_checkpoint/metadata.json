@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_security_checkpoint",
+  "subagent_id": "security_checkpoint",
+  "name": "Security & Presidio Guardrail",
+  "role": "Anonymizes PII (SSN, Email, Phone) & checks prompt injections with HITL",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:e0ae8a431de24dfe848127a8d9eb788d",
+  "directory": "certs/trifecta_agent_security_checkpoint",
+  "cert_fingerprint_sha256": "88b580ed1c8189fad71c5b55f873d5e3a4046207f0feaee418d11e1e63f244b6",
+  "serial_number": "647489220541722517802316478471186998759898503225",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

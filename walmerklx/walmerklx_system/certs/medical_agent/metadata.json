@@ -1,0 +1,14 @@
+{
+  "node_id": "medical_agent",
+  "name": "Medical Diagnostic Swarm",
+  "type": "swarm_root",
+  "swarm_id": "medical_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:dcf3b4e6113849279af4e5eff2fd0534",
+  "directory": "certs/medical_agent",
+  "cert_fingerprint_sha256": "25465268b43a05ae46002507e9deeac018ccef532f62fa281146857d2771564e",
+  "serial_number": "217897815610434518445764922997435819783611733903",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

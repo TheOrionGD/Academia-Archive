@@ -1,0 +1,15 @@
+{
+  "node_id": "finance_agent_regulatory_compliance",
+  "subagent_id": "regulatory_compliance",
+  "name": "SEC/FINRA Compliance Auditor",
+  "role": "Verifies Reg BI fiduciary duty, KYC guidelines, and suitability rules",
+  "swarm_id": "finance_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:838439a7c0dc49ef980aa19a759ad4c7",
+  "directory": "certs/finance_agent_regulatory_compliance",
+  "cert_fingerprint_sha256": "496c89372e0d07ba935d99338cbb30b99220bbae75d2c86c489dcbb45d7cefd2",
+  "serial_number": "494228313732674054766653334007979024622258713251",
+  "not_before": "2026-10-25T04:14:03+00:00",
+  "not_after": "2027-10-25T04:14:03+00:00",
+  "valid": true
+}

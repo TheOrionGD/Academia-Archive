@@ -1,0 +1,14 @@
+{
+  "node_id": "ecommerce_agent",
+  "name": "E-Commerce Supply Chain Swarm",
+  "type": "swarm_root",
+  "swarm_id": "ecommerce_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:6a88f99a23034efaa88bf281cdda09ad",
+  "directory": "certs/ecommerce_agent",
+  "cert_fingerprint_sha256": "93eec9c1d890ace846453f835d091fb7d00bf0f5f05ed8df02463c9dd3b0ed91",
+  "serial_number": "197386312150996374265951279196428400258372716695",
+  "not_before": "2026-10-25T04:14:02+00:00",
+  "not_after": "2027-10-25T04:14:02+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_risk_analyzer",
+  "subagent_id": "risk_analyzer",
+  "name": "Liability & Exposure Analyzer",
+  "role": "Calculates uncapped liability risks and spots unfavorable unilateral covenants",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:a124e71ea6ae4ee19e7b8435d86f18b8",
+  "directory": "certs/legal_agent_risk_analyzer",
+  "cert_fingerprint_sha256": "69c28557de77716ef48d700d0717272a7865712dd6b4a41ffcd25699c7453e83",
+  "serial_number": "270529782157912767450109846545771754832821806735",
+  "not_before": "2026-10-25T04:14:11+00:00",
+  "not_after": "2027-10-25T04:14:11+00:00",
+  "valid": true
+}

@@ -1,0 +1,15 @@
+{
+  "node_id": "trifecta_agent_study_plan_approval",
+  "subagent_id": "study_plan_approval",
+  "name": "Certified Curriculum Tutor Sign-Off HITL",
+  "role": "Mandatory human educator sign-off before curriculum certification",
+  "swarm_id": "trifecta_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:7ccf6d328025423582770fc2f2fd3ffc",
+  "directory": "certs/trifecta_agent_study_plan_approval",
+  "cert_fingerprint_sha256": "524ca7defa0ca9076691eba0a0668c2ab1fd76013d893fc39f6c9ecbad41c7b3",
+  "serial_number": "713662531055422776432710112320499446989445014464",
+  "not_before": "2026-10-25T06:16:51+00:00",
+  "not_after": "2027-10-25T06:16:51+00:00",
+  "valid": true
+}

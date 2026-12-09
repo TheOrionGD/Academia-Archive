@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_allergy_safety",
+  "subagent_id": "allergy_safety",
+  "name": "Hypersensitivity Safety Gate",
+  "role": "Screens beta-lactam, sulfa, and drug allergens for patient safety",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:097c13c4eb6147d29fad00c9906f1684",
+  "directory": "certs/medical_agent_allergy_safety",
+  "cert_fingerprint_sha256": "4d808146f9c6ce537132b8ba6023efecd16b0ecdf6b31e6190ba516ce05e740e",
+  "serial_number": "332191387432708560240341826744806004121057084730",
+  "not_before": "2026-10-25T04:14:05+00:00",
+  "not_after": "2027-10-25T04:14:05+00:00",
+  "valid": true
+}

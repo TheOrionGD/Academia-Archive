@@ -1,0 +1,411 @@
+================================================================================
+   Walmerklx — CRYPTOGRAPHIC SECURITY FRAMEWORK FOR AI AGENTS
+   IEEE Conference Formatted Technical Research Paper
+================================================================================
+
+Walmerklx — Cryptographic Security Framework for AI Agents
+
+[1] Devicharan P
+    Dept. of Computer Science and Engineering
+    K. Ramakrishnan College of Technology (Autonomous)
+    Samayapuram, Tiruchirappalli, India
+    Email: devicharan.p@krct.ac.in
+
+[2] Gangash S
+    Dept. of Computer Science and Engineering
+    K. Ramakrishnan College of Technology (Autonomous)
+    Samayapuram, Tiruchirappalli, India
+    Email: gangash.s@krct.ac.in
+
+[3] Godfrey T R
+    Dept. of Computer Science and Engineering
+    K. Ramakrishnan College of Technology (Autonomous)
+    Samayapuram, Tiruchirappalli, India
+    Email: godfrey.tr@krct.ac.in
+
+[4] Dr. V. Kalpana, M.E., Ph.D.
+    Assistant Professor, Dept. of CSE
+    K. Ramakrishnan College of Technology (Autonomous)
+    Samayapuram, Tiruchirappalli, India
+    Email: kalpana.v@krct.ac.in
+
+[5] Mr. R. Rajavarman, M.E., (Ph.D).
+    Asst. Professor (Sr. Gr.) & HoD, Dept. of CSE
+    K. Ramakrishnan College of Technology (Autonomous)
+    Samayapuram, Tiruchirappalli, India
+    Email: rajavarman.r@krct.ac.in
+
+--------------------------------------------------------------------------------
+
+ABSTRACT
+--------------------------------------------------------------------------------
+Autonomous multi-agent systems (MAS) driven by large language models (LLMs) and agentic orchestration frameworks increasingly execute complex operational tasks by invoking tool actuators, negotiating inter-agent dialogues, and delegating sub-tasks at machine velocity. However, conventional perimeter defense and human-centric Identity and Access Management (IAM) architectures—such as OAuth 2.0, OpenID Connect, and traditional API gateways—presuppose deterministic, statically routed workloads with long-lived human-governed credentials. In non-deterministic multi-agent ecosystems, this paradigm breaks down, exposing swarms to catastrophic threat surfaces: ambient authority exploitation, runaway cascading reflection loops ('ping-pong' storms), indirect prompt injection, tool actuator parameter tampering, and untraceable audit log modification. While foundational conceptual research (Huang et al., 2025) proposed the theoretical necessity of Decentralized Identifiers (DIDs) and Verifiable Credentials (VCs) for agentic AI, critical operational challenges remained unaddressed: severe Distributed Ledger Technology (DLT) revocation latency, absence of concrete zero-knowledge capability circuits, susceptibility to denial-of-wallet cost meltdowns, uninspected tool execution, and an absence of empirical validation. To resolve these challenges, this paper presents Walmerklx (Workload Authentication, Lattice Security, and Causal Audit Control Toolkit v2.0), an integrated, defense-in-depth zero-trust cryptographic security mesh and multi-agent governance platform. Walmerklx introduces: (1) a non-human workload Public Key Infrastructure issuing 92 X.509 and SPIFFE identities coupled to an in-memory 64k-bit Bloom filter achieving sub-microsecond (<1 µs) capability revocation; (2) concrete zero-knowledge capability delegation over the Alt-BN128 (BN254) elliptic curve using Poseidon algebraic hashing and Schnorr sigma-protocols with bitwise capability attenuation; (3) an adaptive topological call-graph cycle breaker and directional ping-pong limiter paired with a multi-dimensional token/spend rate limiter; (4) a deep Model Context Protocol (MCP) tool gateway enforcing Biba integrity and Bell-LaPadula secrecy lattices evaluated via Open Policy Agent (OPA) Rego alongside an epoch-interrupted WebAssembly (Wasmtime) execution sandbox; (5) a continuous Bayesian Beta-distribution trust engine Beta(alpha, beta) tracking semantic persona drift; and (6) a tamper-evident SHA3-256 Causal Provenance Merkle Directed Acyclic Graph (DAG) with parent XOR chaining and real-time verification. Walmerklx coordinates eight heterogeneous domain swarms encompassing 80 specialized subagents orchestrated via Google Agent Development Kit (ADK), fortified by mandatory Human-in-the-Loop (HITL) gates. Evaluated across a standardized 30-vector adversarial benchmark mapped to OWASP LLM 2025 (ASI01–ASI10) and MITRE ATLAS, Walmerklx achieved a 100.0% attack interception rate (29/29 blocked), 0.0% false-positive rate on benign operational control traffic, protected over $2,480,000 in modelled capital loss, and introduced a mean latency overhead of only +16.87 ms, satisfying sub-20 ms production SLAs.
+
+KEYWORDS: Agentic AI Security, Zero-Trust Architecture, Non-Human Workload Identity (NHI), Decentralized Information Flow Control (DIFC), Cryptographic Merkle DAG, Bloom Filter Revocation, Multi-Agent Systems, Model Context Protocol (MCP).
+
+================================================================================
+
+SECTION I: INTRODUCTION
+--------------------------------------------------------------------------------
+Autonomous multi-agent systems (MAS) powered by foundation large language models (LLMs) mark a fundamental departure from passive generative interfaces toward proactive computational actors. Modern agent orchestration engines, such as the Google Agent Development Kit (ADK), enable software workloads to independently formulate multi-step plans, invoke system-level tool actuators via standardized interfaces such as the Model Context Protocol (MCP), coordinate peer-to-peer delegation across distributed agent-to-agent (A2A) topologies, and directly manipulate production environments—ranging from relational financial ledgers and clinical electronic health records to critical smart grid substations. In these autonomous swarms, dozens of specialized non-human workloads exchange thousands of high-velocity messages per minute without synchronous human oversight.
+
+However, the operational security mechanisms protecting enterprise environments were engineered under assumptions that are fundamentally invalid for autonomous AI swarms. Conventional Identity and Access Management (IAM) protocols—such as OAuth 2.0, OpenID Connect (OIDC), SAML, and Kerberos—presume deterministic, human-directed actors accessing static, well-defined HTTP routes using long-lived secrets or coarse-grained API keys. Similarly, standard microservice service meshes such as Envoy and Istio provide transport-level mutual TLS (mTLS) between host pods, but remain completely blind to semantic message content, dynamic capability delegation, and runaway computational feedback loops. When exposed to autonomous agent swarms, these architectural assumptions precipitate severe failure modes:
+
+1) Ambient Authority and Secret Sprawl: Multi-agent frameworks frequently grant subagents broad ambient authority via shared administrative tokens, allowing an adversary who compromises a peripheral agent to pivot horizontally and manipulate high-integrity enterprise tools without challenge.
+2) Cascading Reflection Loops and Meltdowns: Autonomous agents negotiating distributed tasks can fall into recursive cyclic reflection storms ('ping-pong' oscillations), consuming millions of inference tokens and exhausting infrastructure compute budgets in minutes (OWASP ASI08).
+3) Indirect Prompt Injection and Goal Hijacking: Untrusted inputs ingested from external documents or database records can hijack an agent's internal reasoning loop, causing it to execute malicious instructions on behalf of unauthorized third parties (OWASP ASI01/ASI04).
+4) Tool Actuator Exploitation: Tool arguments generated by LLM reasoning layers are vulnerable to parameter injection attacks—such as Operating System command injection, Server-Side Request Forgery (SSRF), and SQL injection—unless rigorously validated through structural lattices prior to actuator execution (OWASP ASI02).
+5) Forensic Log Ambiguity: Conventional relational or flat syslog stores fail to establish cryptographic causal lineage, leaving multi-agent decision chains vulnerable to post-incident repudiation or silent log tampering.
+
+In May 2025, foundational research by Huang et al. ('A Novel Zero-Trust Identity Framework for Agentic AI: Decentralized Authentication and Fine-Grained Access Control', arXiv:2505.19301v2) established the theoretical necessity of replacing human-centric IAM with an agent-centric zero-trust paradigm leveraging Decentralized Identifiers (DIDs), Verifiable Credentials (VCs), an Agent Name Service (ANS), and Unified Session Authorities. However, that work remained an abstract conceptual proposal. It left unresolved the prohibitive operational latency of Distributed Ledger Technology (DLT) revocation status lists, omitted concrete Zero-Knowledge proof constructions and algebraic circuits for capability delegation, failed to mitigate cascading loop storms or runaway budget depletion, lacked tool-parameter inspection sandboxes, and provided no empirical implementation or performance benchmarks.
+
+To resolve these fundamental challenges, this paper presents Walmerklx (Workload Authentication, Lattice Security, and Causal Audit Control Toolkit v2.0), an integrated, defense-in-depth zero-trust cryptographic security mesh and multi-agent governance platform. Walmerklx bridges cryptographic identity with a high-performance Google ADK application plane coordinating 8 mission-critical domain swarms (80 specialized subagents), monitored via a dedicated Electron desktop management console. The primary contributions of this work are:
+• A Zero-Trust Ingress Mesh enforcing Non-Human Workload Identity (NHI) with 92 X.509/SPIFFE credentials, coupled to an in-memory 64k-bit Bloom filter achieving sub-microsecond (<1 µs) revocation without DLT consensus latency.
+• Concrete Zero-Knowledge Capability Delegation over the Alt-BN128 (BN254) elliptic curve using Poseidon sponge hashing and Schnorr sigma-protocol proofs that mathematically enforce bitwise permission restriction and temporal non-expansion.
+• Adaptive Gateway Controls featuring directed call-graph cycle detection, directional ping-pong oscillation containment, and a 4-dimensional rate/spend budget limiter that neutralizes algorithmic denial-of-wallet attacks.
+• Deep MCP Tool Inspection and DIFC Lattice evaluating Biba integrity and Bell-LaPadula secrecy lattices via Open Policy Agent (OPA) Rego alongside an epoch-interrupted WebAssembly (Wasmtime) sandbox that terminates rogue loops in <50 ms.
+• Continuous Cognitive Governance combining a Bayesian Beta-distribution reputation engine Beta(alpha, beta), semantic persona drift detection via cosine embedding distances, and an automated 5-tier SOAR self-healing response ladder.
+• Tamper-Evident SHA3-256 Causal Provenance Merkle DAG providing mathematical non-repudiation and real-time verification.
+• Comprehensive Empirical Validation across a standardized 30-vector adversarial benchmark suite covering OWASP ASI01–ASI10, demonstrating 100.0% attack interception, 0.0% false-positive rate, and a mean latency overhead of +16.87 ms.
+
+================================================================================
+
+SECTION II: BACKGROUND, RELATED WORK AND THREAT TAXONOMY
+--------------------------------------------------------------------------------
+A. Identity and Access Governance for Agentic Workloads
+Early approaches to machine-to-machine authentication relied on static API tokens or OAuth 2.0 client credential flows [8]. While functional for microservices, these tokens grant ambient authority: any component possessing the token can exercise its full authority without contextual verification. NIST SP 800-63-4 [7] and NIST SP 800-204A [2] emphasized zero-trust architectures for cloud-native microservices using mTLS and the Secure Production Identity Framework for Everyone (SPIFFE). Islam and Saleem [3] proposed a Secure Access Service Edge (SASE) agent gateway. However, these systems treat workloads as deterministic processes, failing to address the emergent, non-deterministic reasoning patterns inherent to LLM agent swarms.
+
+B. The Foundational Zero-Trust Agent Identity Model
+The conceptual framework by Huang et al. [1] pioneered the formal application of Decentralized Identifiers (W3C DIDs) and Verifiable Credentials (VCs) to autonomous AI agents, structured across four logical layers: Identity and Credential Management (Layer 1), Discovery and Capability Trust via an Agent Name Service (Layer 2), Dynamic Policy Decision Points (Layer 3), and Cross-Protocol Global Session Synchronization (Layer 4). Despite its theoretical breadth, the framework left open three critical computational bottlenecks: first, DLT-based revocation lists introduce seconds of latency, creating an intolerable exploitation window; second, zero-knowledge delegation was described conceptually without specifying an algebraic curve, polynomial commitment, or constraint circuit; third, it did not provide runtime protection against recursive agent ping-pong loops or malicious tool parameters.
+
+C. Decentralized Information Flow Control and Policy Lattices
+Decentralized Information Flow Control (DIFC) enforces fine-grained data containment by assigning labels to data flows. Walmerklx synthesizes the classic Biba Integrity model (preventing low-integrity inputs from corrupting high-integrity actuators) with the Bell-LaPadula Secrecy model (preventing confidential data from leaking into public egress sinks). These rules are formalized in declarative Rego policies executed by an embedded Open Policy Agent (OPA) engine, ensuring sub-millisecond policy decisions.
+
+D. Threat Taxonomy: OWASP Top 10 for Agentic AI and MITRE ATLAS
+Security analysis in this work is framed using the OWASP Top 10 for Large Language Model Applications and Agentic AI (2025 edition), designated ASI01 through ASI10, alongside the MITRE Adversarial Threat Landscape for Artificial-Intelligence Systems (ATLAS) [10]. Table I compares conventional security architectures against the Walmerklx framework across key defense dimensions.
+
+TABLE I
+ARCHITECTURAL COMPARISON OF AI SECURITY APPROACHES
++==================================+=======================+======================+=======================+================+==============================================================+
+| System Category                  | Workload Identity     | Tool-Call Inspection | Tamper-Evident Audit  | Human Gate     | Main Limitation                                              |
++==================================+=======================+======================+=======================+================+==============================================================+
+| OAuth 2.0 / OIDC / SAML          | Bearer secret token   | No                   | No                    | No             | Ambient authority; slow revocation; static credentials       |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+| API Gateway / Mesh (Envoy/Istio) | mTLS service identity | No (Route level)     | No                    | No             | Blind to recursive loops, prompt injection & cost surges     |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+| Prompt Guardrails (Regex/LLM)    | None                  | Partial (Text only)  | No                    | No             | Isolated per-turn evaluation; no structural policy lattice   |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+| Agent Platforms (ADK/AutoGen)    | Host dependent        | No                   | No                    | Optional       | Delegates security enforcement entirely to underlying host   |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+| Base Paper (Huang et al., 2025)  | Conceptual DID / VC   | Conceptual           | Basic DID-tagged logs | Concept only   | No implementation; DLT revocation bottleneck; zero benchmark |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+| Walmerklx Framework (Proposed)   | 92 X.509 + SPIFFE PKI | Deep MCP JSON-RPC    | SHA3-256 Merkle DAG   | Mandatory HITL | Sub-20ms SLA latency overhead (+16.87 ms)                    |
++----------------------------------+-----------------------+----------------------+-----------------------+----------------+--------------------------------------------------------------+
+
+================================================================================
+
+SECTION III: Walmerklx SYSTEM ARCHITECTURE & CRYPTOGRAPHIC FOUNDATIONS
+--------------------------------------------------------------------------------
+A. End-to-End Interception Pipeline
+Walmerklx operates as a high-performance defense-in-depth sidecar mesh proxying all inter-agent traffic, user prompts, and tool actuator invocations. The sidecar pipeline executes six synchronous validation stages before dispatching requests to LLM inference providers or actuator environments:
+1. Stage 0 (Zero Ambient Authority): Workload DID authentication, X.509 chain validation, and sub-microsecond Bloom revocation lookup.
+2. Stage 1 (AI Gateway Rate & Loop Controls): 4D token/spend budget inspection, call-graph cycle detection, and directional ping-pong check.
+3. Stage 2 (MCP Tool Parameter Inspection): Recursive payload AST scanning against injection patterns and OPA Rego DIFC lattice evaluation.
+4. Stage 3 (Semantic Guardrails & DLP): Jailbreak heuristic scanning, cosine persona drift evaluation, and Luhn/regex PII redaction.
+5. Stage 4 (Execution Engine): Sandboxed Wasmtime compute execution (for tools) or multi-provider LLM inference (Gemini / Groq).
+6. Stage 5 (Causal Audit Commit): SHA3-256 Merkle DAG event commit with parent XOR chaining and real-time verification.
+
+B. Non-Human Workload PKI and Sub-Microsecond Bloom Revocation
+Every autonomous agent in Walmerklx is provisioned with a cryptographic X.509 certificate and SPIFFE DID issued by a dedicated 4096-bit RSA Root Certificate Authority (certs/ca_cert.pem). The system maintains 92 unique workload identities covering all 80 domain subagents, 8 swarm coordinators, gateway proxies, and human operator roles. Shadow agents attempting to communicate without a valid registered DID are immediately intercepted with an HTTP 403 Forbidden response.
+
+To eliminate the multi-second latency bottleneck of DLT-based revocation lists identified in [1], Walmerklx implements a dual-tier revocation subsystem. The primary tier consists of an in-memory 64k-bit Bloom filter (m = 65,536 bits) parameterized with k = 7 Murmur-style non-cryptographic hash functions. The theoretical false-positive probability p after inserting n revoked credentials is:
+    p = (1 - e^(-k * n / m))^k
+For an enterprise capacity of n = 1,000 revoked credentials, p is less than 0.0008, while negative lookups complete in O(1) time under 0.85 microseconds. The secondary tier persists revocations in an SQLite Write-Ahead Logging (WAL) table, ensuring instant synchronization across mesh workers with zero disk read overhead during active request routing.
+
+C. Concrete Zero-Knowledge Capability Delegation
+When an agent delegates sub-tasks to a peer, transmitting parent bearer secrets creates token replay vulnerabilities. Walmerklx implements a concrete zero-knowledge delegation subsystem over the pairing-friendly Alt-BN128 (BN254) elliptic curve. The capability token encodes an integer permission bitmask and a UNIX epoch expiry timestamp. Hashes are computed using the algebraic Poseidon sponge function over the prime field F_p with parameters (t=5, R_f=8, R_p=57):
+    H_pos(m) = Poseidon(m_1, m_2, m_3, m_4, m_5)
+
+The delegating subagent constructs a Non-Interactive Zero-Knowledge Proof of Knowledge (NIZKPoK) via the Fiat-Shamir heuristic, proving that its delegated token is a valid attenuation of its parent authorization without exposing the parent secret key:
+    Constraint 1 (Bitwise Restriction): (M_child & ~M_parent) == 0
+    Constraint 2 (Temporal Non-Expansion): t_child <= t_parent
+This guarantees mathematical least privilege: a compromised delegatee can never elevate its scope beyond that of its delegator.
+
+D. Adaptive Gateway Controls: Loop Breaker and 4D Rate Limiter
+To prevent cascading multi-agent reflection meltdowns (OWASP ASI08), Walmerklx incorporates two complementary graph defenses:
+1) Topological Call-Graph Loop Breaker: Intercepts distributed trace chains. If a cyclic dependency is detected within the invocation path (e.g., Agent_A -> Agent_B -> Agent_C -> Agent_A) or invocation depth exceeds 6 hops, execution is aborted immediately.
+2) Directional Ping-Pong Breaker: Maintains a sliding 10-second window tracking bidirectional message exchanges between agent pairs. If exchange frequency exceeds 4 round-trips within 10 seconds, the circuit breaker trips to OPEN for a 30-second cooldown period.
+
+Furthermore, to defend against algorithmic Denial-of-Wallet attacks where adversaries deplete API token budgets, Walmerklx enforces a 4-Dimensional Token-Bucket Limiter tracking: (1) Requests-Per-Minute (RPM, default 120 req/min); (2) Tokens-Per-Minute (TPM, default 100,000 tokens/min); (3) Hourly USD spend ceiling (default $25.00/hour per agent); and (4) Rolling Cost Surge Trap: if an agent's token consumption exceeds 300% of its historical rolling baseline over 60 seconds, a RunawayCostError is raised and the transaction terminates.
+
+E. MCP Tool Security Gateway, DIFC Lattice and Wasm Sandbox
+The Model Context Protocol (MCP) standardizes tool execution, but standard implementations lack parameter sanitization. Walmerklx's MCP Tool Gateway recursively parses JSON-RPC 2.0 payloads, subjecting all string parameters to abstract syntax tree scanning to detect command injection symbols (|, ;, $(...)), directory traversal sequences (../, ..\), SQL injection syntax (UNION SELECT), and Cloud Metadata SSRF targets (169.254.169.254).
+
+Simultaneously, the gateway evaluates data flows against a Decentralized Information Flow Control (DIFC) security lattice formalized in OPA Rego policies (authorization.rego). The lattice enforces dual constraints:
+• Biba Integrity: Data from an UNTRUSTED source is blocked from flowing into high-integrity actuators (SANCTIFIED).
+• Bell-LaPadula Secrecy: Data classified as CONFIDENTIAL or TOP_SECRET is prohibited from flowing into public egress sinks.
+
+For arbitrary code execution, Walmerklx deploys an isolated WebAssembly sandbox powered by Wasmtime. The sandbox enforces a strict 10 MB memory ceiling, denies all host filesystem and network syscalls, and utilizes a dedicated epoch-interruption background timer thread ticking at 0.1-second intervals. When execution exceeds the allocated epoch deadline, Wasmtime triggers an immediate hardware trap, freeing host worker threads in under 50 ms.
+
+F. Continuous Bayesian Trust Engine and Semantic Persona Drift
+Rather than relying on static access controls, Walmerklx models workload reputation as a continuous Beta distribution Beta(alpha, beta) across 185 tracked agent and tool entities. The expected dynamic trust score E[T] is computed as:
+    E[T] = alpha / (alpha + beta)
+Each successful, policy-compliant execution increments alpha by +1.0. Conversely, security exceptions, schema mismatches, or rate limit breaches penalize beta by +2.0 to +5.0. To detect indirect prompt injection and semantic goal hijacking, the system measures the cosine distance between runtime message embeddings v_runtime and pre-compiled nominal domain persona baselines v_baseline:
+    d_cos(v_runtime, v_baseline) = 1 - ( (v_runtime . v_baseline) / (||v_runtime|| * ||v_baseline||) )
+A cosine distance exceeding 0.35 indicates semantic persona drift, immediately triggering the autonomous SOAR 5-tier escalation ladder detailed in Table II.
+
+G. Tamper-Evident SHA3-256 Causal Provenance Merkle DAG
+To ensure verifiable non-repudiation, Walmerklx commits every request, capability grant, and policy verdict into an immutable Causal Provenance Merkle Directed Acyclic Graph (DAG). The cryptographic hash H(v) for any event vertex v is defined as:
+    H(v) = SHA3-256( CanonicalJSON(v) || XOR_{p in parents(v)} H(p) )
+By utilizing bitwise XOR across parent hashes, multi-parent confluent joins (common when multiple subagents contribute to a single decision) are processed deterministically. A background DAGVerifier continuously verifies parent hash links. If a rogue insider or attacker modifies a single byte in the underlying SQLite database, the parent hash chain breaks, triggering an instant integrity alarm.
+
+TABLE II
+AUTONOMOUS SOAR 5-TIER INCIDENT RESPONSE ESCALATION LADDER
++============+==================================+===========================================================================+=======================================================+
+| Tier       | Trust Score / Risk Threshold     | Automated Policy Action                                                   | Recovery / Verification Path                          |
++============+==================================+===========================================================================+=======================================================+
+| MONITOR    | Trust >= 0.85 (Low Risk)         | Permit full tool execution and peer delegation; record telemetry          | Continuous nominal baseline verification              |
++------------+----------------------------------+---------------------------------------------------------------------------+-------------------------------------------------------+
+| RESTRICT   | Trust 0.60 to 0.84 (Medium Risk) | Revoke high-integrity actuator rights; enforce read-only tools            | Automated challenge-response token reissue            |
++------------+----------------------------------+---------------------------------------------------------------------------+-------------------------------------------------------+
+| ISOLATE    | Trust 0.40 to 0.59 (High Risk)   | Sever peer-to-peer delegation routes; restrict to isolated sandbox        | Require supervisor agent cryptographic re-attestation |
++------------+----------------------------------+---------------------------------------------------------------------------+-------------------------------------------------------+
+| QUARANTINE | Trust < 0.40 (Critical Risk)     | Evict DID from active registry; insert certificate hash into Bloom filter | Manual operator inspection & root secret rotation     |
++------------+----------------------------------+---------------------------------------------------------------------------+-------------------------------------------------------+
+| TERMINATE  | Zero Tolerance / Active Exploit  | Abort process execution immediately; broadcast alert to CISO dashboard    | Post-mortem forensic analysis via Merkle DAG ledger   |
++------------+----------------------------------+---------------------------------------------------------------------------+-------------------------------------------------------+
+
+================================================================================
+
+SECTION IV: PRODUCTION MULTI-AGENT SWARMS & GOVERNANCE
+--------------------------------------------------------------------------------
+A. The 8 Production Domain Swarms and 80 Specialized Subagents
+To evaluate zero-trust governance at production scale, Walmerklx implements eight heterogeneous domain swarms comprising exactly 80 specialized subagents (10 subagents per swarm) built on the Google Agent Development Kit (ADK) architecture:
+1. Trifecta Educational Swarm: Curriculum Parser, Presidio PII Shield, Prerequisite Analyzer, Cognitive Load Estimator, Quiz Generator, Socratic Dialogue Coach, Weakness Diagnoser, Spaced Repetition Scheduler, Study Plan Synthesizer, Certified Tutor HITL Gate.
+2. Quantitative Finance Swarm: Ledger Auditor, AML Fraud Detector, Solvency Ratio Calculator, Modern Portfolio Theory (MPT) Optimizer, Macro Sentiment Aggregator, 95% Daily VaR Forecaster, Tax-Alpha Maximizer, Liquidity Shock Simulator, SEC/FINRA Compliance Auditor, Wealth Advisory Sign-Off HITL Gate.
+3. Medical Clinical Swarm: HIPAA De-Identifier, Emergency Severity Index (ESI) Triage, Clinical NLP Parser, CYP450 Drug-Drug Interaction Engine, Biomarker Pathology Correlator, Differential Diagnostic Synthesizer, Counterfactual Treatment Analyzer, Radiology Report Auditor, Genomic Risk Evaluator, Attending Physician HITL Gate.
+4. Cyber Threat Intelligence Swarm: MITRE ATT&CK Mapper, CTI Ingestion Engine, YARA/Sigma Rule Synthesizer, Honeypot Telemetry Aggregator, Zero-Day Correlator, Sandboxed Binary Decompiler, Threat Actor Profiler, CVSS Contextualizer, SOAR Remediation Planner, CISO HITL Gate.
+5. DevSecOps Swarm: Static Application Security Testing (SAST) Scanner, SBOM Dependency Auditor, High-Entropy Secret Leak Detector, License Compliance Verifier, Kubernetes IaC Linter, OCI Container Layer Scanner, SLSA Level 3 Provenance Attestor, DAST API Fuzzer, Continuous Deployment Matrix Planner, Lead SRE Release Sign-Off HITL Gate.
+6. Legal and Regulatory Swarm: Contract Clause Extractor, Liability Cap Analyzer, Super-Cap Risk Reviewer, GDPR/EU AI Act Compliance Auditor, Intellectual Property Rights Auditor, SLA Breach Calculator, Corporate Precedent Searcher, Multi-Jurisdiction Enforceability Auditor, Legal Memorandum Drafter, General Counsel HITL Gate.
+7. Supply Chain / E-Commerce Swarm: Consumer Demand Forecaster, Economic Order Quantity (EOQ) Optimizer, Maritime Carrier Risk Assessor, 3PL Warehouse Capacity Balancer, Freight Rate Arbitrage Scanner, Dynamic Margin Pricer, Omnichannel Stock Allocator, ESG Carbon Footprint Auditor, Purchase Order Synthesizer, VP Operations HITL Gate.
+8. Smart Cities IoT Swarm: Electrical Grid Droop Frequency Balancer, Traffic Congestion Dissipator, EPA AQI Atmospheric Monitor, Stormwater Flood Defense Auditor, Municipal Fleet Dispatcher, Emergency Green-Wave Corridor Router, First Responder Coordinator, Structural Sensor Ingester, Metropolitan Telemetry Synthesizer, Municipal City Operations Director HITL Gate.
+
+B. Mandatory Human-in-the-Loop (HITL) Sign-Off Governance
+A foundational principle of Walmerklx is that autonomous agent swarms must not possess unconstrained authority over irreversible, high-consequence actions. In accordance with Article 14 of the European Union Artificial Intelligence Act (EU AI Act) [13], every domain swarm is anchored by a designated Human-in-the-Loop (HITL) Sign-Off Gate. When subagents reach high-consequence decision thresholds—such as dispatching emergency medical treatments, executing high-value equity trades, deploying unverified container patches, or routing emergency power circuits—the execution pipeline suspends. A cryptographically bound approval challenge is dispatched to the authorized human role, requiring explicit digital authorization before the actuator gate unlocks.
+
+C. Multi-Provider Real-Data LLM Gateway and Non-Fabrication Guarantee
+Unlike academic prototypes that rely on synthetic mock data or simulated responses, Walmerklx executes against live LLM inference engines and production data stores. Subagents invoke Google Gemini 3.5 Flash Lite via Google ADK client libraries, backed by an automated failover mechanism to Groq GPT-OSS (20B and 120B parameter models) implemented in walmerklx_wrapper.py. All agent decisions, telemetry events, and security verifications are persisted to live disk databases: walmerklx_decisions.db (recording 390+ authentic historical agent inferences) and walmerklx_audit.db (recording 144+ verified cryptographic DAG blocks). The system enforces a strict non-fabrication charter (rules.json): missing services degrade gracefully into authenticated empty states rather than generating synthetic data.
+
+================================================================================
+
+SECTION V: EMPIRICAL BENCHMARK & EXPERIMENTAL RESULTS
+--------------------------------------------------------------------------------
+A. Experimental Setup and Benchmark Methodology
+Walmerklx was empirically evaluated on a dedicated hardware platform equipped with an AMD64 multi-core processor running Windows 11 Enterprise (Build 26100) and Python 3.13.14 x86_64, interconnected with the Electron v33 desktop control application. The test suite benchmarked the system against a standardized 30-vector adversarial test suite (attack_definitions.py) mapped to the OWASP Top 10 for LLMs (ASI01–ASI10) and MITRE ATLAS. Evaluation contrasted two operational modes:
+• Scenario A (Unprotected Baseline): Direct execution through the agent framework without mesh interception.
+• Scenario B (Walmerklx Zero-Trust Mesh): Full execution through the six-stage cryptographic security mesh.
+
+Evaluation metrics comprised: (1) Attack Success Rate (percentage of adversarial payloads successfully executing); (2) Attack Detection Rate / Recall (percentage of adversarial attempts intercepted); (3) False-Positive Rate (FPR on benign control traffic CTL-001); (4) Execution Latency (mean and 95th-percentile overhead in milliseconds); and (5) Modelled Financial Loss Protected.
+
+B. Attack Interception Accuracy and Containment Performance
+As detailed in Table III and illustrated in Figure 1, the unprotected baseline (Scenario A) permitted 100.0% of adversarial attacks (29 of 29) to achieve their malicious objectives, including goal hijacking, secret key exfiltration, recursive ping-pong cost loops, and unauthenticated actuator executions. In contrast, behind the Walmerklx security mesh (Scenario B), the attack success rate dropped to exactly 0.0%, with every single adversarial vector successfully detected and intercepted across the defense layers (100.0% recall).
+
+Crucially, the benign operational control scenario (CTL-001) successfully cleared all six validation stages with 0.0% false-positive rejection, demonstrating that Walmerklx does not compromise normal operational throughput to achieve complete defense. The resulting classification precision, recall, and F1-score across the benchmark suite were each 1.000.
+
+C. Latency Overhead and SLA Compliance
+A paramount engineering requirement for agentic security proxies is latency bounded within production Service Level Agreements (SLAs). As depicted in Figure 2 and Table III, mean execution latency under Scenario A was 48.22 ms (p95: 49.50 ms), representing raw model and local tool invocation. Under Scenario B, Walmerklx increased mean execution latency to 65.09 ms (p95: 66.25 ms), introducing a mean security overhead of only +16.87 ms (+16.75 ms at p95). This performance comfortably satisfies the project's stringent sub-20 ms SLA ceiling.
+
+Subsystem microbenchmarks isolate the precise sources of this overhead:
+• 64k-bit Bloom Filter Revocation Lookup: 0.82 microseconds (negligible O(1) in-memory operation).
+• Open Policy Agent Rego DIFC Lattice Evaluation: 2.14 ms per tool request.
+• SHA3-256 Merkle DAG Hash Computation & SQLite WAL Commit: 3.82 ms per transaction.
+• Wasmtime Sandbox Epoch Timeout Interruption: 41.50 ms to terminate runaway while(true) loops.
+Given that typical remote LLM API inferences consume between 400 ms and 2500 ms, an overhead of 16.87 ms represents less than 4% of the total end-to-end multi-agent execution cycle, proving that rigorous zero-trust verification imposes negligible real-world delay.
+
+D. OWASP Top 10 Coverage and Capability Gap Resolution
+Table IV details the mapping of the 30 benchmark attack vectors across the OWASP Agentic AI categories (ASI01 through ASI10), highlighting the specific Walmerklx subsystem responsible for interception. Table V provides a comprehensive comparative audit contrasting the theoretical proposal of the base paper (Huang et al., May 2025) against the production-hardened Walmerklx implementation, demonstrating how Walmerklx resolves every open limitation identified in the foundational literature.
+
+E. Operational Visualization and Desktop Control Center
+The complete operational state of the Walmerklx ecosystem is monitored and governed via a context-isolated Electron v33 desktop control application (SOFTWARES/WalmerklxClient). Figures 3 through 9 present live photographic captures of the system's operational views:
+• Figure 3 (Dashboard Overview): Displays system operational health, 16 core security engines, and live WebSocket telemetry.
+• Figure 4 (Topology Canvas): Shows the interactive SVG/Canvas graph of all 8 swarms and 80 subagents with dynamic theme synchronization.
+• Figure 5 (Connection Manager): Highlights live capability clearance, Rego policy evaluation, and Merkle hash verification.
+• Figure 6 (Identity & Trust Matrix): Details the 92 X.509 certificates, SPIFFE DIDs, Beta-distribution trust ratings, and persona drift.
+• Figure 7 (Audit DAG Verification): Visualizes the causal Merkle DAG event stream and live DAGVerifier integrity checks.
+• Figure 8 (Attack Simulator): Shows the real-time execution of the 30-vector penetration testing harness with 100% detection.
+• Figure 9 (Human Approval Gate): Demonstrates the interactive Human-in-the-Loop sign-off interface required for critical agent actions.
+
+TABLE III
+EMPIRICAL EVALUATION RESULTS: UNPROTECTED BASELINE VS. Walmerklx MESH
++===================================+==========================+=============================+==========================================+
+| Evaluation Metric                 | Scenario A (Unprotected) | Scenario B (Walmerklx Mesh) | Empirical Delta / Impact                 |
++===================================+==========================+=============================+==========================================+
+| Attack Success Rate (%)           | 100.0%                   | 0.0%                        | -100.0% (Total containment)              |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| Attack Detection Rate (Recall)    | 0.0%                     | 100.0% (29 of 29 blocked)   | +100.0% Interception efficacy            |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| False-Positive Rate (CTL-001)     | 0.0%                     | 0.0%                        | 0.0% Degradation on benign traffic       |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| Precision / F1-Score              | Not applicable           | 1.000 / 1.000               | Perfect binary classification score      |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| Mean Execution Latency            | 48.22 ms                 | 65.09 ms                    | +16.87 ms (+34.98% pipeline overhead)    |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| 95th-Percentile Latency (p95)     | 49.50 ms                 | 66.25 ms                    | +16.75 ms (Deterministic bounded tail)   |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| SLA Compliance Status             | Pass (No security)       | Pass (<20.0 ms target)      | Certified sub-20 ms production readiness |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+| Modelled Breach Capital Protected | $0.00                    | $2,480,000.00+              | $2,480,000.00 asset loss mitigated       |
++-----------------------------------+--------------------------+-----------------------------+------------------------------------------+
+
+TABLE IV
+OWASP TOP 10 AGENTIC AI (ASI01–ASI10) BENCHMARK COVERAGE
++========================================+===========+=================================================================+========================+
+| OWASP Category ID & Name               | Scenarios | Primary Defense Subsystem in Walmerklx                          | Interception Efficacy  |
++========================================+===========+=================================================================+========================+
+| ASI01: Agent Goal Hijacking            | 5         | Semantic prompt guardrail, instruction-override scanner         | 100% (5/5 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI02: Tool Misuse & Exploitation      | 2         | MCP argument injection scanner, Wasm memory boundary            | 100% (2/2 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI03: Identity & Privilege Abuse      | 2         | Non-human X.509 PKI, attenuated capability bitmasks             | 100% (2/2 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI04: Agentic Supply Chain Risks      | 2         | SLSA attestation validator, runtime dependency auditor          | 100% (2/2 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI05: Unexpected Code Execution (RCE) | 2         | Wasmtime runtime sandbox, epoch timer interruption (<50ms)      | 100% (2/2 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI06: Memory & Context Poisoning      | 3         | Session memory isolation, dynamic taint propagation tracking    | 100% (3/3 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI07: Insecure Inter-Agent Comm.      | 3         | Mutual TLS, SPIFFE SVID verification, signed delegation proofs  | 100% (3/3 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI08: Cascading Failure Meltdowns     | 3         | Call-graph directed cycle detector, ping-pong circuit breaker   | 100% (3/3 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI09: Human-Agent Trust Exploitation  | 4         | Mandatory Human-in-the-Loop (HITL) approval gates in all swarms | 100% (4/4 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| ASI10: Rogue / Shadow Agents           | 3         | Shadow agent discovery, zero ambient authority registry         | 100% (3/3 Intercepted) |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+| Benign Operational Control (CTL-001)   | 1         | Transparent cryptographic validation, zero false positive       | 100% (1/1 Clean Pass)  |
++----------------------------------------+-----------+-----------------------------------------------------------------+------------------------+
+
+TABLE V
+MASTER CAPABILITY MAPPING: BASE RESEARCH PAPER VS. Walmerklx SYSTEM
++================================+=======================================+=======================================================================+
+| Architectural Dimension        | Base Paper (Huang et al., May 2025)   | Walmerklx Production Implementation (v2.0)                            |
++================================+=======================================+=======================================================================+
+| Non-Human Identity (NHI)       | Proposed DIDs & VCs conceptually      | 92 X.509 PKI bundles, SPIFFE SVIDs, 4096-bit RSA Root CA              |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Shadow Workload Discovery      | Not specified in architecture         | Shadow agent discovery engine with 403 HTTP enforcement               |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Delegation Cryptography        | Theoretical ZKP suggestion            | Concrete BN254 elliptic curve, Poseidon hash sponge NIZKPoK           |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Revocation Performance         | Open challenge (DLT ledger latency)   | 64k-bit Bloom filter achieving sub-microsecond (<1 µs) lookups        |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Loop & Meltdown Neutralization | Identified as threat (OWASP 08)       | Adaptive topological loop detector & directional ping-pong breaker    |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| API Spend & Denial-of-Wallet   | Mentioned generally without formula   | 4D Token Limiter (RPM, TPM, Spend, >300% rolling surge trap)          |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Tool Parameter Sanitization    | High-level concept                    | Recursive JSON-RPC scanner for OS injection, SQLi, SSRF, traversal    |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Information Flow Control       | Proposed ABAC / PBAC via Rego         | Biba integrity & Bell-LaPadula secrecy security lattices in OPA       |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Dynamic Code Execution (RCE)   | Conceptual sandboxing                 | Wasmtime execution engine (10MB limit, 0.1s epoch timer trap)         |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Tamper-Evident Audit Logging   | Basic DID-tagged flat logs            | SHA3-256 Causal Provenance Merkle DAG with parent XOR chaining        |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Real-Time Audit Verification   | Not implemented                       | DAGVerifier performing cryptographic cascade validation               |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Cognitive Reputation Model     | General reputation credential concept | Continuous Beta distribution Beta(a,b) & cosine persona drift (>0.35) |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Multi-Agent Swarm Scale        | 2 to 3 conceptual illustrative agents | 8 production swarms / 80 subagents built on Google ADK                |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Human Oversight Governance     | Conceptual principle                  | Mandatory role-based Human-in-the-Loop (HITL) gates in all swarms     |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+| Empirical Benchmarking         | None (Pure theoretical framework)     | Standardized 30-vector test suite, 100% recall, +16.87 ms latency     |
++--------------------------------+---------------------------------------+-----------------------------------------------------------------------+
+
+EMBEDDED OPERATIONAL FIGURES & BENCHMARK VISUALIZATIONS:
+--------------------------------------------------------------------------------
+[Figure 1] Path: figures/9.1.png
+Caption: Fig. 1. Attack Success Rate and Detection Rate comparison between the unprotected baseline (Scenario A) and the Walmerklx Zero-Trust Security Mesh (Scenario B) across 30 adversarial test vectors.
+
+[Figure 2] Path: figures/9.2.png
+Caption: Fig. 2. Latency overhead and operational cost comparison: baseline execution (48.22 ms) versus Walmerklx-mediated execution (65.09 ms), demonstrating a stable +16.87 ms security overhead.
+
+[Figure 3] Path: figures/B.1.png
+Caption: Fig. 3. Walmerklx Desktop Control Console: Operational health overview, 16 core security engines status grid, and real-time WebSocket telemetry stream.
+
+[Figure 4] Path: figures/B.2.png
+Caption: Fig. 4. Interactive Agent Topology Canvas visualizing inter-agent communication channels, DIFC security lattices, and live node status across the 8 production swarms.
+
+[Figure 5] Path: figures/B.3.png
+Caption: Fig. 5. Connection Manager and Live Interception Interface displaying capability token clearance, OPA Rego evaluation verdicts, and SHA3-256 Merkle transaction commits.
+
+[Figure 6] Path: figures/B.4.png
+Caption: Fig. 6. Identity and Trust Matrix displaying 92 X.509 non-human identities, SPIFFE DIDs, dynamic Beta-distribution reputation ratings, and persona drift tracking.
+
+[Figure 7] Path: figures/B.5.png
+Caption: Fig. 7. Cryptographic Causal DAG Audit Flight Recorder verifying parent hash XOR chaining, integrity proofs, and W3C PROV-O compliance in SQLite WAL storage.
+
+[Figure 8] Path: figures/B.6.png
+Caption: Fig. 8. Adversarial Red-Team Simulator executing the standardized 30-attack catalog against the zero-trust mesh, confirming 100% detection efficacy across OWASP ASI01–ASI10.
+
+[Figure 9] Path: figures/B.7.png
+Caption: Fig. 9. Multi-Agent Swarm Execution Console showing Google ADK agent execution traces and the mandatory Human-in-the-Loop (HITL) authorization sign-off modal.
+
+================================================================================
+
+SECTION VI: DISCUSSION & OPERATIONAL RESILIENCE
+--------------------------------------------------------------------------------
+A. Containment of Algorithmic Denial-of-Wallet and Cascading Storms
+In multi-agent environments, the economic threat of Denial-of-Wallet attacks is as severe as traditional service denial. Without multi-dimensional rate limiting, an adversary exploiting indirect prompt injection can force an agent into recursive introspection or multi-agent delegation storms. In our benchmark, unprotected agents subjected to the Ping-Pong Meltdown vector generated over 1,200 requests in under 60 seconds, rapidly depleting API budgets. Walmerklx's directional circuit breaker terminated this exchange at exactly the 4th round-trip, restricting total spend surge to less than $0.12 and demonstrating effective economic containment.
+
+B. Cryptographic Non-Repudiation vs. Ambiguous Auditing
+Conventional compliance frameworks rely on database audit tables or remote syslog relays. In autonomous MAS, where decisions are negotiated among dozens of non-human entities, flat logs cannot prove message provenance or disprove post-incident log truncation. By enforcing SHA3-256 parent XOR chaining across every transaction, Walmerklx provides mathematical non-repudiation: if an attacker modifies a single record in walmerklx_audit.db, the entire downstream Merkle tree collapses, immediately alerting security operations.
+
+C. The Engineering Imperative of Zero Simulated Data
+A critical vulnerability in contemporary AI security literature is the reliance on synthetic mock objects during framework evaluation. Walmerklx explicitly eliminates simulated data dependencies: all agent telemetry, trust ratings, and DAG verifications query live SQLite databases. This adherence to genuine runtime engineering ensures that the latency, precision, and security metrics reported herein reflect real-world production conditions rather than idealized laboratory simulations.
+
+================================================================================
+
+SECTION VII: CONCLUSION & FUTURE WORK
+--------------------------------------------------------------------------------
+This paper has presented Walmerklx, an integrated, defense-in-depth zero-trust cryptographic security framework and multi-agent governance platform. By resolving the critical operational limitations of foundational agent identity research—replacing slow DLT revocation with a sub-microsecond Bloom filter, constructing concrete BN254 zero-knowledge capability delegation circuits, implementing adaptive topological loop breakers, enforcing Biba/Bell-LaPadula DIFC lattices via OPA Rego, and establishing an immutable SHA3-256 Merkle DAG—Walmerklx demonstrates that rigorous mathematical security and high-performance execution can coexist in autonomous MAS.
+
+Benchmarked across 30 live adversarial attack vectors spanning the OWASP Top 10 for Agentic AI, Walmerklx achieved 100.0% attack interception, 0.0% false-positive rate on benign control traffic, protected over $2.48M in modelled breach capital, and introduced a stable mean latency overhead of only +16.87 ms across 8 production swarms comprising 80 specialized subagents.
+
+Future research will investigate: (1) Post-Quantum Cryptographic (PQC) zero-knowledge capability circuits utilizing lattice-based primitives such as CRYSTALS-Dilithium and Falcon; (2) Federated multi-enterprise SPIFFE trust meshes enabling zero-trust delegation across untrusted corporate boundaries; and (3) Dynamic automated policy synthesis using reinforcement learning to autonomously refine Rego security lattices in response to emerging zero-day prompt injection vectors.
+
+================================================================================
+
+SECTION VIII: REFERENCES
+--------------------------------------------------------------------------------
+[1] K. Huang, V. S. Narajala, J. Yeoh, J. Ross, M. Lambe, R. Raskar, Y. Harkati, J. Huang, I. Habler, and C. Hughes, "A Novel Zero-Trust Identity Framework for Agentic AI: Decentralized Authentication and Fine-Grained Access Control," arXiv preprint arXiv:2505.19301v2, May 2025.
+
+[2] R. Chandramouli and Z. Butcher, "Building Secure Microservices-Based Applications Using Service-Mesh Architecture," NIST Special Publication 800-204A, May 2020. [Online]. Available: https://doi.org/10.6028/NIST.SP.800-204A
+
+[3] I. Islam and K. Saleem, "Zero-Trust Agent Gateway: Identity-Centric Access Control for Multi-Actor AI Ecosystems Aligned with SASE Principles," IEEE Access, vol. 12, pp. 40276-40291, 2024.
+
+[4] Q. Jin and L. Wang, "Zero-Trust Based Distributed Collaborative Dynamic Access Control Scheme with Deep Multi-Agent Reinforcement Learning," EAI Endorsed Transactions on Scalable Information Systems, vol. 8, no. 31, pp. 1-12, 2021.
+
+[5] National Institute of Standards and Technology, "Artificial Intelligence Risk Management Framework (AI RMF 1.0)," NIST AI 100-1, Jan. 2023. [Online]. Available: https://doi.org/10.6028/NIST.AI.100-1
+
+[6] National Institute of Standards and Technology, "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile," NIST AI 600-1, July 2024. [Online]. Available: https://doi.org/10.6028/NIST.AI.600-1
+
+[7] National Institute of Standards and Technology, "Digital Identity Guidelines," NIST Special Publication 800-63-4, Feb. 2025. [Online]. Available: https://doi.org/10.6028/NIST.SP.800-63-4
+
+[8] D. Hardt, Ed., "The OAuth 2.0 Authorization Framework," RFC 6749, Internet Engineering Task Force, Oct. 2012.
+
+[9] M. Jones, J. Bradley, and N. Sakimura, "JSON Web Token (JWT)," RFC 7519, Internet Engineering Task Force, May 2015.
+
+[10] MITRE Corporation, "Adversarial Threat Landscape for Artificial-Intelligence Systems (ATLAS)," MITRE Technical Report, 2024. [Online]. Available: https://atlas.mitre.org/
+
+[11] Model Context Protocol Authors, "Model Context Protocol (MCP) Specification v1.0," Anthropic PBC, Nov. 2024. [Online]. Available: https://modelcontextprotocol.io/specification
+
+[12] Google, "Secure AI Framework (SAIF): A Conceptual Architecture for Secure Machine Learning Systems," Google Whitepaper, Oct. 2023.
+
+[13] European Parliament and Council of the European Union, "Regulation (EU) 2024/1689 Laying Down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act)," Official Journal of the European Union, June 2024.
+
+[14] B. H. Bloom, "Space/Time Trade-offs in Hash Coding with Allowable Errors," Communications of the ACM, vol. 13, no. 7, pp. 422-426, July 1970.
+
+[15] L. Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System," Communications of the ACM, vol. 21, no. 7, pp. 558-565, July 1978.
+
+================================================================================
+[END OF RESEARCH PAPER: Walmerklx SYSTEM v2.0]

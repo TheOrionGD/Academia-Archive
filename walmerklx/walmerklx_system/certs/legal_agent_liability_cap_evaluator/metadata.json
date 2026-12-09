@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_liability_cap_evaluator",
+  "subagent_id": "liability_cap_evaluator",
+  "name": "Liability Cap & Super-Cap Evaluator",
+  "role": "Audits aggregate liability limits, gross negligence carveouts, and super-caps",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:ccfe00d6079548b79d0264927cb99c6c",
+  "directory": "certs/legal_agent_liability_cap_evaluator",
+  "cert_fingerprint_sha256": "aec737c3ec0b2044f6563c358ffd2564ec4ee476bafbd74c5fc2db26d2906686",
+  "serial_number": "489768929410216550400727777130035980023828702290",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

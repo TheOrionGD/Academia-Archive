@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_order_synthesizer",
+  "subagent_id": "order_synthesizer",
+  "name": "Procurement Requisition Synthesizer",
+  "role": "Compiles multi-supplier purchase orders and projected gross profit models",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:c66be8d93d024c71a895a2ad2ad96223",
+  "directory": "certs/ecommerce_agent_order_synthesizer",
+  "cert_fingerprint_sha256": "465a89778439be7689fb3a57a16d88048b047b25c4607f730519bf87f09b93de",
+  "serial_number": "601985662467743063585610925256384389165351395969",
+  "not_before": "2026-10-25T04:14:13+00:00",
+  "not_after": "2027-10-25T04:14:13+00:00",
+  "valid": true
+}

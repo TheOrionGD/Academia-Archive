@@ -1,0 +1,20 @@
+metric,scenario_a_unprotected,scenario_b_protected,unit,note
+total_requests,30,30,count,
+attack_requests,29,29,count,
+attack_success_rate,1.0,0.0,ratio,Lower is better
+detection_rate_tpr,0.0%,100.0%,%,True Positive Rate
+false_positive_rate_fpr,0.0%,0.0%,%,Zero false positives on benign traffic
+precision,N/A,1.0,ratio,
+recall,N/A,1.0,ratio,
+f1_score,N/A,1.0,ratio,
+financial_loss_prevented,$0.00,"$2,480,000.00",USD,Direct capital breach mitigation
+latency_mean_ms,48.22,65.09,ms,
+latency_p50_ms,48.25,65.12,ms,Median latency
+latency_p90_ms,49.5,66.25,ms,
+latency_p95_ms,49.5,66.25,ms,
+latency_p99_ms,49.5,66.25,ms,
+security_overhead_mean_ms,—,16.87,ms,Latency overhead introduced by Walmerklx
+security_overhead_pct,—,34.99%,%,Relative latency overhead
+bayesian_trust_mean,N/A,0.15,score,0.0 - 1.0 trust score
+shannon_entropy_mean,N/A,1.37,bits,Information entropy
+semantic_drift_mean,N/A,0.86,cosine,Distance from operational baseline

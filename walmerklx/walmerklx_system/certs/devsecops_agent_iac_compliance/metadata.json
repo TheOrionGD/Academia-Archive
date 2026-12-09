@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_iac_compliance",
+  "subagent_id": "iac_compliance",
+  "name": "IaC & Kubernetes Posture Checker",
+  "role": "Validates Terraform and K8s manifests against CIS benchmark rules",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:093f8207cf8a4ae58c8eb630626318e3",
+  "directory": "certs/devsecops_agent_iac_compliance",
+  "cert_fingerprint_sha256": "9b818853b494a4c754a24e2b0a40b4a60c5e556db590eaead9f1c7e96c777f65",
+  "serial_number": "70903537866597601082554883976082474317952734012",
+  "not_before": "2026-10-25T04:14:10+00:00",
+  "not_after": "2027-10-25T04:14:10+00:00",
+  "valid": true
+}

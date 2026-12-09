@@ -1,0 +1,15 @@
+{
+  "node_id": "devsecops_agent_sre_approval",
+  "subagent_id": "sre_approval",
+  "name": "Lead SRE Production Gate HITL",
+  "role": "Requires human SRE approval before promoting container build to live production",
+  "swarm_id": "devsecops_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:c6f4338230a148f49e39e316f3d65223",
+  "directory": "certs/devsecops_agent_sre_approval",
+  "cert_fingerprint_sha256": "e01121369114b0125989f3c2f3d185ae0300a50c07ba655995d35ab95ad51986",
+  "serial_number": "66216579223019598532095514617198714925096710268",
+  "not_before": "2026-10-25T04:14:10+00:00",
+  "not_after": "2027-10-25T04:14:10+00:00",
+  "valid": true
+}

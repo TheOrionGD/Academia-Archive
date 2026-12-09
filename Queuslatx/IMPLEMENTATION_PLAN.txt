@@ -1,0 +1,113 @@
+IMPLEMENTATION PLAN
+Queuslatx - C Application Hardening and Upgrade
+
+1. CENTRALIZE CLI INPUT HANDLING
+
+Why:
+Several menu paths use scanf() without validating ranges or clearing all input reliably.
+
+Changes:
+- Add readInt(), readLine(), and readChoice() helpers in src/main.c.
+- Replace direct scanf() calls in the initial setup, menu dispatch, booking, cancellation,
+  editing, seat-management, search, and export paths.
+- Validate:
+  - Seat numbers are within 1..totalSeats.
+  - Seat counts are positive and preserve at least one seat.
+  - VIP values accept only 0 or 1.
+  - Passenger names are non-empty and at most 49 characters.
+
+Expected behavior:
+Invalid, long, or non-numeric input should produce a clear message and return to the menu.
+
+
+2. FIX PERSISTENCE AND DATA PARSING
+
+Problem:
+The .dat format uses commas and strtok(), so passenger names containing commas are parsed
+incorrectly. Loading also uses unbounded string copy operations.
+
+Changes in src/file_io.c:
+- Introduce a versioned text format, preferably pipe-delimited or line-based binary-safe records.
+- Validate every loaded seat, flag, and passenger name.
+- Use bounded copies and explicitly check record lengths.
+- Detect malformed or truncated files.
+- Save to temporary files first, then atomically replace the original files.
+- Check fclose(), fflush(), and file-write return values.
+
+CSV changes:
+- Implement RFC-style CSV escaping for commas, double quotes, and newlines.
+
+Relevant C library guidance:
+- fgets() returns data at most count - 1 characters and adds a null character on success.
+- fscanf()/scanf() must have return values checked and input buffers handled safely.
+- fprintf()/sprintf-style writing must use bounded buffer functions for in-memory formatting.
+
+
+3. CORRECT QUEUE PROCESSING
+
+Changes in src/queue.c:
+- Remove temporary output-producing enqueueBooking() calls while moving entries between queues.
+- Add internal queue-transfer functions that do not print user-facing messages.
+- Preserve VIP-before-standard priority and FIFO order within each priority group.
+- After a cancellation or seat removal, determine whether any waitlist entry can be assigned.
+
+Acceptance tests:
+- Standard entries remain in insertion order.
+- VIP entries remain ahead of standards.
+- An occupied seat does not get removed from the queue.
+- Processing leaves remaining entries in a valid priority order.
+
+
+4. IMPROVE SEAT AND QUEUE MEMORY SAFETY
+
+Changes in src/seat.c and src/queue.c:
+- Replace allocation-failure exit(1) calls with success/failure return values where practical.
+- Use a consistent snprintf()-based string-copy helper with capacity checking.
+- Add list-level cleanup functions that handle partially initialized structures.
+- Verify removeSeats() cannot leave dangling queue references to removed seats.
+
+
+5. UPGRADE THE BUILD
+
+Changes in Makefile:
+- Set C11 explicitly:
+  CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Werror
+- Add separate debug and release targets.
+- Use portable cleanup commands or define a Windows-compatible alternative.
+- Add sanitizer build targets:
+  - AddressSanitizer
+  - UndefinedBehaviorSanitizer
+- Add a test target before implementation tests are available.
+
+GCC warning options should include:
+- -Wall
+- -Wextra
+- -Wpedantic
+- -Werror
+
+
+6. ADD FOCUSED AUTOMATED TESTS
+
+Create a small test executable covering:
+1. Adding and removing seats.
+2. Booking and cancelling seats.
+3. Passenger search and statistics.
+4. VIP and standard waitlist ordering.
+5. Queue processing after cancellations.
+6. Empty and malformed data files.
+7. Names containing commas and quotes.
+8. Truncated save files and invalid seat numbers.
+9. Memory cleanup under AddressSanitizer.
+
+
+7. SUGGESTED IMPLEMENTATION ORDER
+
+1. Input helpers and range validation.
+2. Seat/queue memory and copy safety.
+3. Waitlist processing corrections.
+4. Persistence format and atomic saving.
+5. CSV escaping.
+6. Makefile and compiler warnings.
+7. Automated tests and sanitizers.
+8. Update README.md and remove unsupported claims.
+

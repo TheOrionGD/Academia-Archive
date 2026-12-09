@@ -1,0 +1,17 @@
+{
+  "extraPaths": [
+    "../AGENT",
+    "../Mesh/src",
+    ".",
+    "agents",
+    "agents/common",
+    "agents/cyber_defense_agent",
+    "agents/devsecops_agent",
+    "agents/ecommerce_agent",
+    "agents/finance_agent",
+    "agents/legal_agent",
+    "agents/medical_agent",
+    "agents/smart_city_agent",
+    "agents/trifecta_agent"
+  ]
+}

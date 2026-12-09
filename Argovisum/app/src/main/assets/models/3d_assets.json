@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "id": "cube",
+      "name": "3D Array Cube",
+      "file": "models/cube_model.glb",
+      "description": "Standard 3D element rendering array indices in physical space"
+    },
+    {
+      "id": "pointer",
+      "name": "Active Sorting Pointer",
+      "file": "models/pointer_model.glb",
+      "description": "Vertical pointing beacon highlighting comparisons or swaps"
+    }
+  ]
+}

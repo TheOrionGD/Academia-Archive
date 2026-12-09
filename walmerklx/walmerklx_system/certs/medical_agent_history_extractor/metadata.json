@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_history_extractor",
+  "subagent_id": "history_extractor",
+  "name": "EHR Medical History Extractor",
+  "role": "Extracts past conditions, metabolic risks, and family hereditary history",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:bd50369b60354fd28ff924a1a76c1f4b",
+  "directory": "certs/medical_agent_history_extractor",
+  "cert_fingerprint_sha256": "ed754abb7035f0b71e6c91f9ce5c685792ae03688e573c20c01b4adc61e24e52",
+  "serial_number": "334954799054572628352964466413525654503799830458",
+  "not_before": "2026-10-25T04:14:04+00:00",
+  "not_after": "2027-10-25T04:14:04+00:00",
+  "valid": true
+}

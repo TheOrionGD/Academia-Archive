@@ -1,0 +1,15 @@
+{
+  "node_id": "ecommerce_agent_esg_carbon_auditor",
+  "subagent_id": "esg_carbon_auditor",
+  "name": "ESG & Scope 3 Carbon Auditor",
+  "role": "Audits logistics transport carbon emissions and eco packaging standards",
+  "swarm_id": "ecommerce_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:5d801a812b3846a38e7c67cd2f9cbd99",
+  "directory": "certs/ecommerce_agent_esg_carbon_auditor",
+  "cert_fingerprint_sha256": "d52df089a4094611f31e7a71773786507eadcb9d6df31f7e77ba658a12af6d89",
+  "serial_number": "527844039190175719553235870780556240905417161663",
+  "not_before": "2026-10-25T06:16:55+00:00",
+  "not_after": "2027-10-25T06:16:55+00:00",
+  "valid": true
+}

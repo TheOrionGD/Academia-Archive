@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texnlporx | Simulation GUI</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="disclaimer-banner">
+        ⚠️ <strong>NOTE:</strong> This is a browser simulation demonstrating the capabilities of the Texnlporx
+        Python library.
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">Texnlporx</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#tech">Tech Stack</a></li>
+            <li><a href="#simulation">Simulation</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Decode the True Meaning of Your Text Data</h1>
+            <p>A production-grade NLP pipeline that transforms raw unstructured text into actionable insights, sentiment
+                metrics, and structured analytics in seconds.</p>
+            <a href="#simulation" class="cta-btn">Experience Simulation</a>
+        </div>
+        <div class="hero-graphics">
+            <div class="floating-cards">
+                <div class="float-card card-1">
+                    <div class="card-header">Sentiment Analysis</div>
+                    <div class="card-value positive">😊 0.92 Positive</div>
+                </div>
+                <div class="float-card card-3">
+                    <div class="card-header">Readability Metric</div>
+                    <div class="card-value">Flesch Grade: 10.2</div>
+                </div>
+                <div class="float-card card-2">
+                    <div class="card-header">Extracted Keywords</div>
+                    <div class="card-tags">
+                        <span>NLP</span><span>Python</span><span>Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Why Texnlporx?</h2>
+            <div class="grid-2">
+                <div class="glass-card">
+                    <h3>The Problem</h3>
+                    <p>In the digital age, we are overwhelmed by massive amounts of unstructured text data. Manually
+                        reading, summarizing, and extracting key information from research papers, feedback, or articles
+                        is incredibly time-consuming and prone to human bias.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>The Solution</h3>
+                    <p>Texnlporx provides a modular, high-performance pipeline that automates deep text analysis. By
+                        combining classical NLP algorithms with modern scoring, it offers a suite of tools ranging from
+                        entity recognition to Flesch readability indexing.</p>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <h3>Developer Journey</h3>
+                <p style="margin-bottom: 10px;"><strong>Vision:</strong> Built as a comprehensive semester project to
+                    demonstrate software engineering best practices within the data science ecosystem.</p>
+                <p><strong>Architecture:</strong> Overcoming dependency conflicts, Texnlporx was engineered using a
+                    decoupled, processor-based Chain of Responsibility pattern. This ensures each analysis module
+                    (Sentiment, Syntax, Tokens) operates cleanly and efficiently, setting the stage for future ML
+                    integrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">Core Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">✨</div>
+                    <h4>Sentiment Polarity</h4>
+                    <p>Accurately gauge the emotional tone and subjectivity of text arrays with robust lexicon scoring.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h4>TF-IDF Keyword Extraction</h4>
+                    <p>Identify mathematically significant terms ignoring common noise via Term Frequency-Inverse
+                        Document Frequency.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✂️</div>
+                    <h4>Extractive Summarization</h4>
+                    <p>Distill lengthy documents down to their most critical sentences using word frequency ranking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h4>Named Entity Recognition</h4>
+                    <p>Automatically isolate and categorize people, organizations, and geographical locations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📈</div>
+                    <h4>Readability Metrics</h4>
+                    <p>Calculate Flesch Reading Ease and Kincaid Grade Levels to match content to audience
+                        comprehension.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧠</div>
+                    <h4>Topic Discovery</h4>
+                    <p>Apply Non-Negative Matrix Factorization (NMF) to cluster documents into underlying thematic
+                        topics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="section">
+        <div class="container">
+            <h2 class="section-title">Built for Performance</h2>
+            <p class="text-center" style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Engineered purely
+                in Python to seamlessly integrate with the world's most powerful data science ecosystems without bloated
+                dependencies.</p>
+            <div class="tech-stack-flex">
+                <div class="tech-item">Python 3.10+</div>
+                <div class="tech-item">NLTK Suite</div>
+                <div class="tech-item">Scikit-Learn</div>
+                <div class="tech-item">TextBlob Engine</div>
+                <div class="tech-item">NumPy / SciPy</div>
+                <div class="tech-item">Pytest</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulation" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">Interactive CLI Simulation</h2>
+            <p class="text-center mb-4" style="color: var(--text-muted);">See exactly what the Texnlporx Python CLI
+                returns when provided with sample text.</p>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <div class="terminal-title">python main.py --interactive</div>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <div class="line" style="color: #60a5fa;">[Texnlporx Pipeline Engine v1.0]</div>
+                    <div class="line">Initializing NLP Processors... Done.</div>
+                    <div class="line" style="margin-bottom: 20px;">----- TEXT ANALYZER READY -----</div>
+                    <div class="line">Enter the text to analyze: <span class="input-area"><input type="text"
+                                id="sim-input" placeholder="Type a sentence..." autocomplete="off"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© October 16, 2024 | Texnlporx Project. Built with passion by Godfrey T R.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

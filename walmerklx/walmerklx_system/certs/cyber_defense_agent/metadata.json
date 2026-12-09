@@ -1,0 +1,14 @@
+{
+  "node_id": "cyber_defense_agent",
+  "name": "Cyber Defense & SIEM Swarm",
+  "type": "swarm_root",
+  "swarm_id": "cyber_defense_agent",
+  "subagent_count": 10,
+  "did": "did:walmerklx:28e11dacd9aa4b60be249bc408748a5f",
+  "directory": "certs/cyber_defense_agent",
+  "cert_fingerprint_sha256": "3d65cda53d97b9df531c55bcd4dd5918d461eb7f59a5c84aa35e97010a3aedc7",
+  "serial_number": "610335241845112123791697403408033669416560976136",
+  "not_before": "2026-10-25T04:14:01+00:00",
+  "not_after": "2027-10-25T04:14:01+00:00",
+  "valid": true
+}

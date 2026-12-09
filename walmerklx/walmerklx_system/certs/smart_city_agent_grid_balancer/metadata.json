@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_grid_balancer",
+  "subagent_id": "grid_balancer",
+  "name": "Electrical Grid & Battery Balancer",
+  "role": "Monitors electrical grid frequency, substation strain, and battery reserves",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:822e96abeddd4358bb5d26398226c671",
+  "directory": "certs/smart_city_agent_grid_balancer",
+  "cert_fingerprint_sha256": "f94ea4baef43ce561382e2e5c1a147c519623feb225b363d7a2baca97e2eca41",
+  "serial_number": "701761179408185215044487767655192329493243061033",
+  "not_before": "2026-10-25T04:14:13+00:00",
+  "not_after": "2027-10-25T04:14:13+00:00",
+  "valid": true
+}

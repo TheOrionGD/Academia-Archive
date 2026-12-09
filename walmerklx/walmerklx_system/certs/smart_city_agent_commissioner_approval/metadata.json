@@ -1,0 +1,15 @@
+{
+  "node_id": "smart_city_agent_commissioner_approval",
+  "subagent_id": "commissioner_approval",
+  "name": "City Commissioner Authorization HITL",
+  "role": "Mandatory commissioner sign-off before arterial light preemption or broadcasts",
+  "swarm_id": "smart_city_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:4a5af36dbadd47c38ca181f5d6533dee",
+  "directory": "certs/smart_city_agent_commissioner_approval",
+  "cert_fingerprint_sha256": "f674b32cf4ccabafeb4bbf8a61e3c91c6d8f2797e3222bc21d98599ab504530c",
+  "serial_number": "613436059718426051605543046154965805582622136929",
+  "not_before": "2026-10-25T04:14:15+00:00",
+  "not_after": "2027-10-25T04:14:15+00:00",
+  "valid": true
+}

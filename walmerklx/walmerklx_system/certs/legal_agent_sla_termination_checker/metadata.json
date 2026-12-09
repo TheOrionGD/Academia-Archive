@@ -1,0 +1,15 @@
+{
+  "node_id": "legal_agent_sla_termination_checker",
+  "subagent_id": "sla_termination_checker",
+  "name": "SLA & Termination Rights Checker",
+  "role": "Audits service uptime commitments, cure periods, and convenience exit clauses",
+  "swarm_id": "legal_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:aa5bf576a6624b4eb2cac9cbfd116d74",
+  "directory": "certs/legal_agent_sla_termination_checker",
+  "cert_fingerprint_sha256": "95545a9efebf7abdf1a2c73e9168aead7e5f6c6ea8353ea4bc61f4e0fbbc5f1f",
+  "serial_number": "514902613424113344956494617532073427556968943554",
+  "not_before": "2026-10-25T06:16:54+00:00",
+  "not_after": "2027-10-25T06:16:54+00:00",
+  "valid": true
+}

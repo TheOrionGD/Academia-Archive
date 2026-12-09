@@ -1,0 +1,15 @@
+{
+  "node_id": "medical_agent_biomarker_lab",
+  "subagent_id": "biomarker_lab",
+  "name": "Biomarker & Lab Analyst",
+  "role": "Audits cardiac enzymes (Troponin), renal function, and metabolic labs",
+  "swarm_id": "medical_agent",
+  "type": "subagent_workload",
+  "did": "did:walmerklx:99ecb30b8f71462c8ec9d9a676b23247",
+  "directory": "certs/medical_agent_biomarker_lab",
+  "cert_fingerprint_sha256": "d8a8b401aca8ed1b57568e76a13e1636e42f19e32ae29aa2028c61c67c6bcac6",
+  "serial_number": "567014911088853151893329885357791146986900526540",
+  "not_before": "2026-10-25T04:14:04+00:00",
+  "not_after": "2027-10-25T04:14:04+00:00",
+  "valid": true
+}
