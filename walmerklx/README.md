@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="SOFTWARES/WalmerklxClient/public/brand/bg-liquid-glass.jpg" alt="Walmerklx — Project Banner" width="100%" />
+  <img src="SOFTWARES/WalmerklxClient/public/brand/bg-liquid-glass.jpg" alt="Walmerklx â€” Project Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -199,7 +201,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 ## 5. Key Features
 
-### Feature 01 — Zero-Trust Security Mesh
+### Feature 01 â€” Zero-Trust Security Mesh
 
 **Purpose:** Intercept and govern agent interactions.
 
@@ -217,7 +219,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented; backend runtime dependencies and provider availability vary.
 
-### Feature 02 — X.509, SPIFFE, and Capability Identity
+### Feature 02 â€” X.509, SPIFFE, and Capability Identity
 
 **Purpose:** Replace ambient authority with verified workload identity.
 
@@ -235,7 +237,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented and covered by identity-focused tests.
 
-### Feature 03 — DIFC Policy Evaluation
+### Feature 03 â€” DIFC Policy Evaluation
 
 **Purpose:** Restrict information movement according to integrity and secrecy labels.
 
@@ -253,7 +255,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented.
 
-### Feature 04 — MCP and Tool Security
+### Feature 04 â€” MCP and Tool Security
 
 **Purpose:** Inspect tool invocations instead of forwarding raw parameters.
 
@@ -271,7 +273,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented.
 
-### Feature 05 — Dynamic Trust and SOAR
+### Feature 05 â€” Dynamic Trust and SOAR
 
 **Purpose:** Adjust trust and containment based on observed behavior.
 
@@ -289,7 +291,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented; automatic policy thresholds require configuration.
 
-### Feature 06 — Causal Provenance and Merkle Audit
+### Feature 06 â€” Causal Provenance and Merkle Audit
 
 **Purpose:** Preserve a verifiable chain of decisions and derived data.
 
@@ -307,7 +309,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented with local SQLite and optional MongoDB support.
 
-### Feature 07 — Multi-Agent Swarm Registry
+### Feature 07 â€” Multi-Agent Swarm Registry
 
 **Purpose:** Coordinate domain-specific agent workflows.
 
@@ -325,7 +327,7 @@ Security guarantees depend on correct configuration of certificates, policy file
 
 **Implementation status:** Implemented in source; live model behavior requires provider configuration.
 
-### Feature 08 — Electron Desktop Console
+### Feature 08 â€” Electron Desktop Console
 
 **Purpose:** Provide a local operational interface.
 
@@ -421,7 +423,7 @@ The Electron client distinguishes disconnected, unavailable, stale, empty, and u
 
 | Layer | Technology | Version | Purpose |
 |---|---|---|---|
-| Language | Python | 3.11–3.13 | Mesh, ADK, cryptography and tests |
+| Language | Python | 3.11â€“3.13 | Mesh, ADK, cryptography and tests |
 | Frontend | React | 19.3.1 | Desktop renderer components |
 | Desktop | Electron | 45.0.0 | Main, preload, and renderer process host |
 | Desktop build | TypeScript | 6.0.3 | Strict desktop and IPC implementation |
@@ -715,11 +717,11 @@ The desktop and local API paths do not implement an account login workflow in th
 
 ### Common usage scenarios
 
-**Scenario 1 — Local security validation**
+**Scenario 1 â€” Local security validation**
 
 Start the mesh and desktop client, open Attack Simulation, submit a repository attack vector, and compare the result with the audit ledger.
 
-**Scenario 2 — Agent registry inspection**
+**Scenario 2 â€” Agent registry inspection**
 
 Start the ADK server, open Agent Registry, verify that a swarm and subagent set are returned, and inspect the topology representation.
 
@@ -773,40 +775,40 @@ The implementation integrates heterogeneous systems: Python security modules, Go
 
 ```text
 Walmerklx/
-├── .env.example
-├── README.md
-├── ACCEPTANCE_CRITERIA.md
-├── ARCHITECTURE.md
-├── API_DOCUMENTATION.md
-├── DATABASE_SCHEMA.md
-├── run_local.ps1
-├── run_setup.ps1
-├── start_ecosystem.ps1
-├── SOFTWARES/
-│   ├── rules.json
-│   └── WalmerklxClient/
-│       ├── electron/
-│       ├── src/
-│       ├── test/
-│       ├── package.json
-│       └── electron-builder.json
-├── walmerklx_system/
-│   ├── Mesh/
-│   │   ├── src/
-│   │   ├── policies/
-│   │   ├── tests/
-│   │   └── requirements.txt
-│   ├── ADK_Playground/
-│   │   ├── agents/
-│   │   ├── mcp_server/
-│   │   ├── tests/
-│   │   └── playground_server.py
-│   ├── attacks/
-│   ├── certs/
-│   └── scripts/
-├── certs/
-├── DELIVERABLES/
-└── figures/
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ README.md
+â”œâ”€â”€ ACCEPTANCE_CRITERIA.md
+â”œâ”€â”€ ARCHITECTURE.md
+â”œâ”€â”€ API_DOCUMENTATION.md
+â”œâ”€â”€ DATABASE_SCHEMA.md
+â”œâ”€â”€ run_local.ps1
+â”œâ”€â”€ run_setup.ps1
+â”œâ”€â”€ start_ecosystem.ps1
+â”œâ”€â”€ SOFTWARES/
+â”‚   â”œâ”€â”€ rules.json
+â”‚   â””â”€â”€ WalmerklxClient/
+â”‚       â”œâ”€â”€ electron/
+â”‚       â”œâ”€â”€ src/
+â”‚       â”œâ”€â”€ test/
+â”‚       â”œâ”€â”€ package.json
+â”‚       â””â”€â”€ electron-builder.json
+â”œâ”€â”€ walmerklx_system/
+â”‚   â”œâ”€â”€ Mesh/
+â”‚   â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ policies/
+â”‚   â”‚   â”œâ”€â”€ tests/
+â”‚   â”‚   â””â”€â”€ requirements.txt
+â”‚   â”œâ”€â”€ ADK_Playground/
+â”‚   â”‚   â”œâ”€â”€ agents/
+â”‚   â”‚   â”œâ”€â”€ mcp_server/
+â”‚   â”‚   â”œâ”€â”€ tests/
+â”‚   â”‚   â””â”€â”€ playground_server.py
+â”‚   â”œâ”€â”€ attacks/
+â”‚   â”œâ”€â”€ certs/
+â”‚   â””â”€â”€ scripts/
+â”œâ”€â”€ certs/
+â”œâ”€â”€ DELIVERABLES/
+â””â”€â”€ figures/
 ```
 
 ### Module responsibilities
@@ -1069,9 +1071,46 @@ Walmerklx is an implemented research and local prototype for cryptographic agent
 ---
 
 <p align="center">
-  <sub>Powered by Python, FastAPI, Google ADK, React, Electron, and TypeScript · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Python, FastAPI, Google ADK, React, Electron, and TypeScript Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Walmerklx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Walmerklx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | Final Year |
+| **Course Code** | `Capstone` |
+| **Course Name** | Final Year Project |
+| **Credits** | N/A |
+| **Result / Status** | Completed |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-7 |
+| Course Code | CSB1411 |
+| Course Name | Project Phase I |
+| Project Directory | Walmerklx |
+
+### Academic Context
+
+Walmerklx represents **Project Phase I (`CSB1411`)**, delivering a multi-component zero-trust security and governance framework for autonomous AI agent swarmsâ€”combining a FastAPI security sidecar, Google ADK 8-domain swarm playground, X.509/SPIFFE identity, Wasmtime sandboxing, Merkle-DAG audit logging, and an Electron/React desktop console.
+
+### Concepts Applied
+
+- Zero-Trust Workload Identity & Authorization (X.509/SPIFFE identity and scoped capability validation)
+- Decentralized Information-Flow Control & Sandboxing (DIFC policy evaluation, DLP/prompt guardrails, and Wasmtime sandboxing)
+- Tamper-Evident Auditability (Merkle-DAG hashed audit ledger persisted in SQLite and optional MongoDB)

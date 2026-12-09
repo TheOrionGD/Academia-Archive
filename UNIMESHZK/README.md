@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="Unimeshzk/assets/logo_converted.png" alt="UNIMESHZK — Project Banner" width="100%" />
+  <img src="Unimeshzk/assets/logo_converted.png" alt="UNIMESHZK â€” Project Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -194,7 +196,7 @@ UNIMESHZK uses hardware-bound and device-derived identity concepts, limited-live
 
 ## 5. Key Features
 
-### Feature 01 — Privacy-aware proximity matching
+### Feature 01 â€” Privacy-aware proximity matching
 
 **Purpose:** Match nearby requesters and responders without directly exchanging raw coordinate data.
 
@@ -213,7 +215,7 @@ UNIMESHZK uses hardware-bound and device-derived identity concepts, limited-live
 
 **Implementation status:** Implemented and repository-verified; production efficacy requires field testing.
 
-### Feature 02 — Cryptographic identity and trust capsules
+### Feature 02 â€” Cryptographic identity and trust capsules
 
 **Purpose:** Establish temporary, verifiable authorization for an assistance interaction.
 
@@ -232,7 +234,7 @@ UNIMESHZK uses hardware-bound and device-derived identity concepts, limited-live
 
 **Implementation status:** Implemented and partially verified through test suites.
 
-### Feature 03 — Real-time coordination
+### Feature 03 â€” Real-time coordination
 
 **Purpose:** Maintain live episode and peer-call state.
 
@@ -251,7 +253,7 @@ UNIMESHZK uses hardware-bound and device-derived identity concepts, limited-live
 
 **Implementation status:** Implemented and covered by selected tests.
 
-### Feature 04 — Safety hub and guardian notifications
+### Feature 04 â€” Safety hub and guardian notifications
 
 **Purpose:** Provide proactive personal-safety tools and alerts.
 
@@ -975,9 +977,46 @@ UNIMESHZK is an active implementation of a proximity, mutual-assistance, and per
 ---
 
 <p align="center">
-  <sub>Powered by React Native, Fastify, TypeScript, MongoDB, and Socket.IO · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by React Native, Fastify, TypeScript, MongoDB, and Socket.IO Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · UNIMESHZK</sub>
+  <sub>Part of TheOrionGD Product Line Â· UNIMESHZK</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | Academic Project |
+| **Course Code** | `MAD` |
+| **Course Name** | Mobile Application Development Project |
+| **Credits** | N/A |
+| **Result / Status** | Completed |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-7 |
+| Course Code | CSB1401 |
+| Course Name | Mobile Application Development |
+| Project Directory | Unimeshzk |
+
+### Academic Context
+
+Unimeshzk fulfills **Mobile Application Development (`CSB1401`)** by building a cross-platform React Native 0.86 mobile application (with Android/iOS native projects and React Navigation) paired with a Fastify 5 backend, Socket.IO real-time signaling, and MongoDB/Prisma persistence.
+
+### Concepts Applied
+
+- Cross-Platform Mobile UI & Navigation (React Native 0.86 with native stack and bottom-tab navigation)
+- Real-Time Mobile Signaling (Socket.IO and WebRTC coordination between nearby peers)
+- Privacy-Preserving Proximity Workflows (cryptographic device identity, short-lived trust capsules, and QR handshakes)

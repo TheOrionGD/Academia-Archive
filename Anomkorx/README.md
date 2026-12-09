@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="front-end/src/assets/hero.jpg" alt="Anomkorx — Project Banner" width="50%" />
+  <img src="front-end/src/assets/hero.jpg" alt="Anomkorx â€” Project Banner" width="50%" />
 </p>
 
 <p align="center">
@@ -183,7 +185,7 @@ Anomkorx integrates ML-based anomaly detection directly into the SIEM ingestion 
 
 ## 5. Key Features
 
-### Feature 01 — Authentication & Role-Based Access Control (RBAC)
+### Feature 01 â€” Authentication & Role-Based Access Control (RBAC)
 
 **Purpose:** Secure API endpoints and restrict sensitive ML/incident operations to authorized analysts.
 
@@ -201,7 +203,7 @@ Anomkorx integrates ML-based anomaly detection directly into the SIEM ingestion 
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (`back-end/test_rbac.py`, `back-end/verify_rbac.py`).
 
-### Feature 02 — Real-Time & Batch ML Anomaly Inference
+### Feature 02 â€” Real-Time & Batch ML Anomaly Inference
 
 **Purpose:** Score network traffic features to identify anomalous behavior.
 
@@ -219,7 +221,7 @@ Anomkorx integrates ML-based anomaly detection directly into the SIEM ingestion 
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED.
 
-### Feature 03 — Alert Ingestion, Timeline Analytics & Incident Management
+### Feature 03 â€” Alert Ingestion, Timeline Analytics & Incident Management
 
 **Purpose:** Ingest security events, aggregate timelines, identify top suspicious IPs, and track incidents.
 
@@ -237,7 +239,7 @@ Anomkorx integrates ML-based anomaly detection directly into the SIEM ingestion 
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED.
 
-### Feature 04 — WebSocket Live Telemetry & SOC Dashboard
+### Feature 04 â€” WebSocket Live Telemetry & SOC Dashboard
 
 **Purpose:** Stream real-time analysis results and visualize SOC metrics in the browser.
 
@@ -483,13 +485,13 @@ docker compose up -d postgres redis elasticsearch
 
 ### Start the development environment
 
-**Option A — Full Stack via Docker Compose:**
+**Option A â€” Full Stack via Docker Compose:**
 
 ```bash
 docker compose up --build
 ```
 
-**Option B — Local Backend & Frontend:**
+**Option B â€” Local Backend & Frontend:**
 
 ```bash
 # Terminal 1 (Backend)
@@ -601,36 +603,36 @@ Log out from the frontend UI to clear the stored JWT token from client state.
 
 ```text
 Anomkorx/
-│
-├── back-end/
-│   ├── api/
-│   │   ├── models/          # SQLAlchemy & Pydantic models, MongoDB connection
-│   │   ├── repositories/    # SQLite & MongoDB repositories
-│   │   ├── routes/          # FastAPI routers (auth, alerts, analysis, anomalies, incidents, health, websocket)
-│   │   ├── services/        # Business logic services
-│   │   ├── main.py          # FastAPI application entrypoint
-│   │   └── ws_manager.py    # WebSocket connection manager
-│   ├── core/                # ML engine, SIEM pipeline, SOAR worker, Snort/Kafka bridges
-│   ├── alembic/             # Database migrations
-│   └── requirements.txt     # Python dependencies
-│
-├── front-end/
-│   ├── src/
-│   │   ├── components/      # Auth, Dashboard, Layout, UI components
-│   │   ├── hooks/           # Custom hooks (useAlerts, useAnomalies, useIncidents, useSocket, etc.)
-│   │   ├── pages/           # Dashboard, AlertsPage, IncidentsPage, Login, Register
-│   │   ├── services/        # Axios API client
-│   │   └── store/           # Zustand state store
-│   └── package.json         # Frontend dependencies
-│
-├── models/                  # Pre-trained isolation_forest.joblib & scaler.joblib
-├── scripts/                 # Snort build scripts, traffic simulators, demo & cleanup scripts
-├── config/                  # Configuration files
-├── docker/                  # Dockerfiles
-├── docker-compose.yml       # Multi-container orchestration
-├── init.sql                 # PostgreSQL schema
-├── .env.example             # Environment variable template
-└── LICENSE                  # Apache License 2.0
+â”‚
+â”œâ”€â”€ back-end/
+â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”œâ”€â”€ models/          # SQLAlchemy & Pydantic models, MongoDB connection
+â”‚   â”‚   â”œâ”€â”€ repositories/    # SQLite & MongoDB repositories
+â”‚   â”‚   â”œâ”€â”€ routes/          # FastAPI routers (auth, alerts, analysis, anomalies, incidents, health, websocket)
+â”‚   â”‚   â”œâ”€â”€ services/        # Business logic services
+â”‚   â”‚   â”œâ”€â”€ main.py          # FastAPI application entrypoint
+â”‚   â”‚   â””â”€â”€ ws_manager.py    # WebSocket connection manager
+â”‚   â”œâ”€â”€ core/                # ML engine, SIEM pipeline, SOAR worker, Snort/Kafka bridges
+â”‚   â”œâ”€â”€ alembic/             # Database migrations
+â”‚   â””â”€â”€ requirements.txt     # Python dependencies
+â”‚
+â”œâ”€â”€ front-end/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/      # Auth, Dashboard, Layout, UI components
+â”‚   â”‚   â”œâ”€â”€ hooks/           # Custom hooks (useAlerts, useAnomalies, useIncidents, useSocket, etc.)
+â”‚   â”‚   â”œâ”€â”€ pages/           # Dashboard, AlertsPage, IncidentsPage, Login, Register
+â”‚   â”‚   â”œâ”€â”€ services/        # Axios API client
+â”‚   â”‚   â””â”€â”€ store/           # Zustand state store
+â”‚   â””â”€â”€ package.json         # Frontend dependencies
+â”‚
+â”œâ”€â”€ models/                  # Pre-trained isolation_forest.joblib & scaler.joblib
+â”œâ”€â”€ scripts/                 # Snort build scripts, traffic simulators, demo & cleanup scripts
+â”œâ”€â”€ config/                  # Configuration files
+â”œâ”€â”€ docker/                  # Dockerfiles
+â”œâ”€â”€ docker-compose.yml       # Multi-container orchestration
+â”œâ”€â”€ init.sql                 # PostgreSQL schema
+â”œâ”€â”€ .env.example             # Environment variable template
+â””â”€â”€ LICENSE                  # Apache License 2.0
 ```
 
 ### Module responsibilities
@@ -760,9 +762,46 @@ Anomkorx is an actively developed AI-driven IDS and SIEM platform combining mach
 ---
 
 <p align="center">
-  <sub>Powered by FastAPI, Scikit-Learn, React 19 & Docker · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by FastAPI, Scikit-Learn, React 19 & Docker Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Anomkorx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Anomkorx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-6 |
+| **Course Code** | `CSB1323` |
+| **Course Name** | Cryptography and Network Security |
+| **Credits** | 4 |
+| **Result / Status** | B+ (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-6 |
+| Course Code | CSB1323 |
+| Course Name | Cryptography and Network Security |
+| Project Directory | Anomkorx |
+
+### Academic Context
+
+Anomkorx applies network security monitoring, intrusion detection, and access control concepts from **Cryptography and Network Security (`CSB1323`)** by combining Snort 3 alert bridging, `IsolationForest` anomaly scoring, JWT authentication, and role-based access control (`allow_analyst`) in a FastAPI and React 19 SIEM/SOC platform.
+
+### Concepts Applied
+
+- Network Intrusion Detection (Snort 3 bridge and ML-based anomaly scoring with `IsolationForest`)
+- Authentication and Role-Based Access Control (JWT `/token` issuance and `allow_analyst` route guards)
+- Security Information and Event Management (SIEM/SOAR event correlation across Kafka, Redis, Elasticsearch, PostgreSQL, and MongoDB)

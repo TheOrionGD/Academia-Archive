@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="landing/assets/hero.png" alt="Hostelvor — Project Banner" width="100%" />
+  <img src="landing/assets/hero.png" alt="Hostelvor â€” Project Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -92,7 +94,7 @@ No pre-rendered architecture diagram image is stored in the repository; see Sect
 
 ### Project overview
 
-Hostelvor was built to digitize routine hostel administration tasks—such as attendance marking, outpass approvals, student directory filtering, and birthday reminders—into a unified desktop application backed by a relational MySQL database. The repository also includes academic review artifacts (`CGB1221_DBMS_Review.pdf` and `CGB1221_DBMS_Review.pptx`) and a static web presentation (`landing/index.html`) designed to explain and simulate the Python/Tkinter/MySQL system without requiring a live database setup.
+Hostelvor was built to digitize routine hostel administration tasksâ€”such as attendance marking, outpass approvals, student directory filtering, and birthday remindersâ€”into a unified desktop application backed by a relational MySQL database. The repository also includes academic review artifacts (`CGB1221_DBMS_Review.pdf` and `CGB1221_DBMS_Review.pptx`) and a static web presentation (`landing/index.html`) designed to explain and simulate the Python/Tkinter/MySQL system without requiring a live database setup.
 
 ### Problem statement
 
@@ -177,7 +179,7 @@ Hostelvor separates database connectivity (`db_helper.py`), shared UI styling (`
 
 ## 5. Key Features
 
-### Feature 01 — Role-Based Authentication & Registration
+### Feature 01 â€” Role-Based Authentication & Registration
 
 **Purpose:** Authenticate users as either `warden` or `hosteller` and register new hosteller accounts.
 
@@ -195,7 +197,7 @@ Hostelvor separates database connectivity (`db_helper.py`), shared UI styling (`
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (via code inspection)
 
-### Feature 02 — Hosteller Dashboard
+### Feature 02 â€” Hosteller Dashboard
 
 **Purpose:** Provide students with self-service access to their profile, attendance, and outpass requests.
 
@@ -213,7 +215,7 @@ Hostelvor separates database connectivity (`db_helper.py`), shared UI styling (`
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (via code inspection)
 
-### Feature 03 — Warden Dashboard
+### Feature 03 â€” Warden Dashboard
 
 **Purpose:** Equip hostel wardens with oversight, approval, and reporting tools.
 
@@ -230,7 +232,7 @@ Hostelvor separates database connectivity (`db_helper.py`), shared UI styling (`
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (via code inspection)
 
-### Feature 04 — Interactive Web Presentation Simulator
+### Feature 04 â€” Interactive Web Presentation Simulator
 
 **Purpose:** Demonstrate Hostelvor's functionality and database schema in any web browser without requiring Python or MySQL.
 
@@ -320,10 +322,10 @@ If MySQL is not running on `localhost:3306` or `gd_hms` does not exist, `db_help
 |---|---|---|---|
 | Language | Python | 3.x | Desktop application logic and database queries |
 | Desktop GUI | Tkinter | Built-in (Python) | Multi-window desktop user interface |
-| Calendar Widget | `tkcalendar` | — | `DateEntry` picker for DOB and dates |
-| Database | MySQL | — | Relational data storage (`gd_hms`) |
-| DB Driver | `mysql-connector-python` | — | Python-to-MySQL connectivity |
-| Web Showcase | HTML5 / CSS3 / JavaScript | — | Static interactive simulator (`landing/`) |
+| Calendar Widget | `tkcalendar` | â€” | `DateEntry` picker for DOB and dates |
+| Database | MySQL | â€” | Relational data storage (`gd_hms`) |
+| DB Driver | `mysql-connector-python` | â€” | Python-to-MySQL connectivity |
+| Web Showcase | HTML5 / CSS3 / JavaScript | â€” | Static interactive simulator (`landing/`) |
 
 ### Programming languages
 
@@ -380,8 +382,8 @@ Ensure the following are installed:
 |---|---|---|
 | Python | 3.x | Run the Tkinter desktop application |
 | MySQL Server | 5.7+ / 8.0+ (or XAMPP/WampServer) | Host the `gd_hms` database on `localhost:3306` |
-| `mysql-connector-python` | — | Connect Python to MySQL |
-| `tkcalendar` | — | Date picker widget in registration/dashboards |
+| `mysql-connector-python` | â€” | Connect Python to MySQL |
+| `tkcalendar` | â€” | Date picker widget in registration/dashboards |
 
 ### Clone the repository
 
@@ -525,32 +527,32 @@ Run `python homepage.py` from `app/` to open the main window, then click **Get S
 
 ```text
 Hostelvor/
-│
-├── app/
-│   ├── db_helper.py
-│   ├── gui_helper.py
-│   ├── homepage.py
-│   ├── hosteller_dashboard.py
-│   ├── login.py
-│   ├── register.py
-│   └── warden_dashboard.py
-│
-├── landing/
-│   ├── assets/
-│   │   ├── hero.png
-│   │   └── LOGO .png
-│   ├── app.js
-│   ├── index.html
-│   └── style.css
-│
-├── services/
-│   └── database/
-│       └── gd_hms.sql
-│
-├── .env.example
-├── CGB1221_DBMS_Review.pdf
-├── CGB1221_DBMS_Review.pptx
-└── LICENSE
+â”‚
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ db_helper.py
+â”‚   â”œâ”€â”€ gui_helper.py
+â”‚   â”œâ”€â”€ homepage.py
+â”‚   â”œâ”€â”€ hosteller_dashboard.py
+â”‚   â”œâ”€â”€ login.py
+â”‚   â”œâ”€â”€ register.py
+â”‚   â””â”€â”€ warden_dashboard.py
+â”‚
+â”œâ”€â”€ landing/
+â”‚   â”œâ”€â”€ assets/
+â”‚   â”‚   â”œâ”€â”€ hero.png
+â”‚   â”‚   â””â”€â”€ LOGO .png
+â”‚   â”œâ”€â”€ app.js
+â”‚   â”œâ”€â”€ index.html
+â”‚   â””â”€â”€ style.css
+â”‚
+â”œâ”€â”€ services/
+â”‚   â””â”€â”€ database/
+â”‚       â””â”€â”€ gd_hms.sql
+â”‚
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ CGB1221_DBMS_Review.pdf
+â”œâ”€â”€ CGB1221_DBMS_Review.pptx
+â””â”€â”€ LICENSE
 ```
 
 ### Module responsibilities
@@ -688,9 +690,46 @@ Hostelvor is an academic semester DBMS project providing a functional Python/Tki
 ---
 
 <p align="center">
-  <sub>Powered by Python · Tkinter · MySQL · HTML/CSS/JS · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Python Â· Tkinter Â· MySQL Â· HTML/CSS/JS Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Hostelvor</sub>
+  <sub>Part of TheOrionGD Product Line Â· Hostelvor</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-4 |
+| **Course Code** | `CGB1221` |
+| **Course Name** | Database Management Systems |
+| **Credits** | 4 |
+| **Result / Status** | B+ (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-4 |
+| Course Code | CGB1221 |
+| Course Name | Database Management Systems |
+| Project Directory | Hostelvor |
+
+### Academic Context
+
+Hostelvor directly applies relational database design and SQL querying from **Database Management Systems (`CGB1221`)** through its MySQL `gd_hms` schema (`services/database/gd_hms.sql`), `mysql-connector-python` persistence layer, and role-based Tkinter dashboards for hostellers and wardens.
+
+### Concepts Applied
+
+- Relational Schema Design (MySQL `gd_hms` tables for users, hostellers, attendance logs, outpass requests, and wardens)
+- SQL Data Manipulation and Querying (attendance logging `P`/`A`/`L`, outpass status updates, and dynamic roster filtering)
+- Role-Based Database Access (separate Hosteller and Warden workflows backed by relational records)

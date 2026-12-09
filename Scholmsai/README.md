@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="public/LOGO%20.png" alt="Scholmsai — Project Logo" width="100%" />
+  <img src="public/LOGO%20.png" alt="Scholmsai â€” Project Logo" width="100%" />
 </p>
 
 <p align="center">
@@ -192,7 +194,7 @@ Passwords are stored as demo fields and no password-hashing or server-issued ses
 
 ## 5. Key Features
 
-### Feature 01 — Role-Based Dashboards
+### Feature 01 â€” Role-Based Dashboards
 
 **Purpose:** Present users with workflows appropriate to their role.
 
@@ -210,7 +212,7 @@ Passwords are stored as demo fields and no password-hashing or server-issued ses
 
 **Implementation status:** Implemented and partially verified from source.
 
-### Feature 02 — Adaptive Learning Preferences
+### Feature 02 â€” Adaptive Learning Preferences
 
 **Purpose:** Adapt lesson explanations and quizzes to learner preferences.
 
@@ -228,7 +230,7 @@ Passwords are stored as demo fields and no password-hashing or server-issued ses
 
 **Implementation status:** Implemented and requires a valid Gemini API key.
 
-### Feature 03 — Quizzes and Progress
+### Feature 03 â€” Quizzes and Progress
 
 **Purpose:** Assess learning and persist completion.
 
@@ -247,7 +249,7 @@ Passwords are stored as demo fields and no password-hashing or server-issued ses
 
 **Implementation status:** Implemented and not covered by automated tests.
 
-### Feature 04 — Course and User Management
+### Feature 04 â€” Course and User Management
 
 **Purpose:** Allow course and account administration.
 
@@ -265,7 +267,7 @@ Passwords are stored as demo fields and no password-hashing or server-issued ses
 
 **Implementation status:** Implemented with demo authorization controls.
 
-### Feature 05 — AI Voice Tutor
+### Feature 05 â€” AI Voice Tutor
 
 **Purpose:** Provide real-time spoken academic assistance.
 
@@ -615,11 +617,11 @@ The login compares frontend state and persists the selected user ID in `localSto
 
 ### Common usage scenarios
 
-**Scenario 1 — Adaptive study**
+**Scenario 1 â€” Adaptive study**
 
 The student selects preferences, opens an explanation, requests a rewrite or summary, and takes a generated quiz.
 
-**Scenario 2 — Course administration**
+**Scenario 2 â€” Course administration**
 
 An instructor creates a course or an administrator changes a user role and reviews dashboard analytics.
 
@@ -674,28 +676,28 @@ The main implementation challenges include keeping frontend state synchronized w
 
 ```text
 Scholmsai/
-├── App.tsx
-├── components/
-│   ├── AdminDashboard.tsx
-│   ├── StudentDashboard.tsx
-│   ├── InstructorDashboard.tsx
-│   └── ...
-├── services/
-│   ├── dataService.ts
-│   ├── geminiService.ts
-│   └── liveService.ts
-├── server/
-│   ├── models.js
-│   └── server.js
-├── public/
-│   └── LOGO .png
-├── documents/
-├── constants.ts
-├── initialData.ts
-├── types.ts
-├── package.json
-├── vite.config.ts
-└── README.md
+â”œâ”€â”€ App.tsx
+â”œâ”€â”€ components/
+â”‚   â”œâ”€â”€ AdminDashboard.tsx
+â”‚   â”œâ”€â”€ StudentDashboard.tsx
+â”‚   â”œâ”€â”€ InstructorDashboard.tsx
+â”‚   â””â”€â”€ ...
+â”œâ”€â”€ services/
+â”‚   â”œâ”€â”€ dataService.ts
+â”‚   â”œâ”€â”€ geminiService.ts
+â”‚   â””â”€â”€ liveService.ts
+â”œâ”€â”€ server/
+â”‚   â”œâ”€â”€ models.js
+â”‚   â””â”€â”€ server.js
+â”œâ”€â”€ public/
+â”‚   â””â”€â”€ LOGO .png
+â”œâ”€â”€ documents/
+â”œâ”€â”€ constants.ts
+â”œâ”€â”€ initialData.ts
+â”œâ”€â”€ types.ts
+â”œâ”€â”€ package.json
+â”œâ”€â”€ vite.config.ts
+â””â”€â”€ README.md
 ```
 
 ### Module responsibilities
@@ -964,9 +966,46 @@ Scholmsai is a working academic prototype that combines LMS functionality, offli
 ---
 
 <p align="center">
-  <sub>Powered by React, Vite, Express, MongoDB, and Google GenAI · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by React, Vite, Express, MongoDB, and Google GenAI Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Scholmsai</sub>
+  <sub>Part of TheOrionGD Product Line Â· Scholmsai</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-5 |
+| **Course Code** | `CSB1303` |
+| **Course Name** | Object Oriented Analysis and Design |
+| **Credits** | 4 |
+| **Result / Status** | A (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-5 |
+| Course Code | CSB1303 |
+| Course Name | Object Oriented Analysis and Design |
+| Project Directory | Scholmsai |
+
+### Academic Context
+
+Scholmsai applies **Object Oriented Analysis and Design (`CSB1303`)** by modeling distinct domain actors (Student, Instructor, Administrator) and modularizing course, lesson, progress, and chat entities across TypeScript interfaces, Mongoose models, and a `dataService` abstraction with `localStorage` fallback.
+
+### Concepts Applied
+
+- Role-Based Domain Modeling (separate workflows and permissions for Students, Instructors, and Administrators)
+- Layered Service Abstraction (`dataService` decoupling the React 19 UI from Express/MongoDB and `localStorage`)
+- Modular Component & Model Design (TypeScript interfaces and Mongoose schemas for courses, progress, and chat)

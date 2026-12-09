@@ -9,15 +9,18 @@
   </tr>
 </table>
 
-<p align="center">
-  <img src="frontend/public/logo.png" alt="Scholragx — Project Banner" width="100%" />
-</p>
+---
 
 <p align="center">
+  <img src="frontend/public/logo.png" alt="Scholragx â€” Project Banner" width="100%" />
+</p>
+
+---
   [![License](https://img.shields.io/badge/License-MIT-C9A227?style=flat-square)](LICENSE)
   [![Status](https://img.shields.io/badge/Status-Course%20Project-C0C0C0?style=flat-square)]()
   [![Technology](https://img.shields.io/badge/Built%20With-FastAPI%20%7C%20React-D4AF77?style=flat-square)]()
-</p>
+
+---
 
 <p align="center">
   <strong>Process academic PDFs, URLs, and text; retrieve relevant document context; and interact with research material through RAG chat.</strong>
@@ -209,7 +212,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 ## 5. Key Features
 
-### Feature 01 — PDF document ingestion
+### Feature 01 â€” PDF document ingestion
 
 **Purpose:** Convert uploaded academic PDFs into searchable document text.
 
@@ -228,7 +231,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 **Implementation status:** IMPLEMENTED_NOT_FULLY_VERIFIED
 
-### Feature 02 — URL and pasted-text ingestion
+### Feature 02 â€” URL and pasted-text ingestion
 
 **Purpose:** Add research sources that do not originate as uploaded PDFs.
 
@@ -247,7 +250,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 **Implementation status:** IMPLEMENTED_NOT_FULLY_VERIFIED
 
-### Feature 03 — Semantic search
+### Feature 03 â€” Semantic search
 
 **Purpose:** Locate document passages related to a natural-language query.
 
@@ -266,7 +269,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 **Implementation status:** IMPLEMENTED_NOT_FULLY_VERIFIED
 
-### Feature 04 — RAG chat
+### Feature 04 â€” RAG chat
 
 **Purpose:** Answer questions using relevant document context.
 
@@ -285,7 +288,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 **Implementation status:** IMPLEMENTED_NOT_FULLY_VERIFIED
 
-### Feature 05 — Document analysis
+### Feature 05 â€” Document analysis
 
 **Purpose:** Generate summaries and academic insights.
 
@@ -304,7 +307,7 @@ AI output depends on external provider availability and valid API credentials. S
 
 **Implementation status:** PARTIALLY_IMPLEMENTED
 
-### Feature 06 — Document comparison
+### Feature 06 â€” Document comparison
 
 **Purpose:** Compare methodology, findings, themes, and gaps across documents.
 
@@ -412,10 +415,10 @@ Missing required fields return HTTP 400. Unknown documents return HTTP 404. Proc
 | Database | MongoDB/Motor | Motor manifest | Primary metadata and history |
 | Vector storage | ChromaDB | Requirements package | Document chunks and embeddings |
 | Local gateway database | better-sqlite3 | 12.9.0 manifest | Gateway startup tables/cache |
-| Authentication | None active | — | Session-ID scoping only |
+| Authentication | None active | â€” | Session-ID scoping only |
 | API | REST and SSE | FastAPI | Frontend/backend communication |
 | Testing | pytest/pytest-asyncio | Requirements/test configuration | Backend test suite |
-| Deployment | No verified automation | — | Local scripts and Express/Vite/Uvicorn processes |
+| Deployment | No verified automation | â€” | Local scripts and Express/Vite/Uvicorn processes |
 
 ### Programming languages
 
@@ -697,11 +700,11 @@ No verified registration, login, logout, password recovery, or JWT authorization
 
 ### Common usage scenarios
 
-**Scenario 1 — PDF review**
+**Scenario 1 â€” PDF review**
 
 Upload a PDF, inspect generated analysis, search a concept, and ask the chat which document passages support an answer.
 
-**Scenario 2 — URL source**
+**Scenario 2 â€” URL source**
 
 Submit a URL, wait for HTML text extraction and processing, then include the resulting document in search or chat.
 
@@ -715,7 +718,7 @@ There is no verified authenticated logout. Use `/api/documents/session/clear` fo
 
 ### Engineering highlights
 
-- **Staged PDF extraction:** pypdf → PyMuPDF → OCR → Gemini Vision.
+- **Staged PDF extraction:** pypdf â†’ PyMuPDF â†’ OCR â†’ Gemini Vision.
 - **Session-scoped retrieval:** Document IDs are restricted to the current `X-Session-ID`.
 - **Per-document vector collections:** ChromaDB collection names include document and embedding-dimension/version data.
 - **Streaming chat:** Groq streaming is implemented through SSE.
@@ -763,33 +766,33 @@ Scholragx combines source ingestion, academic chunk metadata, provider fallback,
 
 ```text
 Scholragx/
-├── backend/
-│   ├── app/
-│   │   ├── config/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── pipelines/
-│   │   ├── routers/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   └── main.py
-│   ├── tests/
-│   ├── requirements.txt
-│   └── run.py
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── server.ts
-│   ├── package.json
-│   └── vite.config.ts
-├── scripts/
-├── Docs/
-├── Knowledge base/
-├── openapi.yaml
-├── start.bat
-├── start.sh
-├── .env.example
-└── README.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ config/
+â”‚   â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â”œâ”€â”€ db/
+â”‚   â”‚   â”œâ”€â”€ pipelines/
+â”‚   â”‚   â”œâ”€â”€ routers/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”œâ”€â”€ utils/
+â”‚   â”‚   â””â”€â”€ main.py
+â”‚   â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ requirements.txt
+â”‚   â””â”€â”€ run.py
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ server.ts
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ vite.config.ts
+â”œâ”€â”€ scripts/
+â”œâ”€â”€ Docs/
+â”œâ”€â”€ Knowledge base/
+â”œâ”€â”€ openapi.yaml
+â”œâ”€â”€ start.bat
+â”œâ”€â”€ start.sh
+â”œâ”€â”€ .env.example
+â””â”€â”€ README.md
 ```
 
 ### Module responsibilities
@@ -1078,9 +1081,46 @@ Scholragx is an implementation-focused semester project with functioning source 
 ---
 
 <p align="center">
-  <sub>Powered by FastAPI · React · MongoDB · ChromaDB · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by FastAPI Â· React Â· MongoDB Â· ChromaDB Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Scholragx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Scholragx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-6 |
+| **Course Code** | `CGI1354` |
+| **Course Name** | Building RAG based solutions |
+| **Credits** | 3 |
+| **Result / Status** | A (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-6 |
+| Course Code | CGI1354 |
+| Course Name | Building RAG Based Solutions |
+| Project Directory | Scholragx |
+
+### Academic Context
+
+Scholragx is a direct implementation of **Building RAG Based Solutions (`CGI1354`)**, featuring multi-source document ingestion (PDF, URL, text), overlapping text chunking, Sentence Transformers / Gemini embeddings, ChromaDB vector storage, and Groq/Gemini retrieval-augmented chat.
+
+### Concepts Applied
+
+- Document Ingestion and Chunking (`pypdf`, PyMuPDF, OCR, and Gemini Vision fallbacks with overlap chunking)
+- Vector Embeddings and Retrieval (per-document ChromaDB collections for session-scoped semantic search)
+- Retrieval-Augmented Generation (grounded Q&A chat and document comparison via Groq and Gemini)

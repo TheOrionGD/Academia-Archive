@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="figures/B.2%20Spatial%20Canvas%20Home.png" alt="Worldekov Ecosphere — application preview" width="100%" />
+  <img src="figures/B.2%20Spatial%20Canvas%20Home.png" alt="Worldekov Ecosphere â€” application preview" width="100%" />
 </p>
 
 <p align="center">
@@ -226,7 +228,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 ## 5. Key Features
 
-### Feature 01 — Multi-persona sustainability dashboards
+### Feature 01 â€” Multi-persona sustainability dashboards
 
 **Purpose:** Present different sustainability-related views for the roles represented by the application.
 
@@ -244,7 +246,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Implemented as UI routes; data backing and access behavior vary by page and are not end-to-end verified.
 
-### Feature 02 — Household and student activity workflows
+### Feature 02 â€” Household and student activity workflows
 
 **Purpose:** Represent individual or student participation in sustainability goals and challenges.
 
@@ -262,7 +264,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Partially implemented; do not assume every page persists or verifies real-world activity.
 
-### Feature 03 — Department and institution review
+### Feature 03 â€” Department and institution review
 
 **Purpose:** Support review and coordination workflows for organizational roles.
 
@@ -280,7 +282,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Partially implemented; routes exist, but end-to-end workflows are not verified.
 
-### Feature 04 — Forecasting and anomaly analysis
+### Feature 04 â€” Forecasting and anomaly analysis
 
 **Purpose:** Explore analytical summaries of historical activity data.
 
@@ -298,7 +300,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Algorithm code is present; accuracy, runtime dependencies, and production suitability are not validated. The model outputs are experimental and should not be treated as verified predictions.
 
-### Feature 05 — Optimization suggestions
+### Feature 05 â€” Optimization suggestions
 
 **Purpose:** Rank candidate sustainability actions using configured carbon, cost, and ease weights.
 
@@ -316,7 +318,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Implemented endpoint logic; objective assumptions and results have not been independently validated for real operational decisions.
 
-### Feature 06 — OCR and AI-assisted classification
+### Feature 06 â€” OCR and AI-assisted classification
 
 **Purpose:** Demonstrate document text extraction and sustainability-action classification.
 
@@ -334,7 +336,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Partially implemented. OCR has a synthetic fallback response, and provider results require human review. Tesseract and external-provider configuration are additional runtime requirements.
 
-### Feature 07 — Governance, audit, and MLOps views
+### Feature 07 â€” Governance, audit, and MLOps views
 
 **Purpose:** Provide screens for governance records, audit review, and ML-operations concepts.
 
@@ -352,7 +354,7 @@ The repository contains seeded and simulated data, and some service functions re
 
 **Implementation status:** Partially implemented; the presence of a governance screen is not proof of an immutable ledger, a validated fairness assessment, or a full model registry.
 
-### Feature 08 — Desktop and Android shells
+### Feature 08 â€” Desktop and Android shells
 
 **Purpose:** Provide native-window or mobile-container entry points for the web experience.
 
@@ -818,11 +820,11 @@ This workflow is appropriate only for local prototype exploration. Do not enter 
 
 ### Common usage scenarios
 
-**Scenario 1 — Explore a household dashboard**
+**Scenario 1 â€” Explore a household dashboard**
 
 Start the client, open the household dashboard, and review the available goals, devices, history, and reports. The shown values may be sample data; verify the backing endpoint before treating them as actual consumption.
 
-**Scenario 2 — Inspect a student proof-review flow**
+**Scenario 2 â€” Inspect a student proof-review flow**
 
 Open the student challenge pages and the department verification queue. The UI illustrates submission and review concepts. Use only disposable test records unless the selected API and database are configured and secured.
 
@@ -878,37 +880,37 @@ The implementation must coordinate role names and routes across the client and A
 
 ```text
 Worldekov/
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
-├── figures/                          # Checked-in interface and research figures
-├── script/
-│   └── scan_seed_mock_data.js
-├── WorldekovCLIENT/
-│   ├── app/                          # Next.js pages and route handlers
-│   ├── components/                   # Shared and domain UI
-│   ├── context/                      # Client contexts
-│   ├── electron/                     # Electron main/preload code
-│   ├── hooks/
-│   ├── lib/                          # API, auth, data, and service helpers
-│   ├── scripts/
-│   ├── android/                      # Capacitor Android project
-│   ├── package.json
-│   └── capacitor.config.ts
-├── WorldekovServices/
-│   ├── ml-gateway/
-│   │   ├── app/api/endpoints/
-│   │   ├── app/core/
-│   │   ├── pyproject.toml
-│   │   ├── requirements.txt
-│   │   └── uv.lock
-│   └── sb-gateway/
-│       ├── src/main/java/com/worldekov/gateway/
-│       ├── Dockerfile
-│       └── pom.xml
-├── .env.example
-├── LICENSE
-└── README.md
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”‚       â””â”€â”€ deploy-pages.yml
+â”œâ”€â”€ figures/                          # Checked-in interface and research figures
+â”œâ”€â”€ script/
+â”‚   â””â”€â”€ scan_seed_mock_data.js
+â”œâ”€â”€ WorldekovCLIENT/
+â”‚   â”œâ”€â”€ app/                          # Next.js pages and route handlers
+â”‚   â”œâ”€â”€ components/                   # Shared and domain UI
+â”‚   â”œâ”€â”€ context/                      # Client contexts
+â”‚   â”œâ”€â”€ electron/                     # Electron main/preload code
+â”‚   â”œâ”€â”€ hooks/
+â”‚   â”œâ”€â”€ lib/                          # API, auth, data, and service helpers
+â”‚   â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ android/                      # Capacitor Android project
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ capacitor.config.ts
+â”œâ”€â”€ WorldekovServices/
+â”‚   â”œâ”€â”€ ml-gateway/
+â”‚   â”‚   â”œâ”€â”€ app/api/endpoints/
+â”‚   â”‚   â”œâ”€â”€ app/core/
+â”‚   â”‚   â”œâ”€â”€ pyproject.toml
+â”‚   â”‚   â”œâ”€â”€ requirements.txt
+â”‚   â”‚   â””â”€â”€ uv.lock
+â”‚   â””â”€â”€ sb-gateway/
+â”‚       â”œâ”€â”€ src/main/java/com/worldekov/gateway/
+â”‚       â”œâ”€â”€ Dockerfile
+â”‚       â””â”€â”€ pom.xml
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ LICENSE
+â””â”€â”€ README.md
 ```
 
 `WorldekovReactClient/` is not present in the current worktree, despite being referenced by the GitHub Pages workflow and some repository documentation.
@@ -1204,9 +1206,46 @@ Worldekov Ecosphere is a multi-service sustainability application prototype. Its
 ---
 
 <p align="center">
-  <sub>Powered by Next.js · Spring Boot · FastAPI · MongoDB · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Next.js Â· Spring Boot Â· FastAPI Â· MongoDB Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Worldekov Ecosphere</sub>
+  <sub>Part of TheOrionGD Product Line Â· Worldekov Ecosphere</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | Foundation |
+| **Course Code** | `EVS` |
+| **Course Name** | Environmental Studies (EVS) Project |
+| **Credits** | N/A |
+| **Result / Status** | Completed |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-7 |
+| Course Code | GEA1401 |
+| Course Name | Environmental Sciences |
+| Project Directory | Worldekov |
+
+### Academic Context
+
+Worldekov applies **Environmental Sciences (`GEA1401`)** to software engineering by modeling sustainability operations and decision-support workflows across household, student, department, institution, and regional personas using a Next.js 15 client, a Java 17 Spring Boot gateway, and a Python 3.11 FastAPI ML service.
+
+### Concepts Applied
+
+- Multi-Scale Sustainability Modeling (household, campus, department, institution, and regional dashboards)
+- Environmental Operations Analytics (FastAPI endpoints for forecasting, anomaly detection, optimization, and OCR)
+- Multi-Service Decision-Support Architecture (Next.js App Router, Spring Boot REST gateway, and MongoDB persistence)

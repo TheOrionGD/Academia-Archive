@@ -9,6 +9,8 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
   <em>No banner image asset is currently present in the repository; see Visual Showcase below for CLI output previews.</em>
 </p>
@@ -111,7 +113,7 @@ flowchart TD
 
 ### Visual asset information
 
-- Main interface: Interactive text-based console menu (`1`–`11`) in `src/main.c`.
+- Main interface: Interactive text-based console menu (`1`â€“`11`) in `src/main.c`.
 - Navigation: Numeric menu selection with sub-menus for Seat Management (`7`) and Search & Reporting (`8`).
 - Primary workflow: Load `.dat` files -> initialize seats if none exist -> loop over menu actions -> Save & Exit (`6`).
 - Responsive behavior: Standard terminal/console I/O; no graphical or web UI.
@@ -165,7 +167,7 @@ Queuslatx combines:
 
 ### Current implementation status
 
-The core CLI application compiles and implements all 11 menu options. Hardening tasks—including centralized input validation, comma-safe `.dat` persistence, RFC-style CSV escaping, strict C11 compiler flags, and automated tests—are documented in [IMPLEMENTATION_PLAN.txt](IMPLEMENTATION_PLAN.txt) and [TASK.md](TASK.md).
+The core CLI application compiles and implements all 11 menu options. Hardening tasksâ€”including centralized input validation, comma-safe `.dat` persistence, RFC-style CSV escaping, strict C11 compiler flags, and automated testsâ€”are documented in [IMPLEMENTATION_PLAN.txt](IMPLEMENTATION_PLAN.txt) and [TASK.md](TASK.md).
 
 ---
 
@@ -203,7 +205,7 @@ Queuslatx uses dynamic memory allocation (`malloc`/`free`) for both seats and qu
 
 ## 5. Key Features
 
-### Feature 01 — Seat Booking & Management
+### Feature 01 â€” Seat Booking & Management
 
 **Purpose:** Manage seat inventory, availability, bookings, edits, and cancellations.
 
@@ -221,7 +223,7 @@ Queuslatx uses dynamic memory allocation (`malloc`/`free`) for both seats and qu
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (via code inspection)
 
-### Feature 02 — VIP-Prioritized Waiting List
+### Feature 02 â€” VIP-Prioritized Waiting List
 
 **Purpose:** Queue booking requests for occupied seats and promote them automatically when seats open.
 
@@ -239,7 +241,7 @@ Queuslatx uses dynamic memory allocation (`malloc`/`free`) for both seats and qu
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED (via code inspection)
 
-### Feature 03 — Persistence & CSV Export
+### Feature 03 â€” Persistence & CSV Export
 
 **Purpose:** Save/restore application state across runs and export reports.
 
@@ -378,7 +380,7 @@ All interactions occur in a terminal window via numbered menus.
 - Seat availability check (`1`), booking (`2`), cancellation (`3`), editing (`4`), seating chart (`5`).
 - Save & Exit (`6`), Manage Seats (`7`), Search & Reporting (`8`), View Waitlist (`9`), Auto-assign (`10`), Export to CSV (`11`).
 
-**User interaction:** Enter an integer `1`–`11` and follow the subsequent prompts.
+**User interaction:** Enter an integer `1`â€“`11` and follow the subsequent prompts.
 
 ### Non-visual project preview
 
@@ -487,21 +489,21 @@ Always exit via option `6` (Save & Exit) to ensure in-memory changes are written
 
 ```text
 Queuslatx/
-│
-├── src/
-│   ├── main.c
-│   ├── seat.c
-│   ├── seat.h
-│   ├── queue.c
-│   ├── queue.h
-│   ├── file_io.c
-│   └── file_io.h
-│
-├── .env.example
-├── IMPLEMENTATION_PLAN.txt
-├── LICENSE
-├── Makefile
-└── README.md
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main.c
+â”‚   â”œâ”€â”€ seat.c
+â”‚   â”œâ”€â”€ seat.h
+â”‚   â”œâ”€â”€ queue.c
+â”‚   â”œâ”€â”€ queue.h
+â”‚   â”œâ”€â”€ file_io.c
+â”‚   â””â”€â”€ file_io.h
+â”‚
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ IMPLEMENTATION_PLAN.txt
+â”œâ”€â”€ LICENSE
+â”œâ”€â”€ Makefile
+â””â”€â”€ README.md
 ```
 
 ### Module responsibilities
@@ -596,9 +598,46 @@ Queuslatx is an active C CLI prototype with core booking, waitlist, and persiste
 ---
 
 <p align="center">
-  <sub>Powered by C, GCC, and GNU Make · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by C, GCC, and GNU Make Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Queuslatx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Queuslatx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-2 |
+| **Course Code** | `CGB1122` |
+| **Course Name** | Data Structures |
+| **Credits** | 4 |
+| **Result / Status** | B (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-2 |
+| Course Code | CGB1122 |
+| Course Name | Data Structures |
+| Project Directory | Queuslatx |
+
+### Academic Context
+
+Queuslatx directly implements foundational **Data Structures (`CGB1122`)** in pure C, modeling dynamic seat inventories with a singly linked list (`SeatList` / `SeatNode`) and pending reservations with a VIP-prioritized FIFO linked-list queue (`BookingQueue` / `QueueNode`).
+
+### Concepts Applied
+
+- Singly Linked Lists (`SeatList` for dynamic seat addition, removal, booking, and cancellation)
+- Priority-Aware FIFO Queues (`BookingQueue` placing VIP requests ahead of standard requests)
+- Flat-File Persistence in C (`bookings.dat` and `waitlist.dat` binary/structured I/O and CSV export)

@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="logo.png" alt="Enticlinx — Project Logo" width="240" />
+  <img src="logo.png" alt="Enticlinx â€” Project Logo" width="240" />
 </p>
 
 <p align="center">
@@ -144,7 +146,7 @@ Enticlinx automates the initial extraction and coding pipeline while keeping hum
 
 ### Current implementation status
 
-The core application—covering FastAPI routes, middleware, RBAC roles, FAISS ICD-11 search, MongoDB persistence, and the React/TypeScript frontend—is implemented and structured for both local development (`start_system.bat`) and production deployment (`setup_production.sh`).
+The core applicationâ€”covering FastAPI routes, middleware, RBAC roles, FAISS ICD-11 search, MongoDB persistence, and the React/TypeScript frontendâ€”is implemented and structured for both local development (`start_system.bat`) and production deployment (`setup_production.sh`).
 
 ---
 
@@ -181,7 +183,7 @@ Enticlinx combines local vector search (FAISS) with AI-assisted extraction and a
 
 ## 5. Key Features
 
-### Feature 01 — Semantic ICD-11 Vector Search
+### Feature 01 â€” Semantic ICD-11 Vector Search
 
 **Purpose:** Enable fast, meaning-based lookup of ICD-11 medical codes from clinical terms or extracted entities.
 
@@ -198,7 +200,7 @@ Enticlinx combines local vector search (FAISS) with AI-assisted extraction and a
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED
 
-### Feature 02 — Role-Based Access Control (RBAC) & Auth
+### Feature 02 â€” Role-Based Access Control (RBAC) & Auth
 
 **Purpose:** Enforce strict separation of duties across clinical, coding, auditing, and administrative users.
 
@@ -215,7 +217,7 @@ Enticlinx combines local vector search (FAISS) with AI-assisted extraction and a
 
 **Implementation status:** IMPLEMENTED_AND_VERIFIED
 
-### Feature 03 — Clinical Note Ingestion & AI Extraction
+### Feature 03 â€” Clinical Note Ingestion & AI Extraction
 
 **Purpose:** Process clinical notes and uploaded documents to extract structured medical entities.
 
@@ -291,12 +293,12 @@ flowchart TD
 | Language (Frontend) | TypeScript | ~5.8.2 | Type-safe UI development |
 | Frontend | React + Vite | 18.2.0 / 6.2.0 | SPA UI and dev/build tooling |
 | Styling | Tailwind CSS | 4.1.14 | Utility-first styling |
-| Backend | FastAPI | — | Async REST & WebSocket API |
-| Vector Search | FAISS + NumPy | — | Local ICD-11 similarity search |
-| Database | MongoDB | — | Document persistence |
+| Backend | FastAPI | â€” | Async REST & WebSocket API |
+| Vector Search | FAISS + NumPy | â€” | Local ICD-11 similarity search |
+| Database | MongoDB | â€” | Document persistence |
 | Authentication | Firebase + JWT | 12.10.0 (Web SDK) | User authentication & RBAC |
 | Testing | Pytest / Vitest / Playwright | 4.1.0 / 1.58.2 (FE) | Unit, integration, and E2E tests |
-| Monitoring | Prometheus + structlog | — | Metrics (`/metrics`) & structured logs |
+| Monitoring | Prometheus + structlog | â€” | Metrics (`/metrics`) & structured logs |
 
 ### Frontend technologies
 
@@ -321,11 +323,11 @@ The frontend (`frontend/src/`) is organized into modular `pages/`, `views/`, `co
 
 - **Backend API:** Exposes REST endpoints under `/api` and WebSocket endpoints via `backend/routes/ws.py`, plus Prometheus metrics at `/metrics`.
 - **Frontend Scripts (`frontend/package.json`):**
-  - `npm run dev` — Starts Vite dev server on port `4567` (`--host=0.0.0.0`)
-  - `npm run build` — Builds production bundle
-  - `npm run lint` — Runs `tsc --noEmit`
-  - `npm run test:run` — Runs Vitest unit tests
-  - `npm run test:e2e` — Runs Playwright E2E tests
+  - `npm run dev` â€” Starts Vite dev server on port `4567` (`--host=0.0.0.0`)
+  - `npm run build` â€” Builds production bundle
+  - `npm run lint` â€” Runs `tsc --noEmit`
+  - `npm run test:run` â€” Runs Vitest unit tests
+  - `npm run test:e2e` â€” Runs Playwright E2E tests
 
 ---
 
@@ -438,7 +440,7 @@ npm run test:e2e
 
 | Role | Available actions | Restrictions |
 |---|---|---|
-| `admin` | System management, user creation/deletion, role administration, analytics, audit view | — |
+| `admin` | System management, user creation/deletion, role administration, analytics, audit view | â€” |
 | `doctor` | View/submit/approve/reject notes, review entities, validate ICD codes, use chat | Cannot administer system/users |
 | `nurse` | Submit/view notes, edit patient metadata, use chat | Cannot approve/reject notes or view all audits |
 | `auditor` | View all audits, review audits, view all notes | Read/audit scope |
@@ -471,37 +473,37 @@ npm run test:e2e
 
 ```text
 Enticlinx/
-│
-├── backend/
-│   ├── core/               # Config, env validation, exceptions, RBAC roles, session auth
-│   ├── database/           # MongoDB connection, indexes, validation, seeding
-│   ├── middleware/         # Auth, error handler, rate limiter, request ID, validation
-│   ├── ML_core/            # Machine learning core modules
-│   ├── models/             # Data models
-│   ├── routes/             # 15 FastAPI route modules (auth, icd, notes, extraction, ws, etc.)
-│   ├── services/           # AI pipeline and business services
-│   ├── tests/              # Pytest unit & integration tests
-│   ├── icd11_codes.csv     # ICD-11 code dataset
-│   ├── icd_embeddings.npy  # Pre-computed ICD-11 embeddings
-│   ├── icd_index.faiss     # Pre-built FAISS vector index
-│   └── main.py             # FastAPI application entry point
-│
-├── frontend/
-│   ├── public/             # Static assets (logo.png)
-│   ├── src/                # React 18 + TypeScript source (api, components, pages, store, e2e)
-│   ├── package.json        # Frontend dependencies and scripts (v6.4.7)
-│   ├── vite.config.ts      # Vite 6 configuration
-│   ├── vitest.config.ts    # Vitest configuration
-│   └── playwright.config.ts# Playwright E2E configuration
-│
-├── monitoring/
-│   └── prometheus.yml      # Prometheus scrape configuration
-│
-├── .env.example            # Example environment configuration
-├── LICENSE                 # MIT License
-├── logo.png                # Project logo
-├── start_system.bat        # Windows startup script
-└── README.md               # Project documentation
+â”‚
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ core/               # Config, env validation, exceptions, RBAC roles, session auth
+â”‚   â”œâ”€â”€ database/           # MongoDB connection, indexes, validation, seeding
+â”‚   â”œâ”€â”€ middleware/         # Auth, error handler, rate limiter, request ID, validation
+â”‚   â”œâ”€â”€ ML_core/            # Machine learning core modules
+â”‚   â”œâ”€â”€ models/             # Data models
+â”‚   â”œâ”€â”€ routes/             # 15 FastAPI route modules (auth, icd, notes, extraction, ws, etc.)
+â”‚   â”œâ”€â”€ services/           # AI pipeline and business services
+â”‚   â”œâ”€â”€ tests/              # Pytest unit & integration tests
+â”‚   â”œâ”€â”€ icd11_codes.csv     # ICD-11 code dataset
+â”‚   â”œâ”€â”€ icd_embeddings.npy  # Pre-computed ICD-11 embeddings
+â”‚   â”œâ”€â”€ icd_index.faiss     # Pre-built FAISS vector index
+â”‚   â””â”€â”€ main.py             # FastAPI application entry point
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ public/             # Static assets (logo.png)
+â”‚   â”œâ”€â”€ src/                # React 18 + TypeScript source (api, components, pages, store, e2e)
+â”‚   â”œâ”€â”€ package.json        # Frontend dependencies and scripts (v6.4.7)
+â”‚   â”œâ”€â”€ vite.config.ts      # Vite 6 configuration
+â”‚   â”œâ”€â”€ vitest.config.ts    # Vitest configuration
+â”‚   â””â”€â”€ playwright.config.ts# Playwright E2E configuration
+â”‚
+â”œâ”€â”€ monitoring/
+â”‚   â””â”€â”€ prometheus.yml      # Prometheus scrape configuration
+â”‚
+â”œâ”€â”€ .env.example            # Example environment configuration
+â”œâ”€â”€ LICENSE                 # MIT License
+â”œâ”€â”€ logo.png                # Project logo
+â”œâ”€â”€ start_system.bat        # Windows startup script
+â””â”€â”€ README.md               # Project documentation
 ```
 
 ### Module responsibilities
@@ -630,9 +632,46 @@ Enticlinx is an active clinical AI and data platform repository combining local 
 ---
 
 <p align="center">
-  <sub>Powered by Python, FastAPI, FAISS, MongoDB, React 18 & TypeScript · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Python, FastAPI, FAISS, MongoDB, React 18 & TypeScript Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Enticlinx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Enticlinx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-6 |
+| **Course Code** | `CSB1332` |
+| **Course Name** | Design Project |
+| **Credits** | 2 |
+| **Result / Status** | O (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-6 |
+| Course Code | CSB1332 |
+| Course Name | Design Project |
+| Project Directory | Enticlinx |
+
+### Academic Context
+
+Enticlinx fulfills the interdisciplinary engineering goals of **Design Project (`CSB1332`)** by integrating a FastAPI backend, local FAISS vector similarity search over ICD-11 codes (`icd_index.faiss`), MongoDB persistence, Prometheus monitoring, and a React 18 + TypeScript clinical review workspace.
+
+### Concepts Applied
+
+- End-to-End System Design (modular FastAPI routers, MongoDB persistence, and React/TypeScript frontend)
+- Semantic Vector Retrieval (local FAISS index and NumPy embeddings for ICD-11 medical code mapping)
+- Role-Based Clinical Governance (7-role RBAC across `admin`, `doctor`, `nurse`, `auditor`, `coder`, `staff`, and `patient`)

@@ -3,14 +3,16 @@
     <td align="center" style="border: 2px solid #C9A227; padding: 28px; background-color: #414A4C;">
       <h1 align="center"><strong>Cableronx</strong></h1>
       <p align="center">
-        <em>Patent-Applied Smart Physical Charging Disconnect System — Product Showcase</em>
+        <em>Patent-Applied Smart Physical Charging Disconnect System â€” Product Showcase</em>
       </p>
     </td>
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="public/cableronx_hero_device_1778656769196.png" alt="Cableronx — Product Showcase Banner" width="100%" />
+  <img src="public/cableronx_hero_device_1778656769196.png" alt="Cableronx â€” Product Showcase Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>A dedicated product showcase web application for Cableronx—a patent-applied smart charging hardware concept—not an established commercial product or the full embedded/hardware software.</strong>
+  <strong>A dedicated product showcase web application for Cableronxâ€”a patent-applied smart charging hardware conceptâ€”not an established commercial product or the full embedded/hardware software.</strong>
 </p>
 
 ---
@@ -100,7 +102,7 @@ flowchart TD
 
 - **Main interface:** Dark-themed, glassmorphic single-page layout with an animated `CyberGridBackground` and Olive Green (`#556B2F`) meta theme color.
 - **Navigation:** Sticky `Navbar` inside `HeroSection.jsx` with anchor links (`#problem`, `#solution`, `#features`, `#trust`, `#pricing`) and a Pre-Order action button.
-- **Primary workflow:** Visitors scroll through the narrative sections—from problem statement to solution, live demo, specs, FAQ, and contact/CTA.
+- **Primary workflow:** Visitors scroll through the narrative sectionsâ€”from problem statement to solution, live demo, specs, FAQ, and contact/CTA.
 - **Responsive behavior:** Responsive CSS grid and flex layouts across sections, with mobile viewport metadata in `index.html`.
 - **Design characteristics:** Custom typography (`papyrus.ttf`, `VeniteAdoremus-rgRBA.ttf`, `VeniteAdoremusStraight-Yzo6v.ttf` in `public/fonts/`), Lucide icons, and GSAP animation support.
 
@@ -110,7 +112,7 @@ flowchart TD
 
 ### Project overview
 
-Cableronx is a **patent-applied** smart charging hardware concept. This repository contains **only the web showcase** for that product—it is **not** an established commercial product, and it does **not** include the embedded firmware, hardware schematics, or backend e-commerce/IoT services.
+Cableronx is a **patent-applied** smart charging hardware concept. This repository contains **only the web showcase** for that productâ€”it is **not** an established commercial product, and it does **not** include the embedded firmware, hardware schematics, or backend e-commerce/IoT services.
 
 The web application is built with React 19 and Vite 8 as a static client-side site. It guides visitors through the motivation behind Cableronx, how the physical disconnect mechanism works conceptually, a video demonstration, technical highlights, and a contact form.
 
@@ -135,7 +137,7 @@ Cableronx proposes an IoT-enabled smart physical charging disconnect system:
 | Audience | Requirement | Relevant functionality |
 |---|---|---|
 | Everyday smartphone users | Protect battery health during overnight charging | `HeroSection`, `ProblemSection`, `SolutionSection`, `DemoSection` |
-| Early adopters & pre-order visitors | Understand specs, pricing (₹3,420), and early access | `SpecsSection`, `FAQSection`, `CTASection` |
+| Early adopters & pre-order visitors | Understand specs, pricing (â‚¹3,420), and early access | `SpecsSection`, `FAQSection`, `CTASection` |
 | Partners & bulk buyers | Direct communication channel for inquiries | `ContactSection` (Web3Forms + email/Instagram) |
 
 ### Project scope
@@ -197,7 +199,7 @@ The Cableronx showcase communicates a hardware-first approach: combining intelli
 
 ## 5. Key Features
 
-### Feature 01 — Animated Hero & Multi-LED Status Showcase
+### Feature 01 â€” Animated Hero & Multi-LED Status Showcase
 
 **Purpose:** Introduce the Cableronx patent-applied concept and primary value proposition immediately on load.
 
@@ -215,7 +217,7 @@ The Cableronx showcase communicates a hardware-first approach: combining intelli
 
 **Implementation status:** `IMPLEMENTED_AND_VERIFIED` (UI showcase)
 
-### Feature 02 — Interactive Live Demo Section
+### Feature 02 â€” Interactive Live Demo Section
 
 **Purpose:** Show Cableronx in action via an embedded video player and 3-step workflow cards.
 
@@ -232,7 +234,7 @@ The Cableronx showcase communicates a hardware-first approach: combining intelli
 
 **Implementation status:** `IMPLEMENTED_AND_VERIFIED`
 
-### Feature 03 — Technical Specs & Performance Visual
+### Feature 03 â€” Technical Specs & Performance Visual
 
 **Purpose:** Highlight the hardware concept's power delivery, safety rating, battery health focus, and `Snap-Core V2` control chip.
 
@@ -249,7 +251,7 @@ The Cableronx showcase communicates a hardware-first approach: combining intelli
 
 **Implementation status:** `IMPLEMENTED_AND_VERIFIED`
 
-### Feature 04 — Contact Form & Direct Channels
+### Feature 04 â€” Contact Form & Direct Channels
 
 **Purpose:** Enable visitors, partners, and bulk buyers to reach the Cableronx team.
 
@@ -340,7 +342,7 @@ flowchart TD
 
 The application is structured as a continuous vertical showcase with a dark cyber-grid backdrop:
 
-- **Hero & Navbar:** Sticky top navigation + hero headline, pre-order CTA (`₹3,420`), multi-LED strip, and 3D device render.
+- **Hero & Navbar:** Sticky top navigation + hero headline, pre-order CTA (`â‚¹3,420`), multi-LED strip, and 3D device render.
 - **Problem & Solution:** Explains overnight charging damage (with thermal heatmap) and the physical disconnect solution.
 - **Demo, Features, Benefits & Specs:** Embedded video demo, feature cards, benefits, and `Snap-Core V2` technical specs.
 - **FAQ, Contact, CTA & Footer:** Frequently asked questions, Web3Forms contact form, final call-to-action, and footer.
@@ -425,42 +427,42 @@ npm run preview
 
 ```text
 Cableronx/
-│
-├── public/
-│   ├── fonts/
-│   │   ├── papyrus.ttf
-│   │   ├── VeniteAdoremus-rgRBA.ttf
-│   │   └── VeniteAdoremusStraight-Yzo6v.ttf
-│   ├── cableronx_hero_device_1778656769196.png
-│   ├── favicon.png
-│   └── phone_overheating_heatmap_1778656797359.png
-│
-├── src/
-│   ├── components/
-│   │   ├── BenefitsSection.jsx / .css
-│   │   ├── ContactSection.jsx / .css
-│   │   ├── CTASection.jsx / .css
-│   │   ├── CyberGridBackground.jsx / .css
-│   │   ├── DemoSection.jsx / .css
-│   │   ├── FAQSection.jsx / .css
-│   │   ├── FeaturesSection.jsx / .css
-│   │   ├── Footer.jsx / .css
-│   │   ├── HeroSection.jsx / .css
-│   │   ├── Navbar.jsx / .css
-│   │   ├── ProblemSection.jsx / .css
-│   │   ├── SolutionSection.jsx / .css
-│   │   └── SpecsSection.jsx / .css
-│   ├── App.jsx / .css
-│   ├── index.css
-│   └── main.jsx
-│
-├── .env.example
-├── eslint.config.js
-├── index.html
-├── LICENSE
-├── package.json
-├── vite.config.js
-└── README.md
+â”‚
+â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ fonts/
+â”‚   â”‚   â”œâ”€â”€ papyrus.ttf
+â”‚   â”‚   â”œâ”€â”€ VeniteAdoremus-rgRBA.ttf
+â”‚   â”‚   â””â”€â”€ VeniteAdoremusStraight-Yzo6v.ttf
+â”‚   â”œâ”€â”€ cableronx_hero_device_1778656769196.png
+â”‚   â”œâ”€â”€ favicon.png
+â”‚   â””â”€â”€ phone_overheating_heatmap_1778656797359.png
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ BenefitsSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ ContactSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ CTASection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ CyberGridBackground.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ DemoSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ FAQSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ FeaturesSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ Footer.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ HeroSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ Navbar.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ ProblemSection.jsx / .css
+â”‚   â”‚   â”œâ”€â”€ SolutionSection.jsx / .css
+â”‚   â”‚   â””â”€â”€ SpecsSection.jsx / .css
+â”‚   â”œâ”€â”€ App.jsx / .css
+â”‚   â”œâ”€â”€ index.css
+â”‚   â””â”€â”€ main.jsx
+â”‚
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ eslint.config.js
+â”œâ”€â”€ index.html
+â”œâ”€â”€ LICENSE
+â”œâ”€â”€ package.json
+â”œâ”€â”€ vite.config.js
+â””â”€â”€ README.md
 ```
 
 ---
@@ -547,9 +549,46 @@ This repository is **solely a web showcase** for **Cableronx**, a **patent-appli
 ---
 
 <p align="center">
-  <sub>Powered by React 19, Vite 8, GSAP &amp; Lucide React · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by React 19, Vite 8, GSAP &amp; Lucide React Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Cableronx</sub>
+  <sub>Part of TheOrionGD Product Line Â· Cableronx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-6 |
+| **Course Code** | `EDC1387` |
+| **Course Name** | Business Scaling, Marketing and Finance |
+| **Credits** | 3 |
+| **Result / Status** | A+ (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-6 |
+| Course Code | EDC1387 |
+| Course Name | Business Scaling, Marketing and Finance |
+| Project Directory | Cableronx |
+
+### Academic Context
+
+Cableronx connects to **Business Scaling, Marketing and Finance (`EDC1387`)** by serving as a dedicated product showcase and market-positioning web application for a patent-applied smart physical charging disconnect concept, communicating value propositions, pricing (`â‚¹3,420`), FAQs, and early-access/partner inquiry workflows.
+
+### Concepts Applied
+
+- Product Positioning and Value Proposition Communication (problem/solution narrative and thermal battery-health visuals)
+- Go-to-Market Showcase Design (technical specifications, pricing presentation, and pre-order/early-access messaging)
+- Lead Capture and Partner Inquiry Workflow (client-side contact form integration via Web3Forms)

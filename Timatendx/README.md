@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="src/main/webapp/favicon.png" alt="Timatendx Workforce — Application Icon" width="96" />
+  <img src="src/main/webapp/favicon.png" alt="Timatendx Workforce â€” Application Icon" width="96" />
 </p>
 
 <p align="center">
@@ -203,7 +205,7 @@ The application has no authentication or authorization, and servlet endpoints ca
 
 ## 5. Key Features
 
-### Feature 01 — Student roster loading
+### Feature 01 â€” Student roster loading
 
 **Purpose:** Present the configured student list for a marking session.
 
@@ -221,7 +223,7 @@ The application has no authentication or authorization, and servlet endpoints ca
 
 **Implementation status:** Implemented and verified through source inspection.
 
-### Feature 02 — Present/Absent marking
+### Feature 02 â€” Present/Absent marking
 
 **Purpose:** Record each student's status for a selected date.
 
@@ -240,7 +242,7 @@ The application has no authentication or authorization, and servlet endpoints ca
 
 **Implementation status:** Implemented and verified through source inspection.
 
-### Feature 03 — Atomic date replacement
+### Feature 03 â€” Atomic date replacement
 
 **Purpose:** Prevent duplicate records for a student on one date.
 
@@ -259,7 +261,7 @@ The application has no authentication or authorization, and servlet endpoints ca
 
 **Implementation status:** Implemented and structurally verified; transaction failure behavior is not covered by automated tests.
 
-### Feature 04 — Attendance history and date filtering
+### Feature 04 â€” Attendance history and date filtering
 
 **Purpose:** Review stored attendance records.
 
@@ -354,8 +356,8 @@ Invalid student names and malformed JSON return HTTP 400. SQL failures return HT
 |---|---|---|---|
 | Language | Java | 21 | Backend models, servlets, DAOs |
 | Frontend | AngularJS | 1.8.2 | State and `$http` client |
-| Frontend markup | HTML5 | — | Application structure |
-| Styling | CSS3 | — | Layout and visual theme |
+| Frontend markup | HTML5 | â€” | Application structure |
+| Styling | CSS3 | â€” | Layout and visual theme |
 | Backend | Java Servlet API | 4.0.1 | HTTP request handling |
 | Build | Apache Maven | 3.9+ assumed by documentation | WAR packaging |
 | Database | MySQL | 8.0+ assumed for initialization compatibility | Persistent student and attendance storage |
@@ -620,11 +622,11 @@ No authentication, registration, login, logout, session, or password recovery wo
 
 ### Common usage scenarios
 
-**Scenario 1 — Mark today's attendance**
+**Scenario 1 â€” Mark today's attendance**
 
 The user leaves the default date, changes statuses, and submits. The DAO replaces rows for that date and reloads the history.
 
-**Scenario 2 — Correct a previous date**
+**Scenario 2 â€” Correct a previous date**
 
 The user chooses another date, marks all statuses, and submits. Existing rows for that date are deleted and replaced by the new batch.
 
@@ -680,35 +682,35 @@ The repository demonstrates handling browser dates, JSON payloads, database uniq
 ```text
 Timatendx/
 |
-├── pom.xml
-├── .env.example
-├── run_system.ps1
-├── scripts/
-│   └── init_db.sql
-├── src/
-│   └── main/
-│       ├── java/com/ams/
-│       │   ├── dao/
-│       │   │   ├── AttendanceDAO.java
-│       │   │   └── StudentDAO.java
-│       │   ├── model/
-│       │   │   ├── AttendanceRecord.java
-│       │   │   └── Student.java
-│       │   ├── servlets/
-│       │   │   ├── ApiRootServlet.java
-│       │   │   ├── AttendanceServlet.java
-│       │   │   ├── StudentServlet.java
-│       │   │   └── ViewAttendanceServlet.java
-│       │   └── util/
-│       │       └── DBUtil.java
-│       └── webapp/
-│           ├── WEB-INF/web.xml
-│           ├── css/styles.css
-│           ├── js/app.js
-│           ├── favicon.png
-│           ├── index.html
-│           └── landing.html
-└── README.md
+â”œâ”€â”€ pom.xml
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ run_system.ps1
+â”œâ”€â”€ scripts/
+â”‚   â””â”€â”€ init_db.sql
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ main/
+â”‚       â”œâ”€â”€ java/com/ams/
+â”‚       â”‚   â”œâ”€â”€ dao/
+â”‚       â”‚   â”‚   â”œâ”€â”€ AttendanceDAO.java
+â”‚       â”‚   â”‚   â””â”€â”€ StudentDAO.java
+â”‚       â”‚   â”œâ”€â”€ model/
+â”‚       â”‚   â”‚   â”œâ”€â”€ AttendanceRecord.java
+â”‚       â”‚   â”‚   â””â”€â”€ Student.java
+â”‚       â”‚   â”œâ”€â”€ servlets/
+â”‚       â”‚   â”‚   â”œâ”€â”€ ApiRootServlet.java
+â”‚       â”‚   â”‚   â”œâ”€â”€ AttendanceServlet.java
+â”‚       â”‚   â”‚   â”œâ”€â”€ StudentServlet.java
+â”‚       â”‚   â”‚   â””â”€â”€ ViewAttendanceServlet.java
+â”‚       â”‚   â””â”€â”€ util/
+â”‚       â”‚       â””â”€â”€ DBUtil.java
+â”‚       â””â”€â”€ webapp/
+â”‚           â”œâ”€â”€ WEB-INF/web.xml
+â”‚           â”œâ”€â”€ css/styles.css
+â”‚           â”œâ”€â”€ js/app.js
+â”‚           â”œâ”€â”€ favicon.png
+â”‚           â”œâ”€â”€ index.html
+â”‚           â””â”€â”€ landing.html
+â””â”€â”€ README.md
 ```
 
 ### Module responsibilities
@@ -728,11 +730,11 @@ The frontend and backend communicate over HTTP. Servlets do not contain direct S
 
 ### Data flow
 
-Student list: browser → `StudentServlet` → `StudentDAO` → MySQL → JSON → AngularJS.
+Student list: browser â†’ `StudentServlet` â†’ `StudentDAO` â†’ MySQL â†’ JSON â†’ AngularJS.
 
-Attendance submission: browser JSON → `AttendanceServlet` → `AttendanceDAO` → delete/insert transaction → MySQL → success JSON.
+Attendance submission: browser JSON â†’ `AttendanceServlet` â†’ `AttendanceDAO` â†’ delete/insert transaction â†’ MySQL â†’ success JSON.
 
-Attendance view: browser query parameter → `ViewAttendanceServlet` → `AttendanceDAO` → joined MySQL result → JSON → AngularJS table.
+Attendance view: browser query parameter â†’ `ViewAttendanceServlet` â†’ `AttendanceDAO` â†’ joined MySQL result â†’ JSON â†’ AngularJS table.
 
 ### API interaction
 
@@ -941,9 +943,9 @@ The available repository evidence does not map every source file to an individua
 
 ### Repository contributors
 
-- **Grish Narayanan** — Supplied project contributor name.
-- **Godfrey T R** — Supplied project contributor name and confirmed in verified Git author metadata.
-- **TheOrionGD / OrionGD** — GitHub identity and commit author for repository organization and project renaming.
+- **Grish Narayanan** â€” Supplied project contributor name.
+- **Godfrey T R** â€” Supplied project contributor name and confirmed in verified Git author metadata.
+- **TheOrionGD / OrionGD** â€” GitHub identity and commit author for repository organization and project renaming.
 
 ---
 
@@ -966,10 +968,10 @@ See the [LICENSE](LICENSE) file for complete licensing terms.
 
 ### Assets and references
 
-- [src/main/webapp/favicon.png](src/main/webapp/favicon.png) — the repository's only verified image asset.
-- [LICENSE](LICENSE) — MIT license terms.
-- [pom.xml](pom.xml) — dependency and build declarations.
-- [scripts/init_db.sql](scripts/init_db.sql) — schema and seed data.
+- [src/main/webapp/favicon.png](src/main/webapp/favicon.png) â€” the repository's only verified image asset.
+- [LICENSE](LICENSE) â€” MIT license terms.
+- [pom.xml](pom.xml) â€” dependency and build declarations.
+- [scripts/init_db.sql](scripts/init_db.sql) â€” schema and seed data.
 
 ### Final note
 
@@ -996,9 +998,46 @@ Timatendx Workforce is a complete, source-level academic attendance prototype. I
 ---
 
 <p align="center">
-  <sub>Powered by Java 21, Maven, Java Servlets, MySQL, AngularJS, and CSS · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Java 21, Maven, Java Servlets, MySQL, AngularJS, and CSS Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line · Timatendx Workforce</sub>
+  <sub>Part of TheOrionGD Product Line Â· Timatendx Workforce</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-6 |
+| **Course Code** | `CSB1321 / CSB1331` |
+| **Course Name** | Web Technology & Web Technology Laboratory |
+| **Credits** | 3 + 1 |
+| **Result / Status** | B+ / A+ (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-6 |
+| Course Code | CSB1321 |
+| Course Name | Web Technology |
+| Project Directory | Timatendx |
+
+### Academic Context
+
+Timatendx implements **Web Technology (`CSB1321`)** using a classic three-tier Java web architecture: an AngularJS 1.8.2 + HTML/CSS frontend, Java Servlet HTTP endpoints (`/students`, `/attendance`, `/view-attendance`), and JDBC DAO classes (`AttendanceDAO`) backed by MySQL `attendance_db` packaged as a Maven WAR.
+
+### Concepts Applied
+
+- Three-Tier Web Architecture (AngularJS presentation layer, Java Servlet controller layer, JDBC DAO data layer)
+- HTTP & JSON Request/Response Handling (REST-style servlet endpoints for roster retrieval and batch attendance submission)
+- Transactional Database Persistence (JDBC auto-commit disabled in `AttendanceDAO` for atomic date-scoped batch replacement)

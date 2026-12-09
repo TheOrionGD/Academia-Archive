@@ -9,6 +9,8 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
   <img src="logo.png" alt="Texnlporx project logo" width="100%" />
 </p>
@@ -206,7 +208,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 ## 5. Key Features
 
-### Feature 01 — Modular text-analysis pipeline
+### Feature 01 â€” Modular text-analysis pipeline
 
 **Purpose:** Run a set of common text-analysis steps through one local Python interface.
 
@@ -224,7 +226,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 **Implementation status:** Implemented in source; not runtime-verified for this README.
 
-### Feature 02 — File loading and analysis
+### Feature 02 â€” File loading and analysis
 
 **Purpose:** Analyze text held in common local file formats.
 
@@ -242,7 +244,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 **Implementation status:** Implemented in source; extraction across real-world files is not verified here.
 
-### Feature 03 — Linguistic processing and entity extraction
+### Feature 03 â€” Linguistic processing and entity extraction
 
 **Purpose:** Expose basic word-level, sentence-level, and named-entity observations.
 
@@ -260,7 +262,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 **Implementation status:** Implemented with fallback paths; behavior and NLP quality are not runtime-verified here.
 
-### Feature 04 — Sentiment, keywords, topics, and summary
+### Feature 04 â€” Sentiment, keywords, topics, and summary
 
 **Purpose:** Summarize selected tone and content signals from the input.
 
@@ -278,7 +280,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 **Implementation status:** Implemented in source with dependency-dependent alternatives; not quality- or runtime-verified here.
 
-### Feature 05 — Readability and descriptive statistics
+### Feature 05 â€” Readability and descriptive statistics
 
 **Purpose:** Provide simple readability estimates and counts for the analyzed text.
 
@@ -296,7 +298,7 @@ Texnlporx is a course project and has no documented accuracy benchmarks or produ
 
 **Implementation status:** Implemented in source; scores are estimates and were not runtime-verified here.
 
-### Feature 06 — Configuration and in-memory caching
+### Feature 06 â€” Configuration and in-memory caching
 
 **Purpose:** Let callers adjust supported analysis settings and reuse recent results.
 
@@ -698,11 +700,11 @@ result = NLPPipeline(config).run("A text passage to analyze.")
 
 ### Common usage scenarios
 
-**Scenario 1 — Analyze a passage from a Python script**
+**Scenario 1 â€” Analyze a passage from a Python script**
 
 Call `analyze_text`, inspect fields such as `result.sentiment`, `result.entities`, and `result.summary`, and optionally serialize with `result.to_dict()`.
 
-**Scenario 2 — Inspect a column of reviews**
+**Scenario 2 â€” Inspect a column of reviews**
 
 Call `analyze_file(path, text_column="review")` on a CSV containing a `review` column. The loader joins non-empty values from that column before pipeline analysis.
 
@@ -1090,9 +1092,46 @@ Texnlporx is an educational local text-analysis project with a modular Python pi
 ---
 
 <p align="center">
-  <sub>Powered by Python · NLTK · TextBlob · scikit-learn · Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
+  <sub>Powered by Python Â· NLTK Â· TextBlob Â· scikit-learn Â· Developed and maintained by <a href="https://github.com/TheOrionGD">TheOrionGD</a></sub>
 </p>
 
 <p align="center">
-  <sub>Semester-end course project · Texnlporx</sub>
+  <sub>Semester-end course project Â· Texnlporx</sub>
 </p>
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-2 |
+| **Course Code** | `CGB1121` |
+| **Course Name** | Python Programming |
+| **Credits** | 4 |
+| **Result / Status** | A (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-2 |
+| Course Code | CGB1121 |
+| Course Name | Python Programming |
+| Project Directory | Texnlporx |
+
+### Academic Context
+
+Texnlporx applies **Python Programming (`CGB1121`)** through a modular Python package (`text_insight`) using dataclasses (`AnalysisResult`, `NLPConfig`), file-loading abstractions (`FileLoader` for TXT, CSV, JSON, PDF), an ordered `NLPPipeline`, and a CLI entry point (`main.py`).
+
+### Concepts Applied
+
+- Modular Python Package Design (`text_insight` library with configurable `NLPConfig` and `AnalysisResult` dataclasses)
+- File I/O and Format Handling (`FileLoader` supporting TXT, CSV, JSON, and PDF inputs)
+- Sequential Processing Pipelines (ordered classical NLP processors for tokenization, sentiment, keywords, and readability)

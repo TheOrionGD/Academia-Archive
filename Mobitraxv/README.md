@@ -1,7 +1,7 @@
 <table align="center" width="100%">
   <tr>
     <td align="center" style="border: 2px solid #C9A227; padding: 28px; background-color: #414A4C;">
-      <h1 align="center"><strong>Mobitraxv — Mobile Tracking System</strong></h1>
+      <h1 align="center"><strong>Mobitraxv â€” Mobile Tracking System</strong></h1>
       <p align="center">
         <em>A Java desktop application for IP metadata lookup and opt-in browser geolocation.</em>
       </p>
@@ -9,8 +9,10 @@
   </tr>
 </table>
 
+---
+
 <p align="center">
-  <img src="assets/documentation/project-banner.svg" alt="GODFREY — Mobile Tracking System Project Banner" width="100%" />
+  <img src="assets/documentation/project-banner.svg" alt="GODFREY â€” Mobile Tracking System Project Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -27,7 +29,7 @@
 
 ## 1. Project Title and Tagline
 
-### GODFREY — Mobile Tracking System
+### GODFREY â€” Mobile Tracking System
 
 GODFREY is a Java desktop semester project that combines public IP metadata lookup with an opt-in OpenStreetMap experience. It presents information in a custom Swing interface instead of acting as a hidden tracking system.
 
@@ -37,7 +39,7 @@ The project addresses a practical learning problem: users need to understand wha
 
 | Project information | Details |
 |---|---|
-| Project name | GODFREY — Mobile Tracking System |
+| Project name | GODFREY â€” Mobile Tracking System |
 | Project category | Java desktop application |
 | Primary domain | Network information and geolocation demonstration |
 | Development status | Implemented semester project |
@@ -93,7 +95,7 @@ The repository is a desktop application rather than a web application, mobile ap
 - Main interface: Custom dark Java Swing cards and tables using gold, silver, and charcoal colors.
 - Navigation: Welcome screen, four-step onboarding, main dashboard, IP tools, map, results, and history panels.
 - Primary workflow: Validate an address, retrieve metadata, display a table, then optionally export or copy results.
-- Responsive behavior: Swing window resizing is supported with a 960 × 650 minimum or a 1280 × 850 screen-limited maximum.
+- Responsive behavior: Swing window resizing is supported with a 960 Ã— 650 minimum or a 1280 Ã— 850 screen-limited maximum.
 - Design characteristics: Serif headings, monospaced IP values, dark panels, bordered cards, and gold/silver actions.
 
 ---
@@ -199,7 +201,7 @@ Geolocation estimates are approximate and can be inaccurate. Public lookup avail
 
 ## 5. Key Features
 
-### Feature 01 — IPv4 and IPv6 Metadata Lookup
+### Feature 01 â€” IPv4 and IPv6 Metadata Lookup
 
 **Purpose:** Retrieve public network metadata for a supplied address.
 
@@ -219,7 +221,7 @@ Geolocation estimates are approximate and can be inaccurate. Public lookup avail
 
 **Implementation status:** Implemented and verified by source review.
 
-### Feature 02 — Local Network Interface Detection
+### Feature 02 â€” Local Network Interface Detection
 
 **Purpose:** Identify active local IP addresses on this computer.
 
@@ -239,7 +241,7 @@ Geolocation estimates are approximate and can be inaccurate. Public lookup avail
 
 **Implementation status:** Implemented and verified by source review.
 
-### Feature 03 — Opt-in Live Location Map
+### Feature 03 â€” Opt-in Live Location Map
 
 **Purpose:** Demonstrate browser geolocation and manual point selection.
 
@@ -248,7 +250,7 @@ Geolocation estimates are approximate and can be inaccurate. Public lookup avail
 **How it works:**
 
 1. Open the map in the default browser.
-2. Select a map point or press “Locate me.”
+2. Select a map point or press â€œLocate me.â€
 3. Grant or deny browser permission.
 4. Send the selected data to the desktop loopback endpoint.
 5. Display the coordinates in Swing.
@@ -530,18 +532,18 @@ Core desktop and location workflows are implemented. Automated tests, a formal b
 
 ```text
 Mobitraxv/
-├── assets/
-│   ├── documentation/
-│   │   ├── project-banner.svg
-│   │   └── architecture.svg
-│   ├── 2303811710421047.ppt
-│   └── Old_Report.pdf
-├── src/
-│   ├── MobileTrackingSystem.java
-│   └── bin/
-├── .env.example
-├── .gitignore
-└── LICENSE
+â”œâ”€â”€ assets/
+â”‚   â”œâ”€â”€ documentation/
+â”‚   â”‚   â”œâ”€â”€ project-banner.svg
+â”‚   â”‚   â””â”€â”€ architecture.svg
+â”‚   â”œâ”€â”€ 2303811710421047.ppt
+â”‚   â””â”€â”€ Old_Report.pdf
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ MobileTrackingSystem.java
+â”‚   â””â”€â”€ bin/
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ .gitignore
+â””â”€â”€ LICENSE
 ```
 
 ### Module responsibilities
@@ -769,7 +771,7 @@ The project demonstrates compilation, desktop packaging considerations, third-pa
 
 ### Project contribution
 
-This repository represents the author’s Java desktop implementation of IP metadata lookup and opt-in map-based location sharing for semester coursework.
+This repository represents the authorâ€™s Java desktop implementation of IP metadata lookup and opt-in map-based location sharing for semester coursework.
 
 ### Repository contributors
 
@@ -804,3 +806,40 @@ This project is licensed under the [MIT License](LICENSE).
 ### Final note
 
 This project demonstrates IP metadata and explicit, opt-in geolocation in a desktop application. It should not be described or used as covert mobile-device tracking.
+
+---
+
+## Academic Course Context
+
+This project was built for the following academic course/milestone:
+
+| Field | Details |
+|---|---|
+| **Semester** | SEM-3 |
+| **Course Code** | `CGB1201` |
+| **Course Name** | Java Programming |
+| **Credits** | 4 |
+| **Result / Status** | B+ (Pass) |
+
+---
+
+## 19. Academic Course Mapping
+
+This project was developed as part of the academic coursework undertaken during the Bachelor of Engineering in Computer Science and Engineering.
+
+| Academic Detail | Information |
+|---|---|
+| Semester | SEM-3 |
+| Course Code | CGB1201 |
+| Course Name | Java Programming |
+| Project Directory | Mobitraxv |
+
+### Academic Context
+
+Mobitraxv demonstrates core **Java Programming (`CGB1201`)** principlesâ€”including object-oriented GUI construction with Java Swing, asynchronous network I/O, local interface enumeration via `java.net.NetworkInterface`, and an embedded loopback HTTP serverâ€”within a self-contained desktop application.
+
+### Concepts Applied
+
+- Java Swing GUI Architecture (`CardLayout` navigation, custom dark-themed panels, and event handling)
+- Java Networking APIs (asynchronous HTTPS requests to `ipwho.is` and `NetworkInterface` enumeration)
+- Embedded HTTP Loopback Server (serving an opt-in Leaflet/OpenStreetMap geolocation page on `127.0.0.1`)
