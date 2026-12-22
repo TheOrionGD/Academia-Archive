@@ -1,7 +1,7 @@
 <table align="center" width="100%">
   <tr>
     <td align="center" style="border: 2px solid #C9A227; padding: 28px; background-color: #414A4C;">
-      <h1 align="center"><strong>UNIMESHZK</strong></h1>
+      <h1 align="center"><strong>Unimeshzk</strong></h1>
       <p align="center">
         <em>Privacy-preserving peer proximity and safety assistance across mobile and web</em>
       </p>
@@ -12,7 +12,7 @@
 ---
 
 <p align="center">
-  <img src="Unimeshzk/assets/logo_converted.png" alt="UNIMESHZK â€” Project Banner" width="100%" />
+  <img src="Unimeshzk/assets/logo_converted.png" alt="Unimeshzk â€” Project Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -49,9 +49,9 @@
 
 ## 1. Project Title and Tagline
 
-### UNIMESHZK
+### Unimeshzk
 
-**UNIMESHZK** is a cross-platform software system designed to help people discover and assist nearby peers while limiting disclosure of personal and location data. The repository combines a React Native client, a TypeScript/Fastify backend, real-time signaling, cryptographic identity, and a Vite-powered public landing page.
+**Unimeshzk** is a cross-platform software system designed to help people discover and assist nearby peers while limiting disclosure of personal and location data. The repository combines a React Native client, a TypeScript/Fastify backend, real-time signaling, cryptographic identity, and a Vite-powered public landing page.
 
 The implementation is focused on mutual aid, emergency coordination, timed safety journeys, hazard reporting, and privacy-preserving proximity matching. It includes mobile, Android, iOS, web, and backend components, with supporting technical and product documentation.
 
@@ -59,7 +59,7 @@ The implementation is focused on mutual aid, emergency coordination, timed safet
 
 | Project information | Details |
 |---|---|
-| Project name | UNIMESHZK |
+| Project name | Unimeshzk |
 | Project category | Mobile safety and mutual-assistance platform |
 | Primary domain | Proximity networking, personal safety, real-time assistance |
 | Development status | Active development |
@@ -70,7 +70,7 @@ The implementation is focused on mutual aid, emergency coordination, timed safet
 
 ### Project identity
 
-UNIMESHZK differs from a conventional social-networking or emergency application by combining a hardware-oriented device identity model, short-lived trust capsules, BCH-based spatial matching concepts, real-time peer communication, and a safety-specific mobile workflow.
+Unimeshzk differs from a conventional social-networking or emergency application by combining a hardware-oriented device identity model, short-lived trust capsules, BCH-based spatial matching concepts, real-time peer communication, and a safety-specific mobile workflow.
 
 The project is intended for people who need timely local assistance and for nearby responders who can provide that assistance. It also provides safety tools such as emergency contacts, fake-call support, timed guards, offline emergency actions, hazard reporting, and government emergency-number reference.
 
@@ -89,16 +89,16 @@ The repository represents a complete multi-component implementation: a mobile ap
 
 ### Primary application preview
 
-![UNIMESHZK logo](Unimeshzk/assets/logo_converted.png)
+![Unimeshzk logo](Unimeshzk/assets/logo_converted.png)
 
-*Figure 1: The verified UNIMESHZK application logo stored in the mobile assets directory.*
+*Figure 1: The verified Unimeshzk application logo stored in the mobile assets directory.*
 
 ### Additional visual references
 
 | Preview | Description |
 |---|---|
-| ![UNIMESHZK logo](Unimeshzk/assets/logo.png) | Original project logo asset |
-| ![UNIMESHZK bootsplash](Unimeshzk/assets/bootsplash/logo@3x.png) | Android bootsplash/logo asset |
+| ![Unimeshzk logo](Unimeshzk/assets/logo.png) | Original project logo asset |
+| ![Unimeshzk bootsplash](Unimeshzk/assets/bootsplash/logo@3x.png) | Android bootsplash/logo asset |
 
 ### Architecture preview
 
@@ -130,7 +130,7 @@ flowchart LR
 
 ### Project overview
 
-UNIMESHZK is a monorepo containing a mobile application, backend service, landing website, technical specifications, database documentation, test suites, and deployment assets. It is not limited to a simple location-sharing app: it includes temporary authorization, real-time communication, privacy-oriented proximity encoding, guardian alerts, and post-interaction outcomes.
+Unimeshzk is a monorepo containing a mobile application, backend service, landing website, technical specifications, database documentation, test suites, and deployment assets. It is not limited to a simple location-sharing app: it includes temporary authorization, real-time communication, privacy-oriented proximity encoding, guardian alerts, and post-interaction outcomes.
 
 ### Problem statement
 
@@ -176,7 +176,7 @@ Traditional emergency and peer-assistance flows often require exposing permanent
 
 ### Project approach
 
-UNIMESHZK uses hardware-bound and device-derived identity concepts, limited-lived signed capsules, blur-prone proximity data, behavioral risk checks, and auditable episode events. The mobile client provides an explicit consent and feedback lifecycle rather than relying only on continuous tracking.
+Unimeshzk uses hardware-bound and device-derived identity concepts, limited-lived signed capsules, blur-prone proximity data, behavioral risk checks, and auditable episode events. The mobile client provides an explicit consent and feedback lifecycle rather than relying only on continuous tracking.
 
 ### Expected benefits
 
@@ -346,7 +346,7 @@ Device and episode records are created by the mobile workflow, connected through
 
 ### Technology overview
 
-UNIMESHZK is implemented primarily in TypeScript, with a React Native mobile client, Fastify backend, MongoDB persistence, real-time networking, native Android/iOS projects, and a Vite React landing page.
+Unimeshzk is implemented primarily in TypeScript, with a React Native mobile client, Fastify backend, MongoDB persistence, real-time networking, native Android/iOS projects, and a Vite React landing page.
 
 ### Programming languages
 
@@ -972,7 +972,7 @@ See the [LICENSE](LICENSE) file for complete licensing terms.
 
 ### Final note
 
-UNIMESHZK is an active implementation of a proximity, mutual-assistance, and personal-safety platform. Its source, documentation, and tests provide a substantial foundation, but privacy, safety, and security claims require independent review and real-world verification.
+Unimeshzk is an active implementation of a proximity, mutual-assistance, and personal-safety platform. Its source, documentation, and tests provide a substantial foundation, but privacy, safety, and security claims require independent review and real-world verification.
 
 ---
 
@@ -981,7 +981,7 @@ UNIMESHZK is an active implementation of a proximity, mutual-assistance, and per
 </p>
 
 <p align="center">
-  <sub>Part of TheOrionGD Product Line Â· UNIMESHZK</sub>
+  <sub>Part of TheOrionGD Product Line Â· Unimeshzk</sub>
 </p>
 
 ---
