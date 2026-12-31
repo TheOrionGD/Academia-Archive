@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://walmerklx.local/schemas/agent-tool-registry.schema.json",
+  "title": "Walmerklx Agent and Tool Registry Schema",
+  "description": "Formal governance schema for registered autonomous agents, their autonomy profiles, and approved tools with risk tiers and network/approval constraints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "trust_domain", "agents", "tools"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer version of the registry document."
+    },
+    "trust_domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9.-]+$",
+      "minLength": 3,
+      "description": "SPIFFE trust domain governing workload identities in this registry."
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AgentEntry"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ToolEntry"
+      }
+    }
+  },
+  "$defs": {
+    "RiskTier": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "AutonomyLevel": {
+      "type": "string",
+      "enum": ["ADVISORY", "ASSISTED", "SUPERVISED", "BOUNDED_AUTONOMOUS"]
+    },
+    "ReviewStatus": {
+      "type": "string",
+      "enum": ["DRAFT", "PENDING_REVIEW", "APPROVED", "SUSPENDED", "RETIRED"]
+    },
+    "AgentEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "display_name",
+        "owner",
+        "spiffe_id",
+        "autonomy_level",
+        "risk_tier",
+        "review_status",
+        "allowed_tools",
+        "allowed_scopes",
+        "max_steps_per_task",
+        "requires_human_approval_for"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Owning team or maintainer handle responsible for incidents and reviews."
+        },
+        "spiffe_id": {
+          "type": "string",
+          "pattern": "^spiffe://[a-z0-9.-]+/agent/[a-z0-9._-]+$"
+        },
+        "autonomy_level": {
+          "$ref": "#/$defs/AutonomyLevel"
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "allowed_tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+          }
+        },
+        "allowed_scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.:-]{1,63}$",
+            "not": {
+              "const": "*"
+            }
+          }
+        },
+        "max_steps_per_task": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "max_cost_usd_per_task": {
+          "type": "number",
+          "minimum": 0
+        },
+        "requires_human_approval_for": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "model_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_models", "allow_mock_fallback"],
+          "properties": {
+            "allowed_models": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "allow_mock_fallback": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "ToolEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool_id",
+        "version",
+        "description",
+        "owner",
+        "risk_tier",
+        "side_effect_level",
+        "requires_human_approval",
+        "egress_allowlist",
+        "input_schema"
+      ],
+      "properties": {
+        "tool_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 2
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier"
+        },
+        "side_effect_level": {
+          "type": "string",
+          "enum": ["READ_ONLY", "INTERNAL_WRITE", "EXTERNAL_WRITE", "DESTRUCTIVE"]
+        },
+        "requires_human_approval": {
+          "type": "boolean"
+        },
+        "required_scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.:-]{1,63}$"
+          }
+        },
+        "egress_allowlist": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "const": "*"
+            }
+          },
+          "description": "Explicit host/domain allowlist for outbound calls. Wildcard '*' is prohibited."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "input_schema": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "additionalProperties": {
+              "const": false
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "risk_tier": { "enum": ["HIGH", "CRITICAL"] }
+            }
+          },
+          "then": {
+            "properties": {
+              "requires_human_approval": { "const": true }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

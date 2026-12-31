@@ -1,0 +1,392 @@
+name: Release & SLSA v1.1 Build Level 3
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ghcr.io/theoriongd/walmerklx
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Pre-release gate: tests, secret scan, vulnerability & license policy
+  # ---------------------------------------------------------------------------
+  pre-release-gate:
+    name: pre-release-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      source_date_epoch: ${{ steps.meta.outputs.epoch }}
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Resolve reproducible build metadata
+        id: meta
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version || github.ref_name }}
+        run: |
+          EPOCH="$(git log -1 --format=%ct)"
+          echo "version=${INPUT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "epoch=${EPOCH}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify lockfile tests and license policy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-services.lock pytest==9.0.2 pytest-asyncio==1.0.0
+          python -m pytest walmerklx_platform/tests/test_production_architecture.py walmerklx_platform/tests/test_supply_chain.py -v
+          python scripts/supply_chain/check_licenses.py --policy security/license-policy.json --npm-lock walmerklx-console/package-lock.json
+
+  # ---------------------------------------------------------------------------
+  # 2. Reproducible, scanned, signed, SBOM-attested container images (10 services)
+  # ---------------------------------------------------------------------------
+  build-sign-containers:
+    name: container-${{ matrix.service }}
+    needs: pre-release-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: true
+      matrix:
+        service:
+          - walmerklx-gateway
+          - walmerklx-identity
+          - walmerklx-policy
+          - walmerklx-agent-orchestrator
+          - walmerklx-tool-gateway
+          - walmerklx-model-gateway
+          - walmerklx-audit
+          - walmerklx-telemetry
+          - walmerklx-admin-api
+          - walmerklx-console
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Sigstore Cosign & Syft
+        uses: sigstore/cosign-installer@v3.8.1
+
+      - name: Install Syft SBOM generator
+        uses: anchore/sbom-action/download-syft@v0
+
+      - name: Build local image for pre-push vulnerability scan
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.service }}/Dockerfile
+          load: true
+          tags: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ needs.pre-release-gate.outputs.version }}
+          build-args: |
+            SOURCE_DATE_EPOCH=${{ needs.pre-release-gate.outputs.source_date_epoch }}
+            VERSION=${{ needs.pre-release-gate.outputs.version }}
+            VCS_REF=${{ github.sha }}
+
+      - name: Scan container image with Trivy (CRITICAL/HIGH gate)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ needs.pre-release-gate.outputs.version }}
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: false
+          trivyignores: ".trivyignore.yaml"
+          format: "json"
+          output: "trivy-${{ matrix.service }}.json"
+          exit-code: "0"
+
+      - name: Enforce security/exceptions.yaml before push
+        run: |
+          python3 scripts/supply_chain/check_exceptions.py \
+            --exceptions security/exceptions.yaml \
+            --reports "trivy-${{ matrix.service }}.json"
+
+      - name: Push verified image by immutable digest
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.service }}/Dockerfile
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ needs.pre-release-gate.outputs.version }}
+          build-args: |
+            SOURCE_DATE_EPOCH=${{ needs.pre-release-gate.outputs.source_date_epoch }}
+            VERSION=${{ needs.pre-release-gate.outputs.version }}
+            VCS_REF=${{ github.sha }}
+
+      - name: Generate SPDX & CycloneDX SBOMs for image digest
+        run: |
+          DIGEST_REF="${{ env.IMAGE_PREFIX }}/${{ matrix.service }}@${{ steps.push.outputs.digest }}"
+          syft "${DIGEST_REF}" -o "spdx-json=sbom-${{ matrix.service }}.spdx.json"
+          syft "${DIGEST_REF}" -o "cyclonedx-json=sbom-${{ matrix.service }}.cdx.json"
+
+      - name: Sign container image digest with Sigstore Cosign (keyless OIDC)
+        env:
+          COSIGN_YES: "true"
+        run: |
+          DIGEST_REF="${{ env.IMAGE_PREFIX }}/${{ matrix.service }}@${{ steps.push.outputs.digest }}"
+          cosign sign "${DIGEST_REF}"
+
+      - name: Attach SBOM attestation to container image digest
+        env:
+          COSIGN_YES: "true"
+        run: |
+          DIGEST_REF="${{ env.IMAGE_PREFIX }}/${{ matrix.service }}@${{ steps.push.outputs.digest }}"
+          cosign attest --predicate "sbom-${{ matrix.service }}.spdx.json" --type spdxjson "${DIGEST_REF}"
+          cosign attest --predicate "sbom-${{ matrix.service }}.cdx.json" --type cyclonedx "${DIGEST_REF}"
+
+      - name: Generate SLSA v1.1 Build Provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: Record signed image digest
+        run: |
+          echo "${{ env.IMAGE_PREFIX }}/${{ matrix.service }}@${{ steps.push.outputs.digest }}" > "digest-${{ matrix.service }}.txt"
+
+      - name: Upload container SBOMs, scan report, and digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-evidence-${{ matrix.service }}
+          retention-days: 90
+          path: |
+            sbom-${{ matrix.service }}.spdx.json
+            sbom-${{ matrix.service }}.cdx.json
+            trivy-${{ matrix.service }}.json
+            digest-${{ matrix.service }}.txt
+
+  # ---------------------------------------------------------------------------
+  # 3. Signed Electron Windows installers + SBOM + Sigstore signature + SLSA v1.1
+  # ---------------------------------------------------------------------------
+  build-sign-electron:
+    name: build-sign-electron-windows
+    needs: pre-release-gate
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.pre-release-gate.outputs.source_date_epoch }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      # Configure either WIN_CSC_LINK + WIN_CSC_KEY_PASSWORD OR Azure Trusted Signing in repo secrets
+      WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: walmerklx-console/package-lock.json
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies deterministically
+        working-directory: walmerklx-console
+        run: npm ci --ignore-scripts
+
+      - name: Enforce Authenticode signing secrets on release builds
+        shell: pwsh
+        run: |
+          if (-not $env:WIN_CSC_LINK) {
+            Write-Error "WIN_CSC_LINK secret is required to produce signed Electron release installers."
+            exit 1
+          }
+
+      - name: Build and code-sign Windows Electron installers
+        working-directory: walmerklx-console
+        run: |
+          npm run build
+          npx electron-builder --win nsis portable zip -c.forceCodeSigning=true
+
+      - name: Verify Authenticode signatures on built executables
+        shell: pwsh
+        run: |
+          $exes = Get-ChildItem -Path walmerklx-console/release -Filter "*.exe"
+          if (-not $exes) { throw "No installer executables produced." }
+          foreach ($exe in $exes) {
+            $sig = Get-AuthenticodeSignature $exe.FullName
+            if ($sig.Status -ne "Valid") {
+              throw "Authenticode signature invalid for $($exe.Name): $($sig.Status)"
+            }
+            Write-Host "Verified Authenticode signature: $($exe.Name)"
+          }
+
+      - name: Generate SHA256SUMS for installer artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+          Copy-Item walmerklx-console/release/*.exe, walmerklx-console/release/*.zip dist-release/
+          $lines = Get-ChildItem dist-release -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          }
+          $lines | Set-Content -Path dist-release/SHA256SUMS -Encoding ascii
+
+      - name: Install Cosign and generate blob signature bundles
+        uses: sigstore/cosign-installer@v3.8.1
+
+      - name: Sign installer artifacts with Sigstore Cosign
+        shell: bash
+        env:
+          COSIGN_YES: "true"
+        run: |
+          for f in dist-release/*.exe dist-release/*.zip; do
+            cosign sign-blob --bundle "${f}.sigstore.json" "${f}"
+          done
+
+      - name: Generate Electron app SBOMs (SPDX + CycloneDX)
+        uses: anchore/sbom-action/download-syft@v0
+
+      - name: Create source/lockfile SBOM for Electron console
+        shell: bash
+        run: |
+          syft dir:walmerklx-console -o spdx-json=dist-release/walmerklx-console.spdx.json
+          syft dir:walmerklx-console -o cyclonedx-json=dist-release/walmerklx-console.cdx.json
+
+      - name: Attest SLSA v1.1 Build Provenance for Electron installers
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist-release/*.exe
+            dist-release/*.zip
+            dist-release/SHA256SUMS
+
+      - name: Upload Electron installers, signatures, checksums, and SBOMs
+        uses: actions/upload-artifact@v4
+        with:
+          name: electron-release-bundle
+          retention-days: 90
+          path: dist-release/
+
+  # ---------------------------------------------------------------------------
+  # 4. Final Release Verification & Publication
+  # ---------------------------------------------------------------------------
+  verify-and-publish-release:
+    name: verify-and-publish-release
+    needs: [pre-release-gate, build-sign-containers, build-sign-electron]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download Electron release bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: electron-release-bundle
+          path: release-bundle
+
+      - name: Download all container evidence artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: container-evidence-*
+          merge-multiple: true
+          path: release-bundle/containers
+
+      - name: Install Sigstore Cosign
+        uses: sigstore/cosign-installer@v3.8.1
+
+      - name: Verify SHA256SUMS, SBOMs, and Sigstore blob signatures
+        env:
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          (cd release-bundle && sha256sum -c SHA256SUMS)
+          for f in release-bundle/*.exe release-bundle/*.zip; do
+            cosign verify-blob --bundle "${f}.sigstore.json" \
+              --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+              --certificate-identity-regexp "^https://github.com/${REPO_NAME}/" \
+              "${f}"
+          done
+
+      - name: Verify all container image signatures and SBOM attestations
+        env:
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          for digest_file in release-bundle/containers/digest-*.txt; do
+            DIGEST_REF="$(tr -d '[:space:]' < "${digest_file}")"
+            cosign verify "${DIGEST_REF}" \
+              --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+              --certificate-identity-regexp "^https://github.com/${REPO_NAME}/"
+            cosign verify-attestation --type spdxjson "${DIGEST_REF}" \
+              --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+              --certificate-identity-regexp "^https://github.com/${REPO_NAME}/"
+          done
+
+      - name: Consolidate signed container digests
+        run: |
+          cat release-bundle/containers/digest-*.txt | sort > release-bundle/CONTAINER_DIGESTS.txt
+          cp release-bundle/containers/sbom-*.json release-bundle/
+
+      - name: Publish verified GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.pre-release-gate.outputs.version }}
+        run: |
+          gh release create "${VERSION}" \
+            release-bundle/*.exe \
+            release-bundle/*.zip \
+            release-bundle/*.sigstore.json \
+            release-bundle/*.spdx.json \
+            release-bundle/*.cdx.json \
+            release-bundle/SHA256SUMS \
+            release-bundle/CONTAINER_DIGESTS.txt \
+            --title "Walmerklx ${VERSION}" \
+            --generate-notes \
+            --verify-tag

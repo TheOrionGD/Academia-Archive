@@ -1,25 +1,29 @@
-project-includes = ["walmerklx_system"]
-python-interpreter-path = "walmerklx_system/ADK_Playground/.venv/Scripts/python.exe"
+project-includes = [
+    "walmerklx_platform",
+    "walmerklx-gateway",
+    "walmerklx-identity",
+    "walmerklx-policy",
+    "walmerklx-agent-orchestrator",
+    "walmerklx-tool-gateway",
+    "walmerklx-model-gateway",
+    "walmerklx-audit",
+    "walmerklx-telemetry",
+    "walmerklx-admin-api",
+]
+python-interpreter-path = "walmerklx-agent-orchestrator/.venv/Scripts/python.exe"
 search-path = [
     ".",
-    "walmerklx_system",
-    "walmerklx_system/ADK_Playground",
-    "walmerklx_system/ADK_Playground/agents",
-    "walmerklx_system/ADK_Playground/agents/common",
-    "walmerklx_system/ADK_Playground/agents/cyber_defense_agent",
-    "walmerklx_system/ADK_Playground/agents/devsecops_agent",
-    "walmerklx_system/ADK_Playground/agents/ecommerce_agent",
-    "walmerklx_system/ADK_Playground/agents/finance_agent",
-    "walmerklx_system/ADK_Playground/agents/legal_agent",
-    "walmerklx_system/ADK_Playground/agents/medical_agent",
-    "walmerklx_system/ADK_Playground/agents/smart_city_agent",
-    "walmerklx_system/ADK_Playground/agents/trifecta_agent",
-    "walmerklx_system/Mesh",
-    "walmerklx_system/Mesh/src",
-    "walmerklx_system/AGENT",
-    "walmerklx_system/attacks",
-    "walmerklx_system/scripts",
-    "walmerklx_system/walmerklx_client",
+    "walmerklx_platform",
+    "walmerklx-gateway",
+    "walmerklx-identity",
+    "walmerklx-policy",
+    "walmerklx-agent-orchestrator",
+    "walmerklx-agent-orchestrator/agents",
+    "walmerklx-agent-orchestrator/agents/common",
+    "walmerklx-tool-gateway",
+    "walmerklx-model-gateway",
+    "walmerklx-audit",
+    "walmerklx-telemetry",
+    "walmerklx-admin-api",
 ]
 infer-with-first-use = false
-

@@ -1,0 +1,40 @@
+# Gitleaks configuration for Walmerklx
+title = "Walmerklx Secret Scanning Policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "walmerklx-auth-secret"
+description = "Hardcoded WALMERKLX_AUTH_SECRET assignment"
+regex = '''(?i)WALMERKLX_AUTH_SECRET\s*[:=]\s*["']?[A-Za-z0-9+/=_-]{24,}["']?'''
+tags = ["secret", "walmerklx", "auth"]
+
+[[rules]]
+id = "walmerklx-private-key-material"
+description = "Committed PEM private key material"
+regex = '''-----BEGIN (RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----'''
+tags = ["key", "crypto", "walmerklx"]
+
+[allowlist]
+description = "Ignore example env templates, dependencies, caches, and gitignored local dev artifacts"
+paths = [
+  '''\.env\.example$''',
+  '''config/.*\.env\.example$''',
+  '''walmerklx-console/package-lock\.json$''',
+  '''docs/.*\.(pdf|docx|pptx)$''',
+  '''walmerklx_platform/tests/.*\.py$''',
+  '''walmerklx-agent-orchestrator/\.venv/''',
+  '''node_modules/''',
+  '''__pycache__/''',
+  '''walmerklx-audit/data/''',
+  '''walmerklx-identity/certs/''',
+  '''data\.txt$''',
+]
+regexTarget = "line"
+regexes = [
+  '''(?i)(replace[-_]with[-_]|example|placeholder|changeme|dummy|test-only|ci-dast-ephemeral-secret-|test-secret-key-at-least-32-characters-long|dev-local-only-not-for-production-32bytes)''',
+  '''sk-proj-1234567890abcdef''',
+  '''cost_per_1k_tokens\s*=\s*self\.default_cost_per_1k''',
+  '''startswith\("-----BEGIN RSA PRIVATE KEY-----"\)''',
+]

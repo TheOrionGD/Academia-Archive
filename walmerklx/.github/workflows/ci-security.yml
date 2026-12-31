@@ -1,0 +1,275 @@
+name: CI Security & Supply Chain
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+  schedule:
+    # Weekly re-scan for newly disclosed CVEs and expired exceptions
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run Gitleaks secret scanning
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  sast-bandit-semgrep:
+    name: sast-bandit-semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Bandit SAST (Python)
+        run: |
+          python -m pip install --upgrade pip bandit==1.8.3
+          bandit -r walmerklx_platform walmerklx-gateway walmerklx-identity walmerklx-policy \
+            walmerklx-tool-gateway walmerklx-model-gateway walmerklx-audit walmerklx-telemetry \
+            walmerklx-admin-api \
+            -ll -f sarif -o bandit.sarif || true
+          bandit -r walmerklx_platform walmerklx-gateway walmerklx-identity walmerklx-policy \
+            walmerklx-tool-gateway walmerklx-model-gateway walmerklx-audit walmerklx-telemetry \
+            walmerklx-admin-api \
+            -ll -iii
+
+      - name: Upload Bandit SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: bandit.sarif
+          category: bandit
+
+      - name: Run Semgrep SAST
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: >-
+            p/owasp-top-ten
+            p/python
+            p/typescript
+            p/security-audit
+          generateSarif: "1"
+        env:
+          SEMGREP_TIMEOUT: 60
+
+  codeql:
+    name: codeql-${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["python", "javascript-typescript"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"
+
+  dependency-review:
+    name: dependency-review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: OpenSSF Dependency Review
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          deny-licenses: GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, AGPL-3.0-only, AGPL-3.0-or-later, SSPL-1.0
+
+  dependency-and-license-gate:
+    name: dependency-and-license-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: walmerklx-console/package-lock.json
+
+      - name: Install Python audit tools
+        run: python -m pip install --upgrade pip pip-audit==2.9.0 PyYAML==6.0.5
+
+      - name: Run pip-audit on requirements-services.lock
+        run: |
+          pip-audit -r requirements-services.lock -f json -o pip-audit.json || true
+
+      - name: Run npm audit on walmerklx-console lockfile
+        working-directory: walmerklx-console
+        run: |
+          npm audit --package-lock-only --json > ../npm-audit.json || true
+
+      - name: Run Trivy filesystem vulnerability & misconfig scan
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: false
+          trivyignores: ".trivyignore.yaml"
+          format: "json"
+          output: "trivy-fs.json"
+          exit-code: "0"
+
+      - name: Enforce Critical/High vulnerability exception policy
+        run: |
+          python scripts/supply_chain/check_exceptions.py \
+            --exceptions security/exceptions.yaml \
+            --reports pip-audit.json npm-audit.json trivy-fs.json
+
+      - name: Run license compliance scan
+        run: |
+          python scripts/supply_chain/check_licenses.py \
+            --policy security/license-policy.json \
+            --npm-lock walmerklx-console/package-lock.json
+
+      - name: Upload scan reports as artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-reports
+          retention-days: 30
+          path: |
+            pip-audit.json
+            npm-audit.json
+            trivy-fs.json
+
+  tests-and-build:
+    name: tests-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: walmerklx-console/package-lock.json
+
+      - name: Install Python runtime, lint & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-services.lock pytest==9.0.2 pytest-asyncio==1.0.0 ruff==0.11.0 pyright==1.1.399
+
+      - name: Python lint and type checks
+        run: |
+          ruff check walmerklx_platform walmerklx-gateway walmerklx-identity walmerklx-policy \
+            walmerklx-tool-gateway walmerklx-model-gateway walmerklx-audit walmerklx-telemetry \
+            walmerklx-admin-api --select E9,F63,F7,F82
+          pyright -p pyrightconfig.json
+
+      - name: Run Python 5-layer test strategy and 30-attack regression suite
+        run: |
+          python -m pytest \
+            tests/unit \
+            tests/integration \
+            tests/security \
+            tests/reliability \
+            tests/ai_eval \
+            tests/regression \
+            walmerklx_platform/tests/ \
+            -v
+
+      - name: Install console dependencies (lockfile enforced, scripts disabled)
+        working-directory: walmerklx-console
+        run: npm ci --ignore-scripts
+
+      - name: Lint, type-check, build, and test console
+        working-directory: walmerklx-console
+        run: |
+          npm run lint
+          npm run typecheck
+          npm run build
+          npm test
+
+      - name: Verify production release gates
+        run: python scripts/check_release_gates.py

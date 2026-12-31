@@ -1,0 +1,45 @@
+{
+  "name": "walmerklx",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Walmerklx — Zero-Trust Security Framework for Autonomous Multi-Agent Systems",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0 <27.0.0"
+  },
+  "scripts": {
+    "build": "npm --prefix walmerklx-console run build",
+    "build:console": "npm --prefix walmerklx-console run build",
+    "lint": "npm --prefix walmerklx-console run lint",
+    "test": "npm --prefix walmerklx-console run test",
+    "test:console": "npm --prefix walmerklx-console run test",
+    "verify:console": "npm --prefix walmerklx-console run lint && npm --prefix walmerklx-console run typecheck && npm --prefix walmerklx-console run build && npm --prefix walmerklx-console run test",
+    "test:architecture": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest walmerklx_platform/tests/test_production_architecture.py -v\"",
+    "test:unit": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/unit -m unit -v\"",
+    "test:integration": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/integration -m integration -v\"",
+    "test:security": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/security -m security -v\"",
+    "test:reliability": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/reliability -m reliability -v\"",
+    "test:ai-eval": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/ai_eval -m ai_eval -v\"",
+    "test:regression": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/regression -m regression -v\"",
+    "test:all-layers": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest tests/ walmerklx_platform/tests/ -v\"",
+    "verify:audit": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' walmerklx-audit/scripts/verify_audit.py\"",
+    "verify:redteam": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' scripts/security/run_redteam_suite.py\"",
+    "verify:gates": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' scripts/check_release_gates.py\"",
+    "test:python": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& './walmerklx-agent-orchestrator/.venv/Scripts/python.exe' -m pytest walmerklx_platform/tests/test_production_architecture.py walmerklx-agent-orchestrator/tests/test_all_agents.py -v\"",
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start.ps1",
+    "start:headless": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start.ps1 -NoDesktop",
+    "version:patch": "node scripts/release.mjs patch",
+    "version:minor": "node scripts/release.mjs minor",
+    "version:major": "node scripts/release.mjs major",
+    "changelog": "node scripts/release.mjs changelog",
+    "supabase:start": "npx supabase start",
+    "supabase:status": "npx supabase status",
+    "supabase:stop": "npx supabase stop",
+    "supabase:diff": "npx supabase db diff",
+    "supabase:dry-run": "npx supabase db push --dry-run",
+    "supabase:types": "npx supabase gen types typescript --local"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0"
+  }
+}

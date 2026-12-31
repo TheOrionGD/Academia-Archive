@@ -1,0 +1,46 @@
+{
+  "policy_name": "Walmerklx SPDX License Policy",
+  "project_license": "Apache-2.0",
+  "allowed_licenses": [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "PSF-2.0",
+    "Python-2.0",
+    "0BSD",
+    "Unlicense",
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "BlueOak-1.0.0",
+    "Zlib"
+  ],
+  "denied_licenses": [
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "AGPL-3.0-only",
+    "AGPL-3.0-or-later",
+    "SSPL-1.0",
+    "EUPL-1.2",
+    "WTFPL"
+  ],
+  "require_review_for_unknown": true,
+  "package_exceptions": [
+    {
+      "package": "node_modules/truncate-utf8-bytes",
+      "version": "1.0.2",
+      "license": "WTFPL",
+      "scope": "dev-only (walmerklx-console -> electron-builder -> builder-util -> sanitize-filename -> truncate-utf8-bytes)",
+      "owner": "@TheOrionGD",
+      "approved_by": "@TheOrionGD",
+      "justification": "Transitive devDependency of latest electron-builder (26.18.1) and latest sanitize-filename (1.6.5); never shipped in the runtime console bundle or container image. Revisit on upstream update.",
+      "created_at": "2026-12-31",
+      "expires_at": "2027-03-31",
+      "review_status": "PENDING_LEGAL_REVIEW"
+    }
+  ]
+}

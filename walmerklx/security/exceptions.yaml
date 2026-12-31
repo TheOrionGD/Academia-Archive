@@ -1,0 +1,31 @@
+# Walmerklx Vulnerability Exception Registry
+#
+# Policy:
+#   - NO Critical or High vulnerability may ship in a release or pass the CI gate
+#     without a valid, non-expired, owner-approved exception recorded here.
+#   - Every exception MUST include:
+#       id          (CVE / GHSA / advisory ID)
+#       package     (affected package or base image component)
+#       severity    (CRITICAL or HIGH)
+#       component   (service/artifact path or "*" if repo-wide)
+#       reason      (why an immediate upgrade/fix is not feasible)
+#       mitigation  (compensating control in effect)
+#       owner       (GitHub handle responsible for remediation)
+#       approved_by (security reviewer / CODEOWNER handle)
+#       created_at  (YYYY-MM-DD)
+#       expires_at  (YYYY-MM-DD, maximum 90 days from created_at)
+#
+# Example:
+# exceptions:
+#   - id: CVE-2026-00000
+#     package: example-pkg
+#     severity: HIGH
+#     component: walmerklx-gateway
+#     reason: Waiting for upstream patch release.
+#     mitigation: Vulnerable code path disabled by policy.
+#     owner: "@TheOrionGD"
+#     approved_by: "@TheOrionGD"
+#     created_at: "2026-12-30"
+#     expires_at: "2027-01-30"
+
+exceptions: []

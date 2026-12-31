@@ -1,0 +1,610 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-identity
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-identity
+  template:
+    metadata:
+      labels:
+        app: walmerklx-identity
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-identity
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-identity
+          image: deploy-walmerklx-identity:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8101
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8101
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8101
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-identity
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-identity
+  ports:
+    - port: 8101
+      targetPort: 8101
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-policy
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-policy
+  template:
+    metadata:
+      labels:
+        app: walmerklx-policy
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-policy
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-policy
+          image: deploy-walmerklx-policy:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8102
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8102
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8102
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-policy
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-policy
+  ports:
+    - port: 8102
+      targetPort: 8102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-agent-orchestrator
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-agent-orchestrator
+  template:
+    metadata:
+      labels:
+        app: walmerklx-agent-orchestrator
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-agent-orchestrator
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-agent-orchestrator
+          image: deploy-walmerklx-agent-orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8103
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8103
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8103
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-agent-orchestrator
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-agent-orchestrator
+  ports:
+    - port: 8103
+      targetPort: 8103
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-tool-gateway
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-tool-gateway
+  template:
+    metadata:
+      labels:
+        app: walmerklx-tool-gateway
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-tool-gateway
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-tool-gateway
+          image: deploy-walmerklx-tool-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8104
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8104
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8104
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-tool-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-tool-gateway
+  ports:
+    - port: 8104
+      targetPort: 8104
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-model-gateway
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-model-gateway
+  template:
+    metadata:
+      labels:
+        app: walmerklx-model-gateway
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-model-gateway
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-model-gateway
+          image: deploy-walmerklx-model-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8105
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8105
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8105
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-model-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-model-gateway
+  ports:
+    - port: 8105
+      targetPort: 8105
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-audit
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-audit
+  template:
+    metadata:
+      labels:
+        app: walmerklx-audit
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-audit
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-audit
+          image: deploy-walmerklx-audit:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8106
+          env:
+            - name: WALMERKLX_AUDIT_DB_PATH
+              value: /tmp/walmerklx_audit_ledger.db
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8106
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8106
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-audit
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-audit
+  ports:
+    - port: 8106
+      targetPort: 8106
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-telemetry
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-telemetry
+  template:
+    metadata:
+      labels:
+        app: walmerklx-telemetry
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-telemetry
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-telemetry
+          image: deploy-walmerklx-telemetry:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8107
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8107
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8107
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-telemetry
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-telemetry
+  ports:
+    - port: 8107
+      targetPort: 8107
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-admin-api
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-admin-api
+  template:
+    metadata:
+      labels:
+        app: walmerklx-admin-api
+        trust-zone: mesh
+    spec:
+      serviceAccountName: walmerklx-admin-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-admin-api
+          image: deploy-walmerklx-admin-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8108
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8108
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8108
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-admin-api
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-admin-api
+  ports:
+    - port: 8108
+      targetPort: 8108

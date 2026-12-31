@@ -1,0 +1,38 @@
+# Walmerklx Code Owners — Mandatory Review Policy
+# Applies to protected branches via GitHub Repository Rulesets.
+
+# Default fallback owner for the repository
+* @TheOrionGD
+
+# Supply chain, CI/CD workflows, and security policies (highest sensitivity)
+/.github/ @TheOrionGD
+/security/ @TheOrionGD
+/scripts/supply_chain/ @TheOrionGD
+/.gitleaks.toml @TheOrionGD
+/.trivyignore.yaml @TheOrionGD
+/SECURITY.md @TheOrionGD
+/docs/SECURITY.md @TheOrionGD
+/docs/SUPPLY_CHAIN_SECURITY.md @TheOrionGD
+
+# Dependencies, lockfiles, and build definitions
+/package.json @TheOrionGD
+/requirements-services.in @TheOrionGD
+/requirements-services.lock @TheOrionGD
+/walmerklx-console/package.json @TheOrionGD
+/walmerklx-console/package-lock.json @TheOrionGD
+/walmerklx-console/electron-builder.json @TheOrionGD
+/walmerklx-agent-orchestrator/pyproject.toml @TheOrionGD
+/**/Dockerfile @TheOrionGD
+/deploy/ @TheOrionGD
+
+# Security-critical runtime boundaries
+/walmerklx_platform/common/auth.py @TheOrionGD
+/walmerklx_platform/common/workload_identity.py @TheOrionGD
+/walmerklx-identity/ @TheOrionGD
+/walmerklx-policy/ @TheOrionGD
+/walmerklx-audit/ @TheOrionGD
+/walmerklx-gateway/ @TheOrionGD
+/walmerklx-tool-gateway/ @TheOrionGD
+/walmerklx-model-gateway/ @TheOrionGD
+/walmerklx-admin-api/ @TheOrionGD
+/walmerklx-console/electron/ @TheOrionGD

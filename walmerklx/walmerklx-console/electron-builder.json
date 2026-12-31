@@ -1,0 +1,68 @@
+{
+  "appId": "com.theoriongd.walmerklx",
+  "productName": "Walmerklx",
+  "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+  "asar": true,
+  "directories": {
+    "output": "release",
+    "buildResources": "public"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "icon": "public/icon.ico",
+    "signAndEditExecutable": true,
+    "verifyUpdateCodeSignature": true,
+    "signtoolOptions": {
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "publisherName": [
+        "TheOrionGD"
+      ]
+    },
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["x64"]
+      },
+      {
+        "target": "dir",
+        "arch": ["x64"]
+      },
+      {
+        "target": "msi",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "Walmerklx-Portable-${version}.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Walmerklx Desktop Console",
+    "artifactName": "Walmerklx-Setup-${version}.exe"
+  },
+  "msi": {
+    "oneClick": false,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Walmerklx Desktop Console"
+  }
+}

@@ -1,0 +1,44 @@
+# Version control & editor state
+.git
+.gitignore
+.vscode
+.idea
+
+# Environments, secrets & cryptographic material (never bake into images)
+.env
+*.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+certs/
+
+# Python virtual environments & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node.js & Electron build/runtime artifacts
+node_modules/
+**/node_modules/
+dist-electron/
+release/
+
+# Local databases, logs & test outputs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+logs/
+**/logs/
+walmerklx-audit/data/
+walmerklx-telemetry/artifacts/
+walmerklx-agent-orchestrator/experiments/results/

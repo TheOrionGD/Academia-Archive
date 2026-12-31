@@ -1,0 +1,114 @@
+version: 2
+
+updates:
+  # GitHub Actions (SHA-pinned updates)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "security"
+      - "ci"
+    commit-message:
+      prefix: "chore(ci)"
+
+  # Electron + React operator console (npm)
+  - package-ecosystem: "npm"
+    directory: "/walmerklx-console"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:30"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "console"
+    commit-message:
+      prefix: "chore(console)"
+
+  # Python backend orchestrator (pyproject.toml)
+  - package-ecosystem: "pip"
+    directory: "/walmerklx-agent-orchestrator"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "chore(python)"
+
+  # Python edge gateway requirements
+  - package-ecosystem: "pip"
+    directory: "/walmerklx-gateway"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:15"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "chore(gateway)"
+
+  # Docker base images across all services
+  - package-ecosystem: "docker"
+    directories:
+      - "/walmerklx-admin-api"
+      - "/walmerklx-agent-orchestrator"
+      - "/walmerklx-audit"
+      - "/walmerklx-console"
+      - "/walmerklx-gateway"
+      - "/walmerklx-identity"
+      - "/walmerklx-model-gateway"
+      - "/walmerklx-policy"
+      - "/walmerklx-telemetry"
+      - "/walmerklx-tool-gateway"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:30"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    groups:
+      base-images:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "chore(docker)"

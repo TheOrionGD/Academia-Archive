@@ -1,0 +1,140 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-gateway
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-gateway
+  template:
+    metadata:
+      labels:
+        app: walmerklx-gateway
+        trust-zone: edge
+    spec:
+      serviceAccountName: walmerklx-gateway
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-gateway
+          image: deploy-walmerklx-gateway:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+          envFrom:
+            - configMapRef:
+                name: walmerklx-config
+            - secretRef:
+                name: walmerklx-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8100
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-gateway
+  ports:
+    - port: 8100
+      targetPort: 8100
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: walmerklx-console
+  namespace: walmerklx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: walmerklx-console
+  template:
+    metadata:
+      labels:
+        app: walmerklx-console
+        trust-zone: edge
+    spec:
+      serviceAccountName: walmerklx-console
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: walmerklx-console
+          image: deploy-walmerklx-console:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8109
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8109
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-console
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-console
+  ports:
+    - port: 8109
+      targetPort: 8109

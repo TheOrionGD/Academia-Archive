@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+cryptography
+httpx
+sentence-transformers
+scipy
+wasmtime
+pymongo
+pyspiffe
+websockets

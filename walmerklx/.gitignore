@@ -14,8 +14,11 @@
 .env.development.local
 .env.test.local
 .env.production.local
+config/env-archive/local-secrets/
 !.env.example
 !.env.template
+*.secret.yaml
+!*.secret.example.yaml
 
 # Cryptographic Keys & Local Certificates
 *.pem
@@ -26,12 +29,23 @@
 *.crt
 *.cer
 *.der
-certs/**/*.pem
-certs/**/*.key
-walmerklx_system/Mesh/src/certs/
+certs/
+!certs/README.md
+walmerklx-identity/certs/
+!walmerklx-identity/certs/README.md
+walmerklx-audit/data/
+
+# Generated Test Artifacts, Telemetry Exports & Experiment Results
+walmerklx-telemetry/artifacts/
+walmerklx-agent-orchestrator/experiments/results/
+walmerklx-agent-orchestrator/test_*.pdf
+*.cef
+*.otel.json
+*_otel.json
+quarantine/
 
 # ------------------------------------------------------------------------------
-# 2. Python Backend, Bytecode & Packaging (walmerklx_system)
+# 2. Python Backend, Bytecode & Packaging (services)
 # ------------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
@@ -76,7 +90,7 @@ htmlcov/
 .ruff_cache/
 
 # ------------------------------------------------------------------------------
-# 3. Node.js, TypeScript & Electron Frontend (SOFTWARES/WalmerklxClient)
+# 3. Node.js, TypeScript & Electron Frontend (apps/WalmerklxClient)
 # ------------------------------------------------------------------------------
 node_modules/
 **/node_modules/
@@ -178,3 +192,4 @@ $RECYCLE.BIN/
 # 9. Deliverables & Release Binaries
 # ------------------------------------------------------------------------------
 DELIVERABLES/Assets/
+bundles/

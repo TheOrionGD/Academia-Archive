@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: walmerklx-config
+  namespace: walmerklx
+data:
+  WALMERKLX_ENV: "development"
+  MOCK_LLM: "0"
+  SPIFFE_ENFORCE: "true"
+  SPIFFE_TRUST_DOMAIN: "dev.walmerklx.internal"
+  SPIFFE_ENDPOINT_SOCKET: "unix:///run/spire/sockets/agent.sock"
+  WALMERKLX_PROVENANCE_BACKEND: "postgresql"
+  WALMERKLX_DATABASE_SSLMODE: "verify-full"
+  WALMERKLX_DATABASE_RLS_ENABLED: "true"
+  WALMERKLX_REDIS_URL: "redis://redis:6379"
+  WALMERKLX_EVENT_BUS_URL: "redpanda://redpanda:9092"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4317"
+  OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+  WALMERKLX_IDENTITY_URL: "http://walmerklx-identity:8101"
+  WALMERKLX_POLICY_URL: "http://walmerklx-policy:8102"
+  WALMERKLX_ORCHESTRATOR_URL: "http://walmerklx-agent-orchestrator:8103"
+  WALMERKLX_TOOL_GATEWAY_URL: "http://walmerklx-tool-gateway:8104"
+  WALMERKLX_MODEL_GATEWAY_URL: "http://walmerklx-model-gateway:8105"
+  WALMERKLX_AUDIT_URL: "http://walmerklx-audit:8106"
+  WALMERKLX_TELEMETRY_URL: "http://walmerklx-telemetry:8107"
+  WALMERKLX_ADMIN_API_URL: "http://walmerklx-admin-api:8108"

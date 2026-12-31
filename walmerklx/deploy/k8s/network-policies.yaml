@@ -1,0 +1,62 @@
+# Zero-Trust Kubernetes NetworkPolicies: default-deny + explicit service paths
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: walmerklx
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# Only walmerklx-gateway accepts external traffic and routes to internal services
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gateway-ingress
+  namespace: walmerklx
+spec:
+  podSelector:
+    matchLabels:
+      app: walmerklx-gateway
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8100
+---
+# Internal services accept ingress ONLY from walmerklx-gateway or authorized mesh peers
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mesh-from-gateway
+  namespace: walmerklx
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - walmerklx-identity
+          - walmerklx-policy
+          - walmerklx-agent-orchestrator
+          - walmerklx-tool-gateway
+          - walmerklx-model-gateway
+          - walmerklx-audit
+          - walmerklx-telemetry
+          - walmerklx-admin-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: walmerklx-gateway
+        - podSelector:
+            matchLabels:
+              trust-zone: mesh
+        - podSelector:
+            matchLabels:
+              app: walmerklx-agent-orchestrator

@@ -1,0 +1,129 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-gateway
+  ports:
+    - name: http
+      port: 8100
+      targetPort: 8100
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-identity
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-identity
+  ports:
+    - name: http
+      port: 8101
+      targetPort: 8101
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-policy
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-policy
+  ports:
+    - name: http
+      port: 8102
+      targetPort: 8102
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-agent-orchestrator
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-agent-orchestrator
+  ports:
+    - name: http
+      port: 8103
+      targetPort: 8103
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-tool-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-tool-gateway
+  ports:
+    - name: http
+      port: 8104
+      targetPort: 8104
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-model-gateway
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-model-gateway
+  ports:
+    - name: http
+      port: 8105
+      targetPort: 8105
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-audit
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-audit
+  ports:
+    - name: http
+      port: 8106
+      targetPort: 8106
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-telemetry
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-telemetry
+  ports:
+    - name: http
+      port: 8107
+      targetPort: 8107
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-admin-api
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-admin-api
+  ports:
+    - name: http
+      port: 8108
+      targetPort: 8108
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: walmerklx-console
+  namespace: walmerklx
+spec:
+  selector:
+    app: walmerklx-console
+  ports:
+    - name: http
+      port: 8109
+      targetPort: 8109

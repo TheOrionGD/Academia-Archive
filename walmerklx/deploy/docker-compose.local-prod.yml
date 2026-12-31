@@ -1,0 +1,54 @@
+# ==============================================================================
+# Walmerklx Local-Production Infrastructure Overlay
+# Enables local CA TLS for Redis (rediss://) and OpenSearch (https://).
+# Usage:
+#   docker compose --env-file .env \
+#     -f deploy/docker-compose.infrastructure.yml \
+#     -f deploy/docker-compose.local-prod.yml \
+#     --profile security --profile siem up -d
+# SECURITY: Local-production only — NOT cloud-production HSM/KMS.
+# ==============================================================================
+services:
+  redis:
+    command:
+      - redis-server
+      - --save
+      - "60"
+      - "1"
+      - --appendonly
+      - "yes"
+      - --port
+      - "0"
+      - --tls-port
+      - "6379"
+      - --tls-cert-file
+      - /tls/redis.crt
+      - --tls-key-file
+      - /tls/redis.key
+      - --tls-ca-cert-file
+      - /tls/ca.crt
+      - --tls-auth-clients
+      - "no"
+      - --requirepass
+      - "${REDIS_DEV_PASSWORD}"
+    volumes:
+      - redis_data:/data
+      - ../certs/local-prod:/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=${REDIS_DEV_PASSWORD} redis-cli --tls --cacert /tls/ca.crt ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  opensearch:
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+      - ../certs/local-prod:/usr/share/opensearch/config/tls:ro
+      - ../certs/local-prod/opensearch.yml:/usr/share/opensearch/config/opensearch.yml:ro
+      - ../certs/local-prod/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs --cacert /usr/share/opensearch/config/tls/ca.crt -u admin:${OPENSEARCH_DEV_PASSWORD} https://127.0.0.1:9200/_cluster/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 30s

@@ -1,0 +1,76 @@
+# ==============================================================================
+# Walmerklx Service-Level Objectives (SLOs)
+# Evaluated via OpenTelemetry telemetry signals & release/DR gates.
+# ==============================================================================
+
+version: "1.0"
+slos:
+  - id: slo-gateway-availability
+    name: Gateway availability
+    category: availability
+    metric: gateway.availability.ratio
+    comparator: ">="
+    target: 0.999
+    unit: ratio
+    window: 30d
+    description: "99.9% gateway availability across all production edge traffic."
+
+  - id: slo-policy-latency-p99
+    name: Policy decision latency (p99)
+    category: latency
+    metric: walmerklx.policy.latency.ms.p99
+    comparator: "<"
+    target: 150.0
+    unit: ms
+    window: 7d
+    description: "99% of policy decisions complete in under 150 ms."
+
+  - id: slo-privileged-actions-audited
+    name: Privileged actions audited
+    category: audit
+    metric: audit.privileged_actions.coverage_ratio
+    comparator: "=="
+    target: 1.0
+    unit: ratio
+    window: 30d
+    description: "100% of privileged actions recorded in the append-only audit ledger."
+
+  - id: slo-unauth-tool-calls
+    name: Unauthenticated production tool calls
+    category: security
+    metric: walmerklx.security.unauthenticated_tool_calls.total
+    comparator: "=="
+    target: 0.0
+    unit: count
+    window: 30d
+    description: "0 unauthenticated production tool calls permitted."
+
+  - id: slo-critical-image-vulns
+    name: Critical vulnerabilities in release images
+    category: supply_chain
+    metric: release.image.critical_vulnerabilities
+    comparator: "=="
+    target: 0.0
+    unit: count
+    window: per_release
+    description: "0 critical vulnerabilities allowed in release container images."
+
+  - id: slo-rpo
+    name: Recovery point objective (RPO)
+    category: resilience
+    metric: recovery.rpo.seconds
+    comparator: "<"
+    target: 300.0
+    unit: seconds
+    window: continuous
+    description: "Recovery point objective under 5 minutes (300 seconds)."
+
+  - id: slo-rto
+    name: Recovery time objective (RTO)
+    category: resilience
+    metric: recovery.rto.seconds
+    comparator: "<"
+    target: 1800.0
+    unit: seconds
+    window: per_incident
+    description: "Recovery time objective under 30 minutes (1800 seconds)."

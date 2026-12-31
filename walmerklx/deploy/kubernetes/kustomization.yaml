@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: walmerklx
+resources:
+  - 00-namespace.yaml
+  - 01-configmap.yaml
+  - 03-network-policies.yaml
+  - 04-service-accounts.yaml
+  - 05-workloads.yaml
+  - 05b-backend-workloads.yaml
+  - 06-otel-collector.yaml
+# Copy 02-walmerklx.secret.example.yaml -> 02-walmerklx.secret.yaml (gitignored)
+# and apply explicitly: kubectl apply -f deploy/kubernetes/02-walmerklx.secret.yaml

@@ -1,0 +1,264 @@
+# ==============================================================================
+# Walmerklx Production-Shaped Multi-Service Deployment (10 Independent Services)
+#
+# Network segmentation:
+#   - edge:          Only walmerklx-gateway and walmerklx-console
+#   - mesh-internal: Security mesh, orchestrator, tool/model gateways, admin API
+#   - data:          Databases, event bus, observability plane (internal only)
+#
+# Supply secrets exclusively via environment / secret manager (fail-closed).
+# ==============================================================================
+
+services:
+  walmerklx-console:
+    build:
+      context: ..
+      dockerfile: walmerklx-console/Dockerfile
+    ports:
+      - "8109:8109"
+    networks:
+      - edge
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-gateway:
+    build:
+      context: ..
+      dockerfile: walmerklx-gateway/Dockerfile
+    ports:
+      - "8100:8100"
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      WALMERKLX_IDENTITY_URL: http://walmerklx-identity:8101
+      WALMERKLX_POLICY_URL: http://walmerklx-policy:8102
+      WALMERKLX_ORCHESTRATOR_URL: http://walmerklx-agent-orchestrator:8103
+      WALMERKLX_TOOL_GATEWAY_URL: http://walmerklx-tool-gateway:8104
+      WALMERKLX_MODEL_GATEWAY_URL: http://walmerklx-model-gateway:8105
+      WALMERKLX_AUDIT_URL: http://walmerklx-audit:8106
+      WALMERKLX_TELEMETRY_URL: http://walmerklx-telemetry:8107
+      WALMERKLX_ADMIN_API_URL: http://walmerklx-admin-api:8108
+    networks:
+      - edge
+      - mesh-internal
+    depends_on:
+      walmerklx-identity:
+        condition: service_healthy
+      walmerklx-policy:
+        condition: service_healthy
+      walmerklx-audit:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-identity:
+    build:
+      context: ..
+      dockerfile: walmerklx-identity/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      SPIFFE_ENFORCE: "true"
+      SPIFFE_ENDPOINT_SOCKET: ${SPIFFE_ENDPOINT_SOCKET:?SPIFFE_ENDPOINT_SOCKET is required}
+    networks:
+      - mesh-internal
+      - data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-policy:
+    build:
+      context: ..
+      dockerfile: walmerklx-policy/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+    networks:
+      - mesh-internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-agent-orchestrator:
+    build:
+      context: ..
+      dockerfile: walmerklx-agent-orchestrator/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      WALMERKLX_POLICY_URL: http://walmerklx-policy:8102
+      WALMERKLX_TOOL_GATEWAY_URL: http://walmerklx-tool-gateway:8104
+      WALMERKLX_MODEL_GATEWAY_URL: http://walmerklx-model-gateway:8105
+    networks:
+      - mesh-internal
+      - data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-tool-gateway:
+    build:
+      context: ..
+      dockerfile: walmerklx-tool-gateway/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      WALMERKLX_POLICY_URL: http://walmerklx-policy:8102
+      WALMERKLX_AUDIT_URL: http://walmerklx-audit:8106
+    networks:
+      - mesh-internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-model-gateway:
+    build:
+      context: ..
+      dockerfile: walmerklx-model-gateway/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      MOCK_LLM: "0"
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      WALMERKLX_AUDIT_URL: http://walmerklx-audit:8106
+    networks:
+      - mesh-internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-audit:
+    build:
+      context: ..
+      dockerfile: walmerklx-audit/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      WALMERKLX_AUDIT_DB_PATH: /tmp/walmerklx_audit_ledger.db
+    networks:
+      - mesh-internal
+      - data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-telemetry:
+    build:
+      context: ..
+      dockerfile: walmerklx-telemetry/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    networks:
+      - mesh-internal
+      - data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    networks:
+      - mesh-internal
+      - data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  walmerklx-admin-api:
+    build:
+      context: ..
+      dockerfile: walmerklx-admin-api/Dockerfile
+    environment:
+      WALMERKLX_ENV: production
+      WALMERKLX_AUTH_SECRET: ${WALMERKLX_AUTH_SECRET:?WALMERKLX_AUTH_SECRET is required}
+      WALMERKLX_CORS_ORIGINS: ${WALMERKLX_CORS_ORIGINS:?WALMERKLX_CORS_ORIGINS is required}
+      WALMERKLX_POLICY_URL: http://walmerklx-policy:8102
+      WALMERKLX_IDENTITY_URL: http://walmerklx-identity:8101
+      WALMERKLX_AUDIT_URL: http://walmerklx-audit:8106
+    networks:
+      - mesh-internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+networks:
+  edge:
+    driver: bridge
+  mesh-internal:
+    driver: bridge
+    internal: true
+  data:
+    driver: bridge
+    internal: true

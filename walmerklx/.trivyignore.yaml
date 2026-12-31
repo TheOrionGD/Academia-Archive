@@ -1,0 +1,8 @@
+# Trivy ignore baseline for Walmerklx.
+# DO NOT add unreviewed suppressions here.
+# All Critical/High exceptions must be documented, approved, and time-bounded in
+# security/exceptions.yaml and enforced by scripts/supply_chain/check_exceptions.py.
+vulnerabilities: []
+misconfigurations: []
+secrets: []
+licenses: []

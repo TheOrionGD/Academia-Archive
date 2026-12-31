@@ -1,0 +1,31 @@
+{
+  "schema": "walmerklx-redteam-report/v1",
+  "scope": "automated_internal_adversarial_regression",
+  "external_attestation": false,
+  "generated_at": "2026-12-31T09:30:55.413956+00:00",
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite": "security",
+      "command": "tests/security -m security -q",
+      "passed": true,
+      "returncode": 0,
+      "summary": "38 passed in 5.00s"
+    },
+    {
+      "suite": "ai_eval",
+      "command": "tests/ai_eval -m ai_eval -q",
+      "passed": true,
+      "returncode": 0,
+      "summary": "7 passed in 0.64s"
+    },
+    {
+      "suite": "regression_30_attacks",
+      "command": "tests/regression -m regression -q",
+      "passed": true,
+      "returncode": 0,
+      "summary": "4 passed in 0.16s"
+    }
+  ],
+  "report_sha256": "42f083380ddcf08e1e7bca57f4fc7e93ff557cc75366a38d763f233f8f8b9fcc"
+}

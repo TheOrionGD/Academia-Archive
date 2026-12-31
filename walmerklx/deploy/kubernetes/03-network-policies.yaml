@@ -1,0 +1,70 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: walmerklx
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gateway-and-console-ingress
+  namespace: walmerklx
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - walmerklx-gateway
+          - walmerklx-console
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8100
+        - protocol: TCP
+          port: 8109
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mesh-internal
+  namespace: walmerklx
+spec:
+  podSelector:
+    matchLabels:
+      trust-zone: mesh
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              trust-zone: edge
+        - podSelector:
+            matchLabels:
+              trust-zone: mesh
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              trust-zone: mesh
+        - podSelector:
+            matchLabels:
+              trust-zone: data
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 5432
